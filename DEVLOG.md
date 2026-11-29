@@ -3532,3 +3532,15 @@
 - **New Dependencies:** None.
 - **Verification:** `loadstring` passed `5/5` (`0` errors); Play Solo `get_console_output` logged **0 errors and 0 warnings** (`69/69` assets preloaded), verified `Character.Head.Rank` attached (`"Mitch @MillionPlayzGamesAlt"`), and verified `"Whatever"` stops immediately when `WhateverFreezeFrameGui` completes (`ActiveEmote = ""`, `trackPlayingAfterGui = false`, `stopDelay = 0.162`).
 - **Next Steps / Known Issues:** Commit open script drafts in Roblox Studio's **Drafts** widget.
+
+
+## 2026-11-29 — Antigravity — Keep `"Whatever"` Cinematic Emoter-Only (Highlight Only for Others) & Add `0.10s` Marker Delay (`Graveyard Express`)
+- **Summary of Changes:**
+  - **Emoter-Only Cinematic & Highlight-Only Spectator View (`EmoteChoreography`, `testwhatever`, `testwhateverServer`):** Removed the nearby-viewer screen cinematic in `runFreezeFrameSequence` and `RunOtherPlayerPreview` so only the emoter gets the full-screen black-and-white snapshot, while all other players only see the solid-white `WhateverSilhouetteHL` highlight fade (`1.75s` hold -> `1.24s` fade). Updated `testwhatever` / `testwhateverServer` descriptions to match.
+  - **`0.10s` Marker Delay (`EmoteChoreography`):** Added `WHATEVER_MARKER_DELAY = 0.10` (`onFreezeMarkerReached` / `onPreviewMarkerReached`) listening for both `"FreezeFrane"` and `"FreezeFrame"` with `FreezeScheduled` guards on `DidLoop` / `Stopped` so the animation plays `0.10s` past the marker before freezing.
+- **Studio Paths Modified:**
+  - `ReplicatedStorage.Shared.EmoteChoreography`
+  - `ServerScriptService.Cmdr.Commands.{testwhatever, testwhateverServer}`
+- **New Dependencies:** None.
+- **Verification:** `loadstring` passed `3/3` (`0` errors); Play Solo verified `69/69` assets preloaded with `0` errors/warnings in `get_console_output`, `94852355551001` (`trackLen = 1.233`) firing `FreezeFrane` at `0.866s` with `delaySec = 0.125` (~`0.10s`) and clean teardown (`emoterClean = true`), and `testwhatever 18 false` showing `WhateverSilhouetteHL` (`hlFound = true`) with `screenGuiAppearedForViewer = false` and `previewClean = true`.
+- **Next Steps / Known Issues:** Commit open script drafts in Roblox Studio's **Drafts** widget.
