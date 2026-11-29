@@ -3497,3 +3497,18 @@
 - **New Dependencies:** `LobbyPlayerController.ApplyCleanMotorDefaults`.
 - **Verification:** `loadstring` passed `4/4` (`0` errors); Play Solo verified `69/69` preloaded assets (`7 animations, 62 images, 0 failed`), `Boat` (`boatDiff = 1.745`) -> `Whatever` (`whateverDiff = 0`, `playCount = 1`), `playingDuringGui = true` (`speedDuringGui = 0`, `timePosDuringGui = 0.978`), `TrackPlayingAfterGui = true` / `TrackSpeedAfterGui = 0` / `WalkSpeedAfterGui = 0` during the `0.50s` post-cutscene pause, clean release (`ActiveAfterHold = ""`, `TrackPlayingAfterHold = false`, `WalkSpeedAfterHold = 15.8`), `[B]` Emote Wheel looping `rbxassetid://97914088634737` with `CutsceneGuiPresent = false`, and `0` errors from our scripts in `get_console_output`.
 - **Next Steps / Known Issues:** Commit open script drafts in Roblox Studio's **Drafts** widget.
+
+
+## 2026-11-29 — Antigravity — Match `"Whatever"` Freeze to Cutscene Duration + Fix `NameOverhead` & Join/Leave Chat Scripts (`Graveyard Express`)
+- **Summary of Changes:**
+  - **Exact Cutscene Duration Sync (`EmoteChoreography`, `HubLobbyService`):** Removed the extra post-cutscene pause in `runScreenFreezeFrame` and distant spectator highlight branch so `"Whatever"` stops right as the black-and-white cinematic finishes returning the screen to normal (`RunOtherPlayerPreview` cleanup set to `3.05s`, `FreezeLockedUntil` set back to `+4.5s`).
+  - **Fixed `ServerScriptService.NameOverhead`:** Rewrote cleanly (`--!strict`) while keeping all `script.Settings.*` values and `script.Rank` `BillboardGui` intact — fixed `WaitForChild("Iconds")` typo (`"Icons"`), removed non-existent `Name1` label write, fixed `GetRoleInGroup(0)` / string-comparison / unguarded `UserOwnsGamePassAsync` bugs, fixed the missing `end` on `if StatsShow == true` that trapped `CharacterAdded`, and moved async group/pass checks + `leaderstats` updates into non-blocking `task.spawn` handlers.
+  - **Upgraded `PlayerJoinedScript` & `PlayerLeftScript` (`StarterPlayer.StarterPlayerScripts`):** Replaced deprecated `StarterGui:SetCore("ChatMakeSystemMessage", ...)` (which threw because `TextChatService` is active) with `TextChatService.TextChannels` `RBXSystem:DisplaySystemMessage` rich-text formatted notices (keeping `LegacyChatService` `pcall` fallback).
+- **Studio Paths Modified:**
+  - `ReplicatedStorage.Shared.EmoteChoreography`
+  - `ServerScriptService.Server.Services.HubLobbyService`
+  - `ServerScriptService.NameOverhead`
+  - `StarterPlayer.StarterPlayerScripts.{PlayerJoinedScript, PlayerLeftScript}`
+- **New Dependencies:** None.
+- **Verification:** `loadstring` passed `5/5` (`0` errors); Play Solo `get_console_output` logged **0 errors and 0 warnings** (`69/69` assets preloaded), verified `Character.Head.Rank` attached (`"Mitch @MillionPlayzGamesAlt"`), and verified `"Whatever"` stops immediately when `WhateverFreezeFrameGui` completes (`ActiveEmote = ""`, `trackPlayingAfterGui = false`, `stopDelay = 0.162`).
+- **Next Steps / Known Issues:** Commit open script drafts in Roblox Studio's **Drafts** widget.
