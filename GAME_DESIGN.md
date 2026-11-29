@@ -120,7 +120,7 @@ it down a forest road to deliver packages to houses.
   - `Monster11_Hitchhiker_Middle` (1 bone, 27 parts), `Monster11_Hitchhiker_Shoulder` (1 bone, 101 parts)
   - `Monster13_Thumper` (15 bones, 244 parts — model built, unscripted)
   - `Monster14_TimberMaw` (18 bones, 223 parts — colossal model built, unscripted)
-  - `Monster15_Mothman` (33 bones, 37 Blender PBR MeshParts + Neon Makima eye/wing rings — model built, unscripted)
+  - `Monster15_Mothman` (34 bones incl. four 5-section eyespot cape-wings, 286 parts — model built, unscripted)
 
 ## Planned: Upgrades (bought between shifts)
 - **Built (v1):** garage shop GUI (`VanUpgrades` shop) with Engine Tuning (+top speed), Boost Tank (slower boost drain) and Cargo Rack (+package capacity), 3 levels each, bought with team cash between shifts. Levels are not saved yet. Everything below is still planned.
@@ -231,3 +231,23 @@ Two players: a driver and a navigator. The navigator sees the map and calls out 
     - **SELL Mode:** Appraises and extracts monster ragdoll corpses (`BioSalvageService:GetCorpsesInRegion` / `SellCorpseFromChute`, whether dropped on or carried onto `PaymentPad`) and `[E]` deposited Specimen Pouch parts (`DepositPouchPrompt` -> `SellDepositedPartFromChute`).
 - **Planned:**
   - **Bounty Board & Trophy Wall:** Daily contracts for specific monsters/parts and a display wall for rare drops.
+
+## Modular Grid Van Build System & 13 PBR Van Upgrades (`The game part`)
+- **R.E.P.O.-Style Click-and-Hold PDA Physics Tether (`TetherGrabService`, `TetherGrabController`, `CarryAnimController`, `WristService`):**
+  - Replaces `[E]` chest-weld pickup across `ChuteShop` shelf/pad items, `DeliveryBox` parcels, `OwnedVanModules`, mounted `DeliveryVan.PlacedVanModules` (`0.35s` hold-to-detach), `MonsterParts`, and `MonsterCorpses` with **Click-and-Hold `[LMB]`** physics levitation (`AlignPosition` + `AlignOrientation`, scroll-wheel distance `3.2–11.0` studs, `[R]` rotation).
+  - Fires a glowing curved **orange `Beam` tether** from `ParallaxWristPDA.Screen.PDATetherEmitter` to `GrabAttachment`, keeps the right arm & PDA visible in first person (`LocalTransparencyModifier = 0`), and dynamically points the player's right arm/hand toward the held item.
+- **Physical ChuteShop Purchasing & Zero-GUI 3D Grid Placement (`VanBuildDefs`, `VanBuildService`, `VanBuildController`):**
+  - Zero 2D build GUI (`Modal = true` removed so fullscreen first-person mouse stays 100% locked). All 13 upgrades are bought physically in `Workspace.StartArea.ChuteShop` (`RightShelves`) and spawn as physical `OwnedVanModules` on the pad apron; holding an `OwnedVanModule` near `DeliveryVan` automatically shows the 3D `SurfaceGui` grid overlays across **12 rigid chassis-welded surfaces** (`(Cols - c)` aligned 1:1 with `GetCellLocalCF`), and releasing `[LMB]` over a valid green `W × H` footprint mounts & welds it onto the van.
+  - Replaces static `CabInterior.TrackerScreen` & `CamMonitor` with a free starter `Screen_T1_Basic` (`CabDash`) + 2 starter `Camera`s (`RearHeader` & `CargoBulkhead`), enforcing `MaxPower` (`10` base + `2`/Engine tier) and `MaxMounts` (`8` base + `2`/Armor tier).
+- **13 Custom Blender 5.3 PBR Modules (`ReplicatedStorage.Assets.VanModules`, stocked in `ChuteShop`):**
+  1. **`Camera` (`1×1`, `1 PWR`):** Dynamic placed CCTV camera feeding live channels to any placed Screen (Rear/Cargo angles counter `StareMonster`).
+  2. **4 Authentic `SA-80` & `CamMonitor` Progressive Screens:**
+     - `Screen_T1_Basic` (`2×2`, Free Starter, `1 PWR`): Compact `0.72×` `SA-80` CRT monitor toggling between Radar and 1-Ch `CamMonitor`.
+     - `Screen_T2_Courier` (`3×2`, `$160`, `2 PWR`): Full `0.96×` `SA-80 // ROUTE TRACKER` with `BRIGHT/CONTRAST/VOLUME` knobs, sun-hood, antenna & `SCAN` CCTV toggle.
+     - `Screen_T3_TacticalDual` (`4×2`, `$290`, `3 PWR`): Simultaneous side-by-side `SA-80` Route Tracker + 5-Ch `CamMonitorRig`.
+     - `Screen_T4_CommandArray` (`5×2`, `$460`, `4 PWR`): Triple-screen Command Array (`SA-80` Left + Main `CamMonitor` Center + Cargo Lookout `CamMonitor` Right).
+  3. **`Minigun` (`2×2`, `$380`, `3 PWR`, `2 MNT`, `150 rds`):** Manned rotary turret (`[E]` mount, `[LMB]` rapid fire, `[R]` `$45` reload) firing `MonsterService:ApplyCombatHit` tracers.
+  4. **`Blade` (`3×1`, `$145`, `1 MNT`), `Spike` (`2×1`, `$110`, `1 MNT`), & `SpikedBumper` (`6×2`, `$260`, `2 MNT`):** Cleave/impale latching or rammed monsters (Window, Door, Cargo, Hitchhiker) **AND deal `-5%` to `-9%` recoil wear damage to `DeliveryVan`** (`DmgFront`/`DmgBody`) on impact so ramming isn't free.
+  5. **`Ladder` (`2×4`, `$75`, `1 MNT`):** Climbable `VanClimb` truss giving quick access to `RoofExterior`.
+  6. **`Chair` (`2×2`, `$90`, `1 MNT`):** Bolted crew/gunner `Seat` (`CanTouch = false`, `[E]` sit prompt).
+  7. **`GunRack_Compact` (`2×2`, `$120`) & `GunRack_Heavy` (`3×3`, `$210`, `1 PWR`, `1 MNT`):** 2-slot & 4-slot wall racks for stowing/taking `CombatService` weapons with 3D mounted weapon visuals.
