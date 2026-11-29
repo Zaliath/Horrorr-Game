@@ -3457,3 +3457,16 @@
 - **New Dependencies:** `LobbyPlayerAction("EmoteFreezeLock")`, `Emotes.Whatever` entry in `Animations`, Cmdr commands `giveemote` / `revokeemote`, transient `PlayerGui.WhateverFreezeFrameGui` & `WhateverSilhouetteHL`.
 - **Verification:** `loadstring` syntax checks passed `13/13` (`0` errors); Play Solo verified `62/62` preloaded assets (`0` failed), unobtainable rejection (`EmoteOwned_Whatever = false`, excluded from `GetPaidEmoteIds()`), `CmdrFunction:InvokeServer("giveemote whatever")` -> `EmoteOwned_Whatever = true`, `SetEmoteSlot` assignment, `WhateverFreezeFrameGui` spawning with `BackdropTrans = 0`, `9/9` visible solid-white `Neon` silhouette parts (`BadVisuals = 0`, `HrpTrans = 1`), clean fade & GUI cleanup (`guiGoneAfter = true`, `activeAfterEnd = ""`), `revokeemote whatever` cleanup, and `0` errors from our scripts in `get_console_output`.
 - **Next Steps / Known Issues:** Paste your dance `rbxassetid://...` into `ReplicatedStorage.Assets.Animations.Animations.Emotes.Whatever` (with a `"FreezeFrame"` animation event marker at the pose-freeze timestamp) and commit open script drafts in Roblox Studio's **Drafts** widget.
+
+
+## 2026-11-29 — Antigravity — Nearby-Viewer Through-Wall Freeze-Frame Silhouette for `"Whatever"` (`Graveyard Express`)
+- **Summary of Changes:**
+  - **Replicated Freeze-Frame Trigger (`HubLobbyService`, `LobbyPlayerController`):** Incremented `EmoteFreezeSeq` on the performing player when `EmoteFreezeLock(true)` fires and wired `LobbyPlayerController` to call `EmoteChoreography.TriggerRemoteFreezeFrame(plr)` on remote clients without loading duplicate competing `AnimationTrack`s.
+  - **Nearby-Viewer Black-and-White Through-Object Screen Effect (`EmoteChoreography`):** Added `WHATEVER_VIEWER_RADIUS = 55`, extracted `runScreenFreezeFrame`, and added `PreviewNearbyViewerFreezeFrame`. Any viewer within `55` studs now gets the full-screen pure-black backdrop + `SilhouetteViewport` snapshot of ONLY the performer's solid-white `Neon` silhouette (matching the viewer's live camera when on-screen or looking toward the performer when off-screen), making the performer's silhouette cleanly visible even through walls/vans/objects without locking the viewer's movement; viewers beyond `55` studs fall back to the world `WhateverSilhouetteHL` highlight.
+- **Studio Paths Modified:**
+  - `ServerScriptService.Server.Services.HubLobbyService`
+  - `ReplicatedStorage.Shared.EmoteChoreography`
+  - `StarterPlayer.StarterPlayerScripts.Client.Controllers.LobbyPlayerController`
+- **New Dependencies:** Player attribute `EmoteFreezeSeq` (replicated counter), `PerformerUserId` attribute on `WhateverFreezeFrameGui`, `EmoteChoreography.WHATEVER_VIEWER_RADIUS`.
+- **Verification:** `loadstring` syntax checks passed `3/3` (`0` errors); Play Solo verified `EmoteFreezeSeq` incrementing `0 -> 1` on performer freeze, nearby-viewer through-wall test at `20` studs behind an opaque wall (`nearOk = true`, `BackdropTrans = 0`, `HasWallInVp = false`, `NeonWhite = 9`, `BadVis = 0`, `nearGuiGone = true`), far-viewer exclusion at `90` studs (`farOk = false`, `farGuiFound = false`), and `0` errors from our scripts in `get_console_output`.
+- **Next Steps / Known Issues:** Commit open script drafts in Roblox Studio's **Drafts** widget.
