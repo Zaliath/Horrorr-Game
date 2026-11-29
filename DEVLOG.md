@@ -3470,3 +3470,16 @@
 - **New Dependencies:** Player attribute `EmoteFreezeSeq` (replicated counter), `PerformerUserId` attribute on `WhateverFreezeFrameGui`, `EmoteChoreography.WHATEVER_VIEWER_RADIUS`.
 - **Verification:** `loadstring` syntax checks passed `3/3` (`0` errors); Play Solo verified `EmoteFreezeSeq` incrementing `0 -> 1` on performer freeze, nearby-viewer through-wall test at `20` studs behind an opaque wall (`nearOk = true`, `BackdropTrans = 0`, `HasWallInVp = false`, `NeonWhite = 9`, `BadVis = 0`, `nearGuiGone = true`), far-viewer exclusion at `90` studs (`farOk = false`, `farGuiFound = false`), and `0` errors from our scripts in `get_console_output`.
 - **Next Steps / Known Issues:** Commit open script drafts in Roblox Studio's **Drafts** widget.
+
+
+## 2026-11-29 — Antigravity — Cmdr `testwhatever` Other-Player POV Preview Command (`Graveyard Express`)
+- **Summary of Changes:**
+  - **Dummy Performer Viewer Preview (`EmoteChoreography`, `LobbyPlayerController`):** Added `EmoteChoreography.RunOtherPlayerPreview(distance, behindWall)` and `StopOtherPlayerPreview()` plus a `LobbyFX("PreviewWhateverOtherPlayer")` listener in `LobbyPlayerController` to spawn a cloned dummy performer ahead of the player (optionally behind a solid concrete wall) running the full `"Whatever"` dance + `"FreezeFrame"` viewer effect (`<= 55` studs through-object screen silhouette or `> 55` studs `WhateverSilhouetteHL`).
+  - **Cmdr Admin Command (`ServerScriptService.Cmdr.Commands.{testwhatever,testwhateverServer}`):** Added `testwhatever [distance] [behindWall]` (aliases `previewwhatever`, `whateverpreview`, `whatevertest`, `Group = "Admin"`).
+- **Studio Paths Modified/Created:**
+  - `ReplicatedStorage.Shared.EmoteChoreography`
+  - `StarterPlayer.StarterPlayerScripts.Client.Controllers.LobbyPlayerController`
+  - `ServerScriptService.Cmdr.Commands.{testwhatever,testwhateverServer}` (created)
+- **New Dependencies:** `LobbyFX` event `"PreviewWhateverOtherPlayer"`, Cmdr command `testwhatever`, transient `Workspace.WhateverPreviewStage`.
+- **Verification:** `loadstring` passed `4/4` (`0` errors); Play Solo verified `testwhatever 18 true` (`stageHasDummy = true`, `stageHasWall = true`, `BackdropTrans = 0`, `NeonWhite = 9`, `BadVis = 0`, `HasWallInVp = false`, `nearClean = true`), `testwhatever 70 false` (`farFoundHL = true`, `farHadGui = false`, `farClean = true`), and `0` errors from our scripts in `get_console_output`.
+- **Next Steps / Known Issues:** Commit open script drafts in Roblox Studio's **Drafts** widget.
