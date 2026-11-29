@@ -231,3 +231,21 @@ Two players: a driver and a navigator. The navigator sees the map and calls out 
     - **SELL Mode:** Appraises and extracts monster ragdoll corpses (`BioSalvageService:GetCorpsesInRegion` / `SellCorpseFromChute`, whether dropped on or carried onto `PaymentPad`) and `[E]` deposited Specimen Pouch parts (`DepositPouchPrompt` -> `SellDepositedPartFromChute`).
 - **Planned:**
   - **Bounty Board & Trophy Wall:** Daily contracts for specific monsters/parts and a display wall for rare drops.
+
+## Modular Grid Van Build System & 13 PBR Van Upgrades (`The game part`)
+- **Grid Build System (`VanBuildDefs`, `VanBuildService`, `VanBuildController`):**
+  - Replaces the old static `CabInterior.TrackerScreen` & `CamMonitor` (`Cameras`) with a free starter **`Screen_T1_Basic`** (`CabDash`) + **2 starter `Camera`s** (`RearHeader` & `CargoBulkhead`) so new solo players can navigate and counter `StareMonster` right away, while allowing full customization across **12 rigid chassis-welded grid surfaces** (`CabDash`, `CabHeader`, `CargoBulkhead`, `CargoWallL`, `CargoWallR_Front`, `CargoFloor`, `RoofExterior`, `HullLeft`, `HullRightRear`, `FrontBumper`, `RearHeader`, `RearBumper`) at `1.20` studs/cell.
+  - Press **`[N]`** (or click `[N] VAN BUILD`) near `DeliveryVan` to toggle 3D `SurfaceGui` grid overlays (amber/available, crimson/occupied, phosphor-green valid `W × H` ghost preview), rotate `[R]` (`90°`), place `[LMB]`, or remove `[X]` modules back to inventory.
+  - **Power & Mount Budgets:** Enforces `MaxPower` (`10` base + `2`/Engine tier) and `MaxMounts` (`8` base + `2`/Armor tier) so players cannot cover the entire van.
+- **13 Custom Blender 5.3 PBR Modules (`ReplicatedStorage.Assets.VanModules`, stocked in `ChuteShop` & `[N]` Palette):**
+  1. **`Camera` (`1×1`, `1 PWR`):** Dynamic placed CCTV camera feeding live channels to any placed Screen (Cargo/Rear angles counter `StareMonster`).
+  2. **4 Progressive Screens:**
+     - `Screen_T1_Basic` (`2×1`, Free Starter, `1 PWR`): Click-toggles between Basic GPS Radar and 1-Ch CCTV.
+     - `Screen_T2_Courier` (`2×2`, `$160`, `2 PWR`): Simultaneous split-screen GPS Radar + Multi-Ch CCTV + speed telemetry.
+     - `Screen_T3_TacticalDual` (`3×2`, `$290`, `3 PWR`): Dual-screen console with dedicated Radar + Live CCTV + Van Hull HP.
+     - `Screen_T4_CommandArray` (`4×2`, `$460`, `4 PWR`): 4-panel curved command array with Threat-Detected Radar, Main Multi-Cam, and dedicated Cargo Lookout feed.
+  3. **`Minigun` (`2×2`, `$380`, `3 PWR`, `2 MNT`, `150 rds`):** Manned rotary turret (`[E]` mount, `[LMB]` rapid fire, `[R]` `$45` reload) firing `MonsterService:ApplyCombatHit` tracers.
+  4. **`Blade` (`3×1`, `$145`, `1 MNT`), `Spike` (`2×1`, `$110`, `1 MNT`), & `SpikedBumper` (`6×2`, `$260`, `2 MNT`):** Cleave/impale latching or rammed monsters (Window, Door, Cargo, Hitchhiker) **AND deal `-5%` to `-9%` recoil wear damage to `DeliveryVan`** (`DmgFront`/`DmgBody`) on impact so ramming isn't free.
+  5. **`Ladder` (`2×4`, `$75`, `1 MNT`):** Climbable `VanClimb` truss giving quick access to `RoofExterior`.
+  6. **`Chair` (`2×2`, `$90`, `1 MNT`):** Bolted crew/gunner `Seat` (`CanTouch = false`, `[E]` sit prompt).
+  7. **`GunRack_Compact` (`2×2`, `$120`) & `GunRack_Heavy` (`3×3`, `$210`, `1 PWR`, `1 MNT`):** 2-slot & 4-slot wall racks for stowing/taking `CombatService` weapons with 3D mounted weapon visuals.
