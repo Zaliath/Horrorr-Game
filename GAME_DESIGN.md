@@ -251,3 +251,16 @@ Two players: a driver and a navigator. The navigator sees the map and calls out 
   5. **`Ladder` (`2×4`, `$75`, `1 MNT`):** Climbable `VanClimb` truss giving quick access to `RoofExterior`.
   6. **`Chair` (`2×2`, `$90`, `1 MNT`):** Bolted crew/gunner `Seat` (`CanTouch = false`, `[E]` sit prompt).
   7. **`GunRack_Compact` (`2×2`, `$120`) & `GunRack_Heavy` (`3×3`, `$210`, `1 PWR`, `1 MNT`):** 2-slot & 4-slot wall racks for stowing/taking `CombatService` weapons with 3D mounted weapon visuals.
+
+
+## Mascots (Pip & Parcel), Anti-Shooting Defense & Boot Screen
+- **Pip (`Workspace.Factory.PipMascot` + `PipBoxBunker`, `FactoryMascotController`) & Parcel (`Workspace.ParcelMascot`, `LobbyMascotController`):**
+  - Custom Blender 5.3 company mascots with pure GUI-vector CRT expressions, `[E]` petting (`3.5s` anti-spam cooldown), character-matched talking voice chirps, and reactive run/shop commentary.
+  - **Pip's Invincible Shared 3-Strike Defense (`CombatService`, `TaxConfig`, `DeathService`, `DeathScreenController`, `ShiftController`, `AudioController`):**
+    - *Strike 1:* Harmless pastel-pink spark ricochet + shocked recoil warning.
+    - *Strike 2:* Pip smoothly dives into `PipBoxBunker` (outer-hinged cardboard flaps unfold -> Pip hops in -> flaps close -> armored steel hatch clamps down for `15.5s`), triggers a `+2.5%` Mascot Vandalism Tax Fine, activates an eerie 3-layer pulsing crimson box alarm while ducking/warping factory music, and plays a distorted, glitching P.A.R.A.L.L.A.X. AI PA broadcast (`AudioTextToSpeech` DSP graph) reading the warning text.
+    - *Strike 3+ (Shared Across Crew, Shooter-Only Kill):* Shooting Pip or her sealed bunker ricochets a pastel-pink neon beam straight back, instantly killing **only the shooter** (`CauseId = "PipRicochet"`) and transforming `[TAB 03]` on their death screen into pastel-pink **`[TAB 03] // PIP_DOSSIER.EXE ^ ^`** featuring a mini Pip TV with a random happy face (`PipJoy`/`PipStarry`/`PipHappy`) and randomized teasing Pip quotes.
+- **Interactive CRT Terminal Boot Screen (`ReplicatedFirst.ParallaxBootScreen`):** Retro interactive terminal loading screen installed across both Lobby and Main Game.
+
+## Upcoming Monster Asset — SpireStalker (`Assets/SpireStalker/*`)
+- **3D Model & Rig (Imported to `Workspace.Scene` at `3.2×` scale = `21.4 × 23.6 × 24.4` studs):** Towering 4-legged arachnid spire-head horror monster (`8,610` tris, 19-bone skinned spider rig, crooked fluted black spire cranium, 3D hollowed-eye cracked bone-pale face mask, wild dark hair wisps, and splayed 5-talon skeletal hands). Ready for spider-gait animation & AI integration.

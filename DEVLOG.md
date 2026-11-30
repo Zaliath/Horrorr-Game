@@ -3544,3 +3544,43 @@
 - **New Dependencies:** None.
 - **Verification:** `loadstring` passed `3/3` (`0` errors); Play Solo verified `69/69` assets preloaded with `0` errors/warnings in `get_console_output`, `94852355551001` (`trackLen = 1.233`) firing `FreezeFrane` at `0.866s` with `delaySec = 0.125` (~`0.10s`) and clean teardown (`emoterClean = true`), and `testwhatever 18 false` showing `WhateverSilhouetteHL` (`hlFound = true`) with `screenGuiAppearedForViewer = false` and `previewClean = true`.
 - **Next Steps / Known Issues:** Commit open script drafts in Roblox Studio's **Drafts** widget.
+
+
+## 2026-11-29 — justhyne1205 (via Antigravity) — Pip & Parcel Mascots, Interactive CRT Boot Screen, & Factory/Chaser Bugfixes
+- **Summary of Changes:**
+  - **Pip & Parcel Mascots (`FactoryMascotController`, `LobbyMascotController`, `Assets/Mascots/*`):** Built and imported custom Blender 5.3 mascot rigs for **Pip** (`Workspace.Factory.PipMascot` + `Workspace.Factory.PipBoxBunker` in `"The game part"`) and **Parcel** (`Workspace.ParcelMascot` in `"Graveyard Express"` Lobby). Added pure GUI-vector pastel CRT expressions for Pip (`idle`, `blink`, `joy`, `starry`, `worried`, `shocked`, `panic`) and custom expressions + reactive purchase chatboxes for Parcel, anti-spam petting cooldown (`3.5s`) on both mascots, character-matched talking voice chirp SFX, tightened Pip's antenna micro-sway, and fixed Pip's Purge Protocol warning bounce & inward arm clipping.
+  - **Interactive CRT Terminal Loading Screen (`ReplicatedFirst.ParallaxBootScreen`):** Installed an interactive retro-CRT terminal boot/loading screen matching the game's terminal aesthetic across both `"Graveyard Express"` Lobby (`v209`) and `"The game part"` (`v639`).
+  - **Factory Arrival, Quota Incineration & Colossal Chaser Fixes (`ShiftService`, `MonsterService`, `ChaseMonsterController`, `v641`):** Fixed premature Colossal Skinwalker door-banging before the van entered the facility, fixed quota-miss incineration triggering cleanly, and fixed Colossal Skinwalker arms phasing through the garage shutter.
+- **Studio Paths Modified/Created:**
+  - `ReplicatedFirst.ParallaxBootScreen` (Lobby & Main Game)
+  - `Workspace.Factory.{PipMascot, PipBoxBunker}`, `Workspace.ParcelMascot` (Lobby)
+  - `StarterPlayer.StarterPlayerScripts.Client.Controllers.{FactoryMascotController, LobbyMascotController, ChaseMonsterController}`
+  - `ServerScriptService.Server.Services.{ShiftService, MonsterService}`
+- **Repository Files Modified/Created:** `Assets/Mascots/*`, `DEVLOG.md`, `GAME_DESIGN.md`.
+
+
+## 2026-11-29 — justhyne1205 (via Antigravity) — Pip 3-Strike Defense, Pink Pip Death Dossier, Upgraded Box Animation, Eerie Alarm & Glitched P.A.R.A.L.L.A.X. AI Voice
+- **Summary of Changes (`"The game part"`, `v649` -> `v656`):**
+  - **Invincible Shared 3-Strike Anti-Shooting System (`CombatService`, `TaxConfig`, `ShiftService`):** Made Pip 100% invincible against all firearms (multi-pellet shotguns count as 1 strike per shot; strikes reset in `ShiftService.ResetEverythingToZero`).
+    - *Strike 1:* Harmless pastel-pink spark ricochet + ping SFX + CRT glitch/recoil + shocked dialogue.
+    - *Strike 2:* Pip dives into `PipBoxBunker` (`15.5s` hide), applies `+2.5%` Corporate Mascot Vandalism Fine (`TaxConfig.DamageTaxPerKind.Mascot = 0.025`), and broadcasts a P.A.R.A.L.L.A.X. PA warning.
+    - *Strike 3+ (Shared Across Crew, Shooter-Only Lethality):* Any player who shoots Pip (or her sealed bunker) triggers a glowing pastel-pink ricochet beam back (`CombatController`) that instantly kills **only the shooter** (`LastThreatSource = "PipRicochet"`, `DeathService:RecordThreatDamage`) while innocent teammates stay alive.
+  - **Custom Pink Pip Death Dossier Card (`DeathService`, `DeathScreenController`):** On `CauseId == "PipRicochet"`, transforms `[TAB 03] // THREAT_DOSSIER.DAT` into pastel-pink **`[TAB 03] // PIP_DOSSIER.EXE ^ ^`** with a mini pastel-blue Pip CRT TV + pink bow (`PipFaceWidget`) randomly showing `PipJoy`, `PipStarry`, or `PipHappy` alongside 6 randomized teasing quotes spoken by Pip (cached per death so `UpdateOnly` refreshes don't flicker, and cleanly restored to standard red on non-Pip deaths).
+  - **Fixed Box Hinges & Upgraded Box Open / Pip Hop-In Choreography (`Workspace.Factory.PipBoxBunker`, `FactoryMascotController`):** Fixed swapped `Bunker_FlapL`/`Bunker_FlapR` outer crease pivots (plus dynamic `captureFlapHingeRig` and hiding `Box_17_Details.TapeSeam` while open/sealed), and rebuilt both hide (`~2.55s`) and emerge (`~2.42s`) animations with staggered `easeOutBack` flap opening, Pip anticipation crouch + smooth parabolic hop-in, weighted steel hatch descent/clamp + recoil shudder, and foley SFX.
+  - **Scary Eerie Box Alarm & Glitched P.A.R.A.L.L.A.X. AI Voice (`FactoryMascotController`, `AudioController`, `ShiftController`):** Added a 3-layer eerie box bunker alarm (`PipBoxAlarmMain`, `PipBoxAlarmPulse`, `PipBoxAlarmDrone`) synced with the crimson pulsing hatch beacon while `AudioController` smoothly ducks/warps `FactoryTheme` (`0.34 -> ~0.046`). Wired `ShiftController` `DispatchPA` (`VoiceMode == "ParallaxGlitch"`) to Roblox's native `AudioTextToSpeech` (`VoiceId = "2"`, `Pitch = 0.2`, `Speed = 0.94`, `Volume = 1.05`, `masterFader = 0.72`) through an overhead PA bandpass + subtle metallic vocoder shimmer + distortion (`0.26` base / `0.58–0.74` glitch bursts) + warehouse echo + real-time syllable-stutter & crimson banner text-glitch loop.
+- **Studio Paths Modified:**
+  - `Workspace.Factory.PipBoxBunker.{Bunker_FlapL, Bunker_FlapR}`
+  - `ReplicatedStorage.Shared.TaxConfig`
+  - `ServerScriptService.Server.Services.{CombatService, ShiftService, DeathService}`
+  - `StarterPlayer.StarterPlayerScripts.Client.Controllers.{CombatController, DeathScreenController, FactoryMascotController, AudioController, ShiftController}`
+- **New Dependencies:** Workspace attributes `PipShootStrikes`, `PipLastStrike`, `PipLastHitPos`, `PipLastShooterUserId`, `PipShootSeq`, `PipHideUntil`; `TaxConfig.DamageTaxPerKind.Mascot`; `DeathService` cause `"PipRicochet"`; `CombatFX` kind `"PipRicochet"`; `DispatchPA` fields `VoiceMode = "ParallaxGlitch"` & `SpeechText`.
+- **Verification:** `loadstring` passed across all modified scripts; Play Solo verified Strikes 1 -> 2 -> 3 (`RunDamageTaxAdd = 0.025`, `LastThreatSource = "PipRicochet"`), visual `screen_capture` confirmed Pink Pip Death Dossier (`PipJoy` & `PipStarry`) + clean normal-death red reset, verified outer-hinge flap opening (`FlapL=(+4.35, 3.35)`, `FlapR=(-4.39, 3.31)`, `TapeTrans=1`), verified alarm louder than ducked `FactoryTheme` (`0.046`), and verified `AudioTextToSpeech` loaded & played cleanly (`IsLoaded=true, IsPlaying=true`) with `0` script errors.
+
+
+## 2026-11-29 — justhyne1205 (via Antigravity) — SpireStalker 4-Legged Arachnid Horror Monster (Blender 5.3 Model & Studio Import Scaling)
+- **Summary of Changes:**
+  - **Blender 5.3 Sculpted & Rigged Horror Model (`Assets/SpireStalker/*`):** Built the towering 4-legged arachnid spire-head stalker (`4,462` verts / `8,610` tris, 2 material slots, zero Emissive map conflicts) with dry matte charred fibrous skin (`1024×1024` Color + Roughness), a unified seamless crooked/fluted conical spire head with 3D recessed hollow eye sockets and a painted `1024×1024` bone-pale cracked mask face, erratic curved dark cheek hair wisps, suspended teardrop torso with low-profile dorsal vertebrae, seamless wrists flowing into 5-talon splayed skeletal spider-hands, and a **19-bone Skinned Spider Armature** (`Root`, `Torso`, `Neck_01/02`, `Head`, `Spire_01/02`, `Leg_FL/FR/BL/BR_Upper -> Lower -> Hand/Foot`, `0` unweighted verts).
+  - **Roblox Studio Import Scaling (`"The game part"`, `v664`):** Scaled the imported skinned model (`Workspace.Scene`) cleanly by **`3.2×`** via `Model:ScaleTo()` (`6.7 × 7.4 × 7.6` -> **`21.4 × 23.6 × 24.4` studs**) while keeping its claws planted flush at `MinY = 1.91`.
+- **Studio Paths Modified:** `Workspace.Scene` (`The game part`, `v664`).
+- **Repository Files Created:** `Assets/SpireStalker/{SpireStalker.blend, SpireStalker_Roblox.fbx, SpireStalker_Roblox.glb, SpireStalker_Preview_*.png}`, `DEVLOG.md`, `GAME_DESIGN.md`, `LESSONS.md`, `.gitignore`.
+- **Next Steps / Known Issues:** Commit any open script drafts in Roblox Studio's **Drafts** widget; next step for `SpireStalker` is renaming/organizing into `MonsterModels`, adding spider-gait animations, and wiring its gameplay AI when ready.
