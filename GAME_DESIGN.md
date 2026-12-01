@@ -241,11 +241,11 @@ Two players: a driver and a navigator. The navigator sees the map and calls out 
   - Replaces static `CabInterior.TrackerScreen` & `CamMonitor` with a free starter `Screen_T1_Basic` (`CabDash`) + 2 starter `Camera`s (`RearHeader` & `CargoBulkhead`), enforcing `MaxPower` (`10` base + `2`/Engine tier) and `MaxMounts` (`8` base + `2`/Armor tier).
 - **13 Custom Blender 5.3 PBR Modules (`ReplicatedStorage.Assets.VanModules`, stocked in `ChuteShop`):**
   1. **`Camera` (`1×1`, `1 PWR`):** Dynamic placed CCTV camera feeding live channels to any placed Screen (Rear/Cargo angles counter `StareMonster`).
-  2. **4 Authentic `SA-80` & `CamMonitor` Progressive Screens:**
-     - `Screen_T1_Basic` (`2×2`, Free Starter, `1 PWR`): Compact `0.72×` `SA-80` CRT monitor toggling between Radar and 1-Ch `CamMonitor`.
-     - `Screen_T2_Courier` (`3×2`, `$160`, `2 PWR`): Full `0.96×` `SA-80 // ROUTE TRACKER` with `BRIGHT/CONTRAST/VOLUME` knobs, sun-hood, antenna & `SCAN` CCTV toggle.
-     - `Screen_T3_TacticalDual` (`4×2`, `$290`, `3 PWR`): Simultaneous side-by-side `SA-80` Route Tracker + 5-Ch `CamMonitorRig`.
-     - `Screen_T4_CommandArray` (`5×2`, `$460`, `4 PWR`): Triple-screen Command Array (`SA-80` Left + Main `CamMonitor` Center + Cargo Lookout `CamMonitor` Right).
+  2. **4 Authentic Custom Studio `SA-80` & `CamMonitor` Progressive Screens (`0` Blender `MeshPart`s, stocked in `ChuteShop` as `Mod_Screen_T1..T4`):**
+     - `Screen_T1_Basic` (`2×2`, Free Starter / `$60` `Mod_Screen_T1`, `1 PWR`): Battered `SA-40 // BUDGET SURPLUS` olive-grey CRT with electrical tape X-patch, glass crack, 1 cheap dial + bare metal shaft, bent coat-hanger stub antenna, dangling yellow wire, single `CAM` toggle button, and low-res Radar/1-Ch `CamMonitor` toggle.
+     - `Screen_T2_Courier` (`3×2`, `$160`, `2 PWR`): Full `SA-80+ // ROUTE TRACKER` (`CabDetail.Monitor` chassis, `BRIGHT/CONTRAST/VOLUME` dials, sun-hood) paired with a top-right bolt-on auxiliary `CamMonitor` pod (`CamBtn1..3`).
+     - `Screen_T3_TacticalDual` (`4×2`, `$290`, `3 PWR`): Unified `SA-120 DUAL` gunmetal armored console with full-width sun visor, chrome grab bar, center divider with guarded toggles & 5-LED signal bar, dual antennas, left `TrackerScreen` + 3 silver dials, and right `CamMonitor` + `CamBtn1..5`.
+     - `Screen_T4_CommandArray` (`5×2`, `$460`, `4 PWR`): Wrap-around 3-screen `SA-900 // PARALLAX` cockpit workstation with overhead visor + warm amber map-light, lower desk lip with keypad & encoders, center `CamMonitor` + `CamBtn1..5`, angled left `TrackerScreen` + 3 dials, angled right `CamMonitorLookout` + `STARE-LOCK` LED bar, `ThreatAlertBanner`, and dual high-gain antennas.
   3. **`Minigun` (`2×2`, `$380`, `3 PWR`, `2 MNT`, `150 rds`):** Manned rotary turret (`[E]` mount, `[LMB]` rapid fire, `[R]` `$45` reload) firing `MonsterService:ApplyCombatHit` tracers.
   4. **`Blade` (`3×1`, `$145`, `1 MNT`), `Spike` (`2×1`, `$110`, `1 MNT`), & `SpikedBumper` (`6×2`, `$260`, `2 MNT`):** Cleave/impale latching or rammed monsters (Window, Door, Cargo, Hitchhiker) **AND deal `-5%` to `-9%` recoil wear damage to `DeliveryVan`** (`DmgFront`/`DmgBody`) on impact so ramming isn't free.
   5. **`Ladder` (`2×4`, `$75`, `1 MNT`):** Climbable `VanClimb` truss giving quick access to `RoofExterior`.
