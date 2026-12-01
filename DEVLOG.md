@@ -3635,3 +3635,14 @@
     - Selected Polaroids burn **top → bottom** in green fire, cages crack **bottom → top**, and Polaroids pin onto `DeliveryVan.ContractCorkboard`. Unselected Polaroids burn **bottom → top**, `CageConnector` withers & snaps so cages fall to the floor, and cages rust/wither **top → bottom** within 5s.
   - **Contract Gameplay (`KarnaboMonster`, `MonsterService`, `ShiftService`, `dropcontracts` Cmdr):** Added `Karnabo` (neutral roadside pedestrian provoking on stare/flashlight/ram/gunshot), `IntoTheFog` (thick `Atmosphere` + Mothman/Crawlie fog spawns), `MothmanOmen` (perched `Monster15_Mothman` vision distortion + whispers until spotted), and `ContractPayoutMult` scaling in `ShiftService`.
 - **Verification:** `ALL_13_CONTRACT_SCRIPTS_COMPILED_OK`; Play Solo QA verified `CONTRACT_QA_GREEN shift1=3 fallenY=2.20 cleaned=true shift2=4 maxPicks=2`, `DeliveryVan.ContractCorkboard.PinnedPol_1`, and `0` game script errors in `get_console_output`.
+
+
+## 2026-12-01 — Antigravity — Monster16_Karnabo Watertight ToS-Safe Overhaul, 19-Joint Rig & Procedural Animation (`The game part`)
+- **Summary of Changes:**
+  - **Watertight & 100% ToS-Safe Organic Model (`ReplicatedStorage.Assets.Monsters.Monster16_Karnabo` & `Workspace.MonsterModels.Monster16_Karnabo`):**
+    - Rebuilt `Monster16_Karnabo` (`229` parts, `5.18 × 7.14 × 4.09` studs, `MinY = 0.000`) using `Block` `Part` + `SpecialMesh(MeshType=Sphere)` ellipsoids and overlapping `addCapsule` limb/trunk segments (`0` joint gaps).
+    - Removed all chest bumps/warts completely and dressed the upper torso in a unified tattered dark-burlap shoulder poncho + diagonal sash (`Fabric`), with smooth curved brow arches, glowing recessed eyes, floppy ears, wiry scalp hair, seamless 5-segment ringed trunk + flared lamprey mouth, 5-fingered clawed hands, and 4-toed bow-legs.
+  - **19-`Motor6D` Rig, `AnimSaves` & 60 FPS Procedural Animator (`KarnaboController`, `ControllerList`, `KarnaboMonster`, `MonsterService`, `BioSalvageDefs`, `spawnkarnabo`):**
+    - Rigged `19` `Motor6D` joints (`RootJoint`, `Neck`, `TrunkJ1..5`, `Shoulder/Elbow/WristL/R`, `Hip/Knee/AnkleL/R`) with `OrigC0` attributes and `5` `AnimSaves` `KeyframeSequence`s (`Idle`, `Walk`, `Suspicious`, `Roar`, `RunAttack`).
+    - Added 4-stage AI (`Idle`/`Walk` → `Suspicious` → `Roar` → `Chase`/`Attack`) with headshot crits, `$165` `Karnabo` BioSalvage corpse drops (`Part_OcularGlobe`, `Part_SeveredClaw`), and 60 FPS `Motor6D.C0` procedural animation (including left-arm trunk cradling).
+- **Verification:** `loadstring` compile check passed (`0` errors across all 7 scripts); 2 close-up Studio `screen_capture`s confirmed watertight silhouette and clean ToS-safe chest; Yggdrasil Live Preview (`karnabo_overhaul_preview.html`) streamed; Play Solo `spawnkarnabo` spawned `Workspace.Karnabo_Cmdr` (`state=Walk`, `motors=19`, `animating=true`) with `0` game script errors in `get_console_output`.
