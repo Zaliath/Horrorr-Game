@@ -267,3 +267,11 @@ Two players: a driver and a navigator. The navigator sees the map and calls out 
 
 ## Upcoming Monster Asset — SpireStalker (`Assets/SpireStalker/*`)
 - **3D Model & Rig (Imported to `Workspace.Scene` at `3.2×` scale = `21.4 × 23.6 × 24.4` studs):** Towering 4-legged arachnid spire-head horror monster (`8,610` tris, 19-bone skinned spider rig, crooked fluted black spire cranium, 3D hollowed-eye cracked bone-pale face mask, wild dark hair wisps, and splayed 5-talon skeletal hands). Ready for spider-gait animation & AI integration.
+
+## Ceiling Drop-Cage Contracts & Polaroid Modifiers (`ContractService` / `ContractController`)
+- **Physical Ceiling Drop-Cage Drafting (`Workspace.StartArea` Archway `X = -39, Y = 38.8 -> 6.35, Z = 272.4`):**
+  - Each round drops `MaxPicks + 2` compact wrought-iron cages (`CageTier_1..5` + `CageConnector` + floating glowing `PolaroidCard`) from the garage archway with clinking chain SFX (`Shift 1`: `1` pick / `3` cages; `Shift 2`: `2` / `4`; `Shift 3+`: `3` / `5`).
+  - **Selected Cage:** Polaroid burns **top → bottom** in green fire/glow, cage cracks **bottom → top** (`CageTier_1..5`), and the Polaroid pins onto `DeliveryVan.ContractCorkboard` with a red thumbtack.
+  - **Unselected Cages:** Polaroids burn **bottom → top** (orange embers), `CageConnector` withers & snaps so cages fall to the floor, then rust & wither **top → bottom** (`CageTier_5..1`) within 5s.
+- **6 Playable Polaroid Contracts (`ReplicatedStorage.Shared.ContractDefs`):**
+  - `Karnabo` (spawns neutral `Monster16_Karnabo` on roadsides; provokes on stare, flashlight, ram, or gunshot; `$165` kill bounty), `IntoTheFog` (`+45%` payout, `+25%` salvage, dense highway fog, Mothman & Crawlies emerge from fog), `MothmanOmen` (`+40%` payout, perched `Monster15_Mothman` camera distortion & whisper text until spotted), `CrawlieSwarm` (`+35%` payout, `+50%` salvage, 2× Crawlies), `BlackoutHighway` (`+40%` payout), and `ColossalGrounds` (`+65%` payout).
