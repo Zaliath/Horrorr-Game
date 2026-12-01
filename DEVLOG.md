@@ -3625,3 +3625,29 @@
     - Disabled `CanQuery` on all 4 `ShelfFrame`s / `ShelfTierGlow` / `CategoryHeader`s and enabled `CanQuery = true` on all shelf props + loose shop items; added client raycast exclusion for shelf frames and pulled `SpawnLooseShopItemForTether` spawns `1.35` studs clear of shelves.
     - Destroyed `PickupBoxPrompt` in `PackageService` (`hookDeliveryBox`, `refreshPromptState`) and stopped `ShiftController:updateBoxPromptVisibility` from re-enabling `[E]` on `DeliveryBox`es.
 - **Verification:** `ALL_9_SCRIPTS_COMPILED_OK`; Play Solo QA verified separated `Screen_T1_Basic` + `CamMonitor_T1` + `2` `Camera`s on starter van (`0` `MeshPart`s, `Massless=true`), `0` `MeshPart`s across all `15` `VanModules` and `VanHeavyPartsBay`/`VanUpgradesRackBay`, `TetherAction("Grab")` working on `Glock` and `Upg_OffRoadTireStack` with orange `PDATetherBeam`, `0` enabled `PickupBoxPrompt`s on `DeliveryBox`es, and `0` game script errors in `get_console_output`.
+
+
+## 2026-11-30 — Antigravity — 6 New Tiered Van Upgrades (Fuel, Power, Medbay, Glass, Horn, Shock) (`The game part`)
+- **Summary of Changes:**
+  - **Shared Catalog & Helpers (`VanUpgrades`, `ChuteShopDefs`):** Added 6 new 3-tier van stat upgrades to `VanUpgrades.Order` & `Defs` (alongside `IconAsset` metadata and gameplay multiplier helpers):
+    1. **`FuelTank` (Auxiliary Fuel Tank):** `-20% / -38% / -55%` fuel burn (`VanDrive`) and tops `VanFuel` to `100` on install.
+    2. **`Generator` (Auxiliary Power Bank):** `+4` Max Power, `+1` Max Mount (`VanBuildService`), and `+20%` `[Q]` boost recharge (`VanController`) per tier.
+    3. **`MedStation` (Cab Trauma Medbay):** Passively heals injured players inside `DeliveryVan` (`+2 / +4 / +6.5 HP/s`) and boosts stamina regen (`UpgradeService`).
+    4. **`ReinforcedGlass` (Ballistic Laminated Glass):** `-25% / -50% / -75%` windshield & side glass damage (`VanDamageService` + `GremlinMonster`), `+2.5s / +5.0s / +8.0s` Window Monster hold & `+15%/lv` fight punch bonus (`WindowMonster`), and slower Gremlin hood crawl (`GremlinMonster`).
+    5. **`SonicHorn` (Sonic Airhorn Array):** Boosts `[H]` horn volume/range (`VanDrive`), multiplies horn flinch/scatter (`+35% / +70% / +100%`) across `ChaseMonster` (up to `3` stun charges), `CargoMonster`, and `FogMonster`, and staggers/pushes back `WindowMonster` and `DoorMonster`.
+    6. **`ShockCoil` (Arc Shock Hull Coils):** Electrified roof coils automatically discharge (`45s / 28s / 16s` cooldown) to repel latched `WindowMonster`, `DoorMonster`, `CargoMonster`, or `GremlinMonster` threats with welding spark FX (`UpgradeService`).
+  - **Studio UI, 3D Van Attachments & ChuteShop Crates:** Added 6 pixel-styled rows (`Row_FuelTank..Row_ShockCoil`) to `StarterGui.PixelGame_VanUpgrades`, 6 massless welded attachment folders (`Group_FuelTank..Group_ShockCoil`) to `Workspace.DeliveryVan.UpgradeAttachments`, and 6 `DeliveryVan`-style Studio models (`0` `MeshPart`s) to `ReplicatedStorage.Assets.ChuteShop.ItemTemplates` + `Workspace.StartArea.ChuteShop.RightShelves.VanUpgradesRackBay`.
+  - **Services & Client Sync (`UpgradeService`, `VanBuildService`, `ShiftService`, `DeathService`, `WristService`, `UpgradeShopController`, `WristMenuController`):** Wired install hooks, budget refreshes, full shift resets, Wrist PDA `AUX SYSTEMS` status readout, and dynamic 3D attachment visibility.
+- **Studio Paths Modified/Created:**
+  - `ReplicatedStorage.Shared.{VanUpgrades, ChuteShopDefs}`
+  - `ReplicatedStorage.Assets.ChuteShop.ItemTemplates.Upg_{AuxFuelTank, PowerGenerator, CabMedStation, BallisticGlassKit, SonicAirhornKit, ArcShockCoil}`
+  - `Workspace.StartArea.ChuteShop.RightShelves.VanUpgradesRackBay`
+  - `Workspace.DeliveryVan.UpgradeAttachments.Group_{FuelTank, Generator, MedStation, ReinforcedGlass, SonicHorn, ShockCoil}`
+  - `Workspace.DeliveryVan.VanDrive`
+  - `StarterGui.PixelGame_VanUpgrades.Backdrop.Panel.UpgradesContainer`
+  - `ServerScriptService.Server.Services.{UpgradeService, VanBuildService, ShiftService, DeathService, WristService, VanDamageService}`
+  - `ServerStorage.Modules.Monsters.{WindowMonster, GremlinMonster, ChaseMonster, CargoMonster, FogMonster, DoorMonster}`
+  - `StarterPlayer.StarterPlayerScripts.Client.Controllers.{VanController, UpgradeShopController, WristMenuController}`
+- **New Dependencies:** Van attributes `UpgFuelTank`, `UpgGenerator`, `UpgMedStation`, `UpgReinforcedGlass`, `UpgSonicHorn`, `UpgShockCoil`, `VanShockReadyAt`; `VanBuildService:RefreshBudgets()`.
+- **Verification:** Edit-mode audit compiled `18/18` modified scripts (`0` failures) with `UIIssues=NONE` and `ShopIssues=NONE`; Play Solo verified all `10/10` UI rows visible, `UpgradeAction("Buy")` + `ChuteShopAction` checkout installing upgrades (`FuelTank=2`, `Generator=1`, `MedStation=1`, `ReinforcedGlass=1`, `SonicHorn=1`, `ShockCoil=1`), `VanPowerMax` `10->14` & `VanMountsMax` `8->9`, all 6 `Group_*` 3D parts toggling visible, `VanFuel` topping to `100`, `ReinforcedGlass` extending `WindowThreatDuration` to `11.5s`, `ShockCoil` auto-zapping `WindowMonster` (`WinAfterZap=''`, `VanShockReadyAt>0`), `MedStation` healing inside van (`50.0 -> 58.6` HP in `2.4s`), and `0` errors from our scripts in `get_console_output`.
+- **Next Steps / Known Issues:** Commit any open script drafts in Roblox Studio's **Drafts** widget.
