@@ -3715,3 +3715,16 @@
     - Created `ReplicatedStorage.Assets.Sounds.SpireStalker.{Roar, Step, JointCreak, VanSlam, TreeLeap}` + `MonsterMorph.Roar_SpireStalker` with distinct deep-thud / non-CreepyCrawlie active fallbacks ready for 1-click asset-ID swap once uploaded to Roblox.
 - **Studio Paths Modified/Created:** `ReplicatedStorage.Assets.Sounds.SpireStalker` (created), `ReplicatedStorage.Assets.Sounds.MonsterMorph.Roar_SpireStalker` (created), `ServerStorage.Modules.Monsters.SpireStalkerMonster`, `StarterPlayer.StarterPlayerScripts.Client.Controllers.SpireStalkerController`, `ServerScriptService.Server.Services.WristService`.
 - **Verification:** `loadstring` compile check `3/3`; Play Solo verified full `VanRetreat` timeline (`1_VAN_ROAR` → `2_VAN_SLAM hp=100->82 dmgBody=28` → `3_TREE_LEAP hpStill=82` → `4_DESPAWNED active=false`) with **0 console errors**.
+
+
+
+## 2026-11-30 — justhyne1205 (via Antigravity) — Wired Uploaded Custom SpireStalker Audio Assets (`v690`)
+- **Summary of Changes (`"The game part"`, `v690`):**
+  - Assigned all 5 uploaded custom SpireStalker audio asset IDs into `ReplicatedStorage.Assets.Sounds.SpireStalker`, `ReplicatedStorage.Assets.Sounds.MonsterMorph.Roar_SpireStalker`, `SpireStalkerController.SPIRE_FALLBACK_SFX`, and `WristService.MORPH_SOUND_BY_KIND.SpireStalker` (all at clean `PlaybackSpeed = 1.0`, zero distortion mud):
+    - `Roar` / `Roar_SpireStalker`: `rbxassetid://138299756689842`
+    - `Step`: `rbxassetid://101062873497448`
+    - `JointCreak`: `rbxassetid://109799169444765`
+    - `VanSlam`: `rbxassetid://117786614232695`
+    - `TreeLeap`: `rbxassetid://84408344277906`
+  - Updated `WristService:playServerMonsterSound` so piloted `[Q]` Roar plays the pure custom `SpireStalker_Roar` audio cleanly, `[E/LMB]` Attack layers `SpireStalker_VanSlam`, and `[R]` Special layers `SpireStalker_TreeLeap`.
+- **Verification:** `loadstring` passed (`SpireStalkerController=OK`, `WristService=OK`); verified all 6 `Sound` instances in `ReplicatedStorage.Assets.Sounds` hold the exact uploaded `rbxassetid://` IDs.
