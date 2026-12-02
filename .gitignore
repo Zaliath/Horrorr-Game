@@ -7,3 +7,15 @@ Thumbs.db
 *.blend2
 __pycache__/
 *.pyc
+
+# Obsidian personal UI state, themes & local plugin binaries (Vault/ markdown notes stay tracked)
+Vault/.obsidian/workspace.json
+Vault/.obsidian/workspace-mobile.json
+Vault/.obsidian/appearance.json
+Vault/.obsidian/community-plugins.json
+Vault/.obsidian/hotkeys.json
+Vault/.obsidian/graph.json
+Vault/.obsidian/cache
+Vault/.obsidian/plugins/
+Vault/.obsidian/themes/
+

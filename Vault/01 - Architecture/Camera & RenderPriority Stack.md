@@ -1,0 +1,41 @@
+---
+type: architecture
+status: live
+place: main
+tags:
+  - type/architecture
+  - status/live
+  - place/main
+  - system/camera
+updated: 2026-12-02
+---
+
+# Camera & RenderPriority Stack
+
+Back to [[00 - Dashboard]] · Related: [[Van & Physics Gotchas]] · [[Two-Place Architecture]]
+
+All camera modifiers follow a strict **Strip-Before-CameraModule → Apply-After-CameraModule** architecture so mouse aim never drifts and controllers never fight each other.
+
+---
+
+## Exact Frame Execution Order (`Enum.RenderPriority`)
+
+| Priority Value | Step Name | Owner Controller | Purpose |
+| --- | --- | --- | --- |
+| `Camera - 8` (`192`) | `HorrorAtmosphereCamPre` | `AtmosphereCameraController` | Strips previous frame's `appliedCamOffsetCF` and `appliedFovDelta` before Roblox's `CameraModule` reads `cam.CFrame`. |
+| `Camera - 6` (`194`) | `VanDamageShakePre` | `VanController` | Strips previous frame's `lastDmgShakeCF`. |
+| `Camera - 5` (`195`) | Monster Shake Pre Steps | `WindowMonsterController`, `ChaseMonsterController`, `DoorMonsterController`, `ForestHunterController`, `GremlinMonsterController`, `StareMonsterController`, `CargoMonsterController`, `PorchMonsterController`, `PhantomSemiController`, `FogMonsterController`, `HitchhikerController` | Each strips its own `lastAppliedShakeCF:Inverse()` cleanly before `CameraModule`. |
+| `Camera` (`200`) | Built-in `CameraModule` | Roblox Core | Samples mouse/gamepad input and updates `Custom` / `LockFirstPerson` camera. *(No-ops when `CameraType == Scriptable`.)* |
+| `Camera + 1` (`201`) | `VanSwitchLookKeep` | `VanController` | Re-applies chassis-local look vector for `0.4s` after `[C]` seat switches so Roblox's `VehicleCamera` cannot snap yaw/pitch to `0/-18°`. |
+| `Camera + 2` (`202`) | `VanChaseCameraStep` / `VanRemoteChaseCameraStep` | `VanController` | Drives 3rd-person `[V]` chase cam (`Scriptable`, van-locked X/Z, roof-origin occlusion ray, exponential smoothing, smooth speed/boost FOV) and 1st-person lean-out-window look-back. |
+| `Camera + 8` (`208`) | `HorrorAtmosphereCamPost` | `AtmosphereCameraController` | Applies handheld walk/sprint head-bob, idle breath, strafe/corner roll (`<= 1.8°`), collision jolt, combat recoil, and FOV push *(returns early when `CameraType == Scriptable`)* + updates 24 FPS VHS static snow/vignette. |
+| `Camera + 25` (`225`) | Monster Shake Post Steps | Monster Controllers | Additive monster impact/roar/lunge shakes (`cam.CFrame = cam.CFrame * shakeCF`). |
+| `Camera + 26` (`226`) | `VanDamageShakePost` | `VanController` | Additive van hull damage impact shake. |
+
+---
+
+## Rules for Adding Any New Camera Effect
+1. **NEVER apply additive camera offset/shake without a matching `Camera - N` pre-step that multiplies by `lastOffset:Inverse()`** — otherwise `CameraModule` feeds the shake back into mouse rotation every frame (cumulative aim drift).
+2. **NEVER drive a `Scriptable` camera via plain `RunService.RenderStepped:Connect`** — it executes *after* `Camera + 26`, fighting damage & monster shakes. Always use `BindToRenderStep` at `Camera + 2`.
+3. **Always clamp `dt = math.min(rawDt, 0.05)`** and use exponential damping `1 - math.exp(-dt * rate)` so FPS dips never cause camera snaps.
+4. **Always respect `SettingCameraShake`, `SettingViewBobbing`, and `SettingFOV`** attributes on `LocalPlayer`.

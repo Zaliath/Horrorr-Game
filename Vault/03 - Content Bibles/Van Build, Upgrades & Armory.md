@@ -1,0 +1,93 @@
+---
+type: content
+status: live
+place: main
+tags:
+  - type/content
+  - status/live
+  - place/main
+  - system/van
+  - system/combat
+updated: 2026-12-02
+---
+
+# Van Build, Upgrades, ChuteShop & Armory
+
+Back to [[00 - Dashboard]] · Related: [[Van & Physics Gotchas]] · [[Economy, Tax & Progression]] · [[Monsters Index]]
+
+---
+
+## 1. R.E.P.O.-Style PDA Physics Tether (`TetherGrabService` / `TetherGrabController`)
+- **Click-and-Hold `[LMB]`** fires a curved orange `Beam` from `ParallaxWristPDA.Screen.PDATetherEmitter` to `GrabAttachment`, levitating items with `AlignPosition` + `AlignOrientation` (scroll distance `3.2–11.0` studs, `[R]` rotate).
+- Works on `ChuteShop` shelf/pad items, `DeliveryBox` parcels, `OwnedVanModules`, mounted `DeliveryVan.PlacedVanModules` (`0.35s` hold-to-detach), `MonsterParts`, and `MonsterCorpses`.
+
+---
+
+## 2. Modular 3D Grid Van Build System (`VanBuildDefs` / `VanBuildService` / `VanBuildController`)
+Zero 2D build GUI — holding an `OwnedVanModule` near `DeliveryVan` illuminates 3D `SurfaceGui` grids across **12 rigid chassis-welded surfaces**. Releasing `[LMB]` over a valid green `W × H` footprint mounts & welds it cleanly.
+- **Budgets:** `MaxPower = 10` base (`+2`/Engine tier, `+4`/Generator tier) · `MaxMounts = 8` base (`+2`/Armor tier, `+1`/Generator tier).
+- **Free Starters:** `Screen_T1_Basic` (`CabDash`), `CamMonitor_T1` (`CabHeader`), and 2 `Camera`s (`RearHeader` & `CargoBulkhead`).
+
+### All 15 `ReplicatedStorage.Assets.VanModules`
+| Module | Size | Price | Power / Mount | Function |
+| --- | --- | --- | --- | --- |
+| `Camera` | `1×1` | Stock | `1 PWR` | Dynamic CCTV feed (Rear/Cargo angles counter [[StareMonster]]). |
+| `Screen_T1_Basic` | `2×2` | Free / `$60` | `1 PWR` | `SA-40 // BUDGET SURPLUS` CRT Route Tracker. |
+| `Screen_T2_Courier` | `2×2` | `$150` | `2 PWR` | `SA-80 // ROUTE TRACKER` with dials & sun-hood. |
+| `Screen_T3_TacticalDual` | `3×2` | `$260` | `3 PWR` | `SA-120 // TACTICAL TRACKER` w/ 5-LED signal bar & encoders. |
+| `Screen_T4_CommandArray` | `3×2` | `$400` | `4 PWR` | `SA-200 // PARALLAX TRACKER` w/ safety bumpers, map-light & `ThreatAlertBanner`. |
+| `CamMonitor_T1` | `2×2` | Free / `$80` | `1 PWR` | `CV-10` single-feed CCTV monitor (click to cycle). |
+| `CamMonitor_T2` | `3×2` | `$195` | `2 PWR` | `CV-50` 5-Ch + `ALL CAMS` multi-grid CCTV monitor. |
+| `Minigun` | `2×2` | `$380` | `3 PWR / 2 MNT` | Manned rotary turret (`[E]` mount, `[LMB]` fire, `[R]` `$45` reload / 150 rds). |
+| `Blade` | `3×1` | `$145` | `1 MNT` | Cleaves latching/rammed monsters *(inflicts `-5%` to `-9%` van recoil wear)*. |
+| `Spike` | `2×1` | `$110` | `1 MNT` | Impales latching/rammed monsters *(with recoil wear)*. |
+| `SpikedBumper` | `6×2` | `$260` | `2 MNT` | Heavy front ramming array *(with recoil wear)*. |
+| `Ladder` | `2×4` | `$75` | `1 MNT` | Climbable `VanClimb` truss to `RoofExterior`. |
+| `Chair` | `2×2` | `$90` | `1 MNT` | Bolted crew/gunner seat (`CanTouch = false`, `[E]` sit). |
+| `GunRack_Compact` | `2×2` | `$120` | — | 2-slot wall weapon rack with 3D mounted gun visuals. |
+| `GunRack_Heavy` | `3×3` | `$210` | `1 PWR / 1 MNT` | 4-slot heavy weapon rack. |
+
+---
+
+## 3. 10 Tiered Van Upgrades (`UpgradeService` / `VanUpgrades`, 3 Levels Each)
+Visible massless 3D parts under `DeliveryVan.UpgradeAttachments` (bought via `PixelGame_VanUpgrades` or `ChuteShop`):
+1. **`Engine`** — `+6` studs/s top speed/lv.
+2. **`Lights`** — Halogen Fog Bar (`+25` studs throw/lv).
+3. **`Armor`** — Bullbar & Grates (`-15%` ram/collision damage/lv).
+4. **`Cargo`** — `+4` parcel capacity/lv.
+5. **`FuelTank`** — `-20% / -38% / -55%` fuel burn + full tank top-up.
+6. **`Generator`** — `+4` Max Power, `+1` Max Mount, `+20%` `[Q]` boost regen/lv.
+7. **`MedStation`** — Cab Trauma Medbay (`+2 / +4 / +6.5` HP/s & stamina regen inside van).
+8. **`ReinforcedGlass`** — `-25% / -50% / -75%` glass damage, `+2.5/5/8s` [[WindowMonster]] hold, slower [[GremlinMonster]] crawl.
+9. **`SonicHorn`** — `+35% / +70% / +100%` `[H]` flinch, multi-charge [[Colossal Chaser]] stun & Window/Door stagger.
+10. **`ShockCoil`** — Auto-zap latched Window/Door/Cargo/Gremlin monsters (`45s / 28s / 16s` CD).
+
+- **Repair Bay (`VanDamageService`):** Tracks 6 zones (`Front`, `Body`, `Headlights`, `Windshield`, `WindowL`, `WindowR`), supports `FIX -1`, per-section `ALL`, and `REPAIR ALL -10%`.
+
+---
+
+## 4. Depot Armory & 8 Blender PBR Weapons (`CombatService` / `WeaponDefs`)
+2-slot loadout (`PixelGame_Hotbar` Slots `[5]`/`[6]`, `[Q]` Quick-Swap). **Fear trade-off:** Drawing any weapon stows your Flashlight (`FlashlightOn = false`); loud shots shrink `MonsterService` cooldowns and attract [[CreepyCrawlies]], [[ForestHunter]], [[Karnabo]], and [[Colossal Chaser]].
+
+| Weapon | Buy | Ammo Refill | Damage & Weakpoint | Reload | Noise | Best Against |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Flintlock** | `$85` | `$25 / 6` | `135` (`2.4×` weakpt) | `2.75s` | `220` | Chaser eye-flinch, big single burst |
+| **Glock** | `$160` | `$35 / 15` | `28` semi-auto | Fast | `95` | Quiet sidearm |
+| **Shotgun** | `$285` | `$45 / 8` | `24 × 8` pellets | Shell-by-shell | `175` | [[CreepyCrawlies]], [[PorchLurker]], [[CargoMonster]] |
+| **Rifle** | `$340` | `$55 / 24` | `34` select-fire | Mid | `145` | Mid-range sustain |
+| **Sniper** | `$440` | `$60 / 5` | `180` (`2.6×` weakpt, 4.5× scope) | `3.1s` | `230` | [[Colossal Chaser]] eye flinch (`1.45s`), [[ForestHunter]] eyes, [[Karnabo]] headshots |
+| **Crowbar** | `$45` | Free | `65` melee | None | `0` | Silent; breaks Crawlie grabs, 2-hits [[CargoMonster]] |
+| **Road Flare** | `$40` | `$25 / 2` | `28s` crimson light | Throw | `0` | Scatters Crawlies/[[Fogwardens]], repels [[PorchLurker]], blinds [[ProgenitorCrawlie]] |
+| **Bear Trap** | `$65` | `$45 / 1` | Ground snare (reusable) | Deploy | `0` | Crushes Crawlies; snares [[ForestHunter]] `4.6s` |
+
+---
+
+## 5. `ChuteShop` (`BUY GEAR` / `SELL BODIES`) & Tiered Flashlights
+- **23 physical shelf items** across 4 lit bays (`WeaponsRackBay`, `ItemsGearRackBay`, `VanUpgradesRackBay`, `VanHeavyPartsBay`), restocking in `1.5s`.
+- **Mode Switch (`[R]`):** Toggles Warm Amber (`BUY`) ↔ Phosphor Green (`SELL` for `BioSalvageService` corpses & Specimen Pouch parts) with hydraulic `DropShroud` checkout (`[E]` or pull lever).
+- **4 Flashlight Tiers (`FlashlightController`):**
+  - `Tier 0`: Basic spawn flashlight *(weak rim-flank vs [[ProgenitorCrawlie]])*
+  - `Tier 1` — `TacticalFlashlightPro` (`$95`) *(sears/strips armor on Progenitor)*
+  - `Tier 2` — `HeavyFloodTorch` (`$155`) *(wide high-output beam)*
+  - `Tier 3` — `UVAnomalyLight` (`$210`) *(blinds & loosens [[ProgenitorCrawlie]] grip)*
+- **Other Shelf Gear:** Medkits (`+55 HP`), Pepper Spray (`[X]` cone stun/repel), Adrenaline Stamina Kits, Hands-Free Shoulder Clips (`[T]`).

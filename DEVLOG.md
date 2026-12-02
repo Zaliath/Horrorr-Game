@@ -3785,3 +3785,12 @@
     - **`Low`, `High`, and `Ultra` Presets Left 100% Untouched.**
 - **Studio Paths Modified:** `StarterPlayer.StarterPlayerScripts.Client.Controllers.ForestAtmosphereController` (saved as `v738`).
 - **Verification:** `loadstring` passed (`COMPILE_OK`); Play Solo highway benchmark confirmed `Medium` vs `High`: visible tree parts `14,408 -> 5,891` (`-59%`), tree shadow casters `1,442 -> 21` (`-98.5%`), story prop parts `1,225 -> 53` (`-95.7%`), berm shadows `131 -> 0` (`-100%`), active foliage parts `2,358 -> 652` (`-72.4%`) — **`-62.9%` total rendered forest parts & `-98.6%` shadow casters** — with exact `100%` lossless restoration switching `Medium -> High -> Ultra`, visual `screen_capture` QA on open highway, and **0 game script errors** in `get_console_output`.
+
+
+## 2026-12-02 — justhyne1205 (via Antigravity) — Shared Team Obsidian Vault Added to GitHub (`Vault/`)
+- **Summary of Changes:**
+  - Added the complete **Graveyard Express Obsidian Knowledge Vault** (`45` interlinked Markdown notes, `0` broken links, `0` orphans) directly inside `Horrorr-Game/Vault/` so every teammate gets the full wiki, rules/gotchas, architecture index, 20 monster bibles, Blender/VFX/Lighting craft bibles, and interactive Kanban `Sprint Board.md` on their next `git pull`.
+  - Updated `.gitignore` to ignore personal Obsidian UI state, themes, caches, and third-party plugin JS binaries (`Vault/.obsidian/workspace*.json`, `appearance.json`, `community-plugins.json`, `hotkeys.json`, `graph.json`, `cache`, `plugins/`, `themes/`) so teammates never encounter tab/layout merge conflicts while keeping all `Vault/**/*.md` notes and shared `templates.json`/`types.json`/`core-plugins.json` tracked cleanly.
+  - Updated `README.md`, `GEMINI.md`, and `CLAUDE.md` together so both Antigravity and Claude teammates read and maintain `Vault/` consistently.
+- **Repository Files Added/Modified:** `Vault/` (`45` notes + shared `.obsidian` templates/types/core-plugins configs), `.gitignore`, `README.md`, `GEMINI.md`, `CLAUDE.md`, `DEVLOG.md`.
+- **Teammate Setup:** Pull `Horrorr-Game` → open Obsidian → **Open folder as vault** → select `Horrorr-Game/Vault`. Optional recommended free community plugins: **Dataview** (leave JS queries OFF), **Kanban**, and **Tasks**.

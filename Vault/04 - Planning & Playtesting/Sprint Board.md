@@ -1,0 +1,50 @@
+---
+kanban-plugin: board
+type: planning
+status: live
+place: both
+tags:
+  - type/planning
+  - status/live
+  - place/both
+updated: 2026-12-02
+---
+
+## Up Next (Prioritized)
+
+- [ ] Script [[Thumper]] (`Monster13_Thumper`) — AI, controller, `BestiaryDefs`, BioSalvage & Wrist Admin spawner
+- [ ] Script [[TimberMaw]] (`Monster14_TimberMaw`) — colossal forest/roadside threat AI & controller
+- [ ] Expand [[Mothman]] (`Monster15_Mothman`) — optional full roaming/flight AI beyond `MothmanOmen` cues
+- [ ] Build ChuteShop Bounty Board & BioSalvage Trophy Wall ([[Van Build, Upgrades & Armory]])
+- [ ] Sync stale sections in `Horrorr-Game/GAME_DESIGN.md` (`v728` `FogEnd = 210`, `UltraTreelineCount = 0`)
+
+
+## UI & Art Polish
+
+- [ ] Create 12+ unique 32×32 dithered pixel Monster Portraits ([[UI Placeholders & AssetCatalog]])
+- [ ] Create 16×16 `Icon_Calendar` pixel icon for Lobby `DailyLogin`
+- [ ] Consolidate secondary monster HUDs into `StarterGui.PixelGame_MonsterAlerts`
+- [ ] Upgrade Main-Game `PromptUIController` circular prompts to 16-bit square pixel keycaps
+- [ ] Polish remaining procedural micro-fills (Wrist Admin rows, Hotbar mini-bars, Flip Van sweep, Parcel cracks)
+
+
+## In Progress
+
+
+
+## Done (Recent Ships)
+
+- [x] `v738` Optimized `Medium` ForestQuality (`-63%` rendered forest parts, `-98.6%` shadow casters, `12 Hz` foliage throttle) while leaving `High` & `Ultra` untouched
+- [x] `v728` Fixed 3rd-person van chase-cam occlusion + far-fog streaming (`StreamingMinRadius = 512`, `Atomic` models)
+- [x] `v726` Restored all 11 original high-detail `Ultra` forest prefabs
+- [x] Built 8 Antigravity Skills + absorbed VFX, Weight Painting, PS1 Low-Poly & Horror Lighting tutorials
+- [x] Set up Obsidian Vault (`00 - Dashboard`), Global Rules, Dataview, Kanban & Tasks
+
+
+
+
+%% kanban:settings
+```
+{"kanban-plugin":"board","list-collapse":[false,false,false,false]}
+```
+%%

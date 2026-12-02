@@ -6,7 +6,7 @@ You are collaborating with a team of developers using both **Google Antigravity 
 ## 1. Start of Session (Sync & Read Context First)
 - **Pull Latest Changes:** Before reading files or answering, run `git pull` in the workspace terminal so you have the latest updates from teammates.
 - **Read Lessons Learned Before Starting:** Always read `LESSONS.md` first so you never repeat a past failure, wasted-token loop, or correction from previous runs.
-- **Read Single Source of Truth:** Always read `GAME_DESIGN.md` and `DEVLOG.md` in the root of this repository before planning or writing any code.
+- **Read Single Source of Truth:** Always read `GAME_DESIGN.md`, `DEVLOG.md`, and the shared Obsidian team vault under `Vault/` (starting with `Vault/00 - Dashboard.md` and `Vault/00 - Rules & Gotchas/`) before planning or writing any code.
 - **Inspect Live Studio via MCP:** Because this project uses Roblox Studio Team Create without Rojo, always use the **Roblox Studio MCP** to inspect the live `Workspace`, `ServerScriptService`, `ServerStorage`, and `ReplicatedStorage` hierarchy before creating or modifying scripts.
 
 ## 2. Core Technical & Architectural Rules
@@ -43,6 +43,7 @@ Mandatory rules for all Blender (`bpy`) / 3D modeling tasks:
 - **Remind to Commit Drafts:** Remind the user to commit any open script drafts in Roblox Studio's **Drafts** widget if Team Create Collaborative Editing is active.
 - **Keep `GAME_DESIGN.md` Up to Date:** Whenever a new gameplay idea, mechanic, monster, upgrade, or system is proposed that is not yet in `GAME_DESIGN.md`, add or update it in `GAME_DESIGN.md` so the design doc stays the single source of truth.
 - **Keep `UI_PLACEHOLDERS.md` Up to Date:** Whenever a placeholder UI element is added or replaced with final pixel art, add or remove its entry in `UI_PLACEHOLDERS.md`.
+- **Keep `Vault/` Up to Date:** When adding or changing monsters, systems, remotes/tags/attributes, assets, or playtest fixes, update the matching Obsidian notes under `Vault/` while preserving YAML frontmatter (`type`, `status`, `place`, `tags`, `updated`) and valid `[[WikiLinks]]`.
 - **Sync AI Instruction Files When Needed:** If a workflow convention, architectural rule, or cross-agent guideline changes in a way teammates' AIs should follow, update `GEMINI.md`, `CLAUDE.md`, and `README.md` together (preserving developer-specific notes like attribution lines). If no rule changes are needed, just continue updating `DEVLOG.md`.
 - **Self-Improvement Loop (`LESSONS.md`):** Every run or so, audit the saved logs of recent runs (`DEVLOG.md` plus your agent's saved run transcripts/logs when accessible) to find every place an agent failed, wasted tokens/time, or was corrected by the team. Add each new lesson to `LESSONS.md` as a short **rule + reason**. If an existing rule turns out wrong or outdated, fix or remove it—the next run should never repeat a mistake.
 - **Update `DEVLOG.md`:** Before finishing your response, **ALWAYS append a concise entry to the BOTTOM of `DEVLOG.md`** (oldest at top, newest at bottom — **NEVER prepend at the top**) containing:
