@@ -3925,3 +3925,13 @@
 - **Summary of Changes (`"The game part"`, `v755`):**
   - Wired all 4 user-imported Blender PBR `MeshPart`s (`Flashlight_Lv0_Rusty` `rbxassetid://88675404558374`, `Flashlight_Lv1_Tactical` `rbxassetid://136153476446131`, `Flashlight_Lv2_Floodlight` `rbxassetid://130229024967486`, `Flashlight_Lv3_SuperLight` `rbxassetid://133728733335429`, each with full `SurfaceAppearance` PBR maps) into `ReplicatedStorage.Assets.Tools.FlashlightModels` (`Flashlight_Lv0..3`) and `ReplicatedStorage.Assets.ChuteShop.ItemTemplates` (`Item_TacticalFlashlightPro`, `Item_HeavyFloodTorch`, `Item_UVAnomalyLight`), aligned `-Z` forward (`CFrame.Angles(math.rad(90), 0, 0)`), scaled to hand/shelf sizes, and cleaned up the raw 30-stud imports from `Workspace`.
 - **Verification:** Play Solo verified `LV0_INHAND tier=0 maxBat=45 mesh=rbxassetid://88675404558374 SA=true`, live tier-swap `lv1 -> lv2 -> lv3` with all `SurfaceAppearance` PBR textures intact, `screen_capture` visual QA, and **0 game console errors** before saving (`v755`).
+
+
+## 2026-12-03 — Riplatki (via Antigravity) — Proportional Optics Boost Across All 4 Flashlight Levels (`v757`)
+- **Summary of Changes (`"The game part"`, `v757`):**
+  - Raised brightness, spill, bounce, and engine-valid reach (`<= 60` per `SpotLight` + tiered `FarOffset` relays) proportionally across **all 4 tiers** in `FlashlightDefs` and softened Level 0's flicker floor (`0.26` min stutter / `0.64` waver) in `FlashlightController` so Level 0 is readable in pitch-black darkness while preserving strong tier progression:
+    - **Level 0 (`LV0 RUSTY LIGHT`):** `32` studs (`5.2` hotspot / `1.15` spill / `0.55` bounce, no far relay).
+    - **Level 1 (`LV1 TAC LIGHT`):** `54`-stud reach (`46` hotspot + `40` far at `-14`, `9.2` / `2.10` / `3.20` brightness).
+    - **Level 2 (`LV2 FLASHLIGHT`):** `80`-stud reach (`60` hotspot + `56` far at `-24`, `14.0` / `3.20` / `5.80` brightness).
+    - **Level 3 (`LV3 SUPER LIGHT`):** `96`-stud reach (`60` hotspot + `60` far at `-36`, `20.0` / `4.60` / `9.20` brightness).
+- **Verification:** `loadstring` compile check passed (`COMPILE OK`); Play Solo outdoor dark-night highway QA verified both **Level 0** (`hsRange=32 hsBri=4.75 spBri=1.05`, clearly visible road & lane markings) and **Level 3** (`hsRange=60 hsBri=20.00 spBri=4.60 farRange=60 farBri=9.20`), `screen_capture` visual QA, and **0 game console errors** before saving (`v757`).
