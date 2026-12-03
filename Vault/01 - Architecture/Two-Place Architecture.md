@@ -19,14 +19,14 @@ Both places belong to **Universe `10777912870`** and share the `--!strict` modul
 
 ## 1. Main Game — `The game part` (`placeId: 93445054108906`)
 
-### Server Services (`ServerScriptService.Server.Services` — 26 Live)
+### Server Services (`ServerScriptService.Server.Services` — 27 Live)
 | Domain | Services |
 | --- | --- |
 | **Core Framework** | `DataService`, `ReplicationService`, `AntiExploitService`, `MonetizationService` |
 | **Core Loop & Map** | `MapService`, `ShiftService`, `PackageService`, `ChuteService`, `SalvageService`, `TrafficService` |
 | **Van & Modular Build** | `VanDamageService`, `VanBuildService`, `UpgradeService`, `TetherGrabService` |
 | **Shops & Economy** | `ShopService`, `ChuteShopService`, `BioSalvageService`, `TaxService` |
-| **Player, Combat & PDA** | `CombatService`, `FlashlightService`, `SprintService`, `EmoteService`, `WristService`, `DeathService` |
+| **Player, Combat & PDA** | `CombatService`, `FlashlightService`, `SprintService`, `StatusEffectService`, `EmoteService`, `WristService`, `DeathService` |
 | **Threats & Modifiers** | `MonsterService`, `ContractService` |
 
 ### Server Modules (`ServerStorage.Modules`)
@@ -34,18 +34,18 @@ Both places belong to **Universe `10777912870`** and share the `--!strict` modul
 - `ChunkBuilder` — Pooled HorrorKit road/house/forest/landmark/prop chunk builder (`GROUND_TOP_Y = 0.86`, `ROAD_BOTTOM_Y = 0.26`, `ROAD_DECK_Y = 1.11`).
 - `Monsters/` *(16 active AI modules)*: `CargoMonster`, `ChaseMonster`, `CreepyCrawlieMonster`, `DoorMonster`, `FogMonster`, `ForestHunter`, `GremlinMonster`, `HitchhikerMonster`, `KarnaboMonster`, `PhantomSemiMonster`, `PorchMonster`, `ProgenitorMonster`, `SpireStalkerMonster`, `StareMonster`, `WindowMonster`, `WulverMonster`.
 
-### Client Controllers (`StarterPlayerScripts.Client.Controllers` — 54 Live)
+### Client Controllers (`StarterPlayerScripts.Client.Controllers` — 55 Live)
 | Domain | Controllers |
 | --- | --- |
 | **Core & Preload** | `NetController`, `AssetPreloadController`, `CmdrController`, `NotificationController`, `PromptUIController`, `VFXController` |
 | **Camera, Audio & World** | `CameraController`, `AtmosphereCameraController`, `AudioController`, `RainController`, `ForestAtmosphereController`, `WildlifeAmbianceController`, `PurgeFireController` |
 | **Delivery Van** | `VanController`, `VanAnimController`, `VanAudioController`, `VanBuildController`, `VanCamController`, `VanImmersionController`, `DashController` |
 | **Core Loop & Shops** | `ShiftController`, `SalvageChestController`, `UpgradeShopController`, `PersonalUpgradeController`, `ChuteShopController`, `CombatShopController`, `BioSalvageController`, `ContractController`, `FactoryMascotController` |
-| **Player, Gear & UI** | `WristMenuController`, `HotbarController`, `SprintController`, `FlashlightController`, `CarryAnimController`, `TetherGrabController`, `CombatController`, `EmoteController`, `DeathScreenController` |
+| **Player, Gear & UI** | `WristMenuController`, `HotbarController`, `HealthBarController`, `SprintController`, `FlashlightController`, `CarryAnimController`, `TetherGrabController`, `CombatController`, `EmoteController`, `DeathScreenController` |
 | **Monsters (16)** | `CargoMonsterController`, `ChaseMonsterController`, `CreepyCrawlieController`, `DoorMonsterController`, `FogMonsterController`, `ForestHunterController`, `GremlinMonsterController`, `HitchhikerController`, `KarnaboController`, `PhantomSemiController`, `PorchMonsterController`, `ProgenitorController`, `SpireStalkerController`, `StareMonsterController`, `WindowMonsterController`, `WulverController` |
 
-### Shared Modules (`ReplicatedStorage.Shared` — 21 Live)
-`BestiaryDefs`, `BioSalvageDefs`, `ChuteShopDefs`, `CombatVFX`, `Config`, `ContractDefs`, `CosmeticDefs`, `EmoteChoreography`, `Enums`, `Loader`, `LobbyEmoteDefs`, `NetDefs`, `Spring`, `TaxConfig`, `Types`, `UITheme`, `Util`, `VanBuildDefs`, `VanDamage`, `VanUpgrades`, `WeaponDefs`.
+### Shared Modules (`ReplicatedStorage.Shared` — 22 Live)
+`BestiaryDefs`, `BioSalvageDefs`, `ChuteShopDefs`, `CombatVFX`, `Config`, `ContractDefs`, `CosmeticDefs`, `EmoteChoreography`, `Enums`, `Loader`, `LobbyEmoteDefs`, `NetDefs`, `Spring`, `StatusEffectDefs`, `TaxConfig`, `Types`, `UITheme`, `Util`, `VanBuildDefs`, `VanDamage`, `VanUpgrades`, `WeaponDefs`.
 
 ### `StarterGui` Templates (14 Live)
 `PixelGame_Armory`, `PixelGame_BioSalvage`, `PixelGame_CombatHUD`, `PixelGame_Hotbar`, `PixelGame_MonsterAlerts`, `PixelGame_Notification`, `PixelGame_PersonalUpgrades`, `PixelGame_ShiftHUD`, `PixelGame_Speedometer`, `PixelGame_Stamina`, `PixelGame_VanImmersion`, `PixelGame_VanUpgrades`, `PixelGame_WristPDA`, `Realism Mod` *(plus runtime procedural `DeathScreenGui`)*.

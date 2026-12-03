@@ -39,7 +39,8 @@ All 10 Lobby templates (`BayHUD`, `DailyLogin`, `Dossier`, `Emotes`, `Garage`, `
 | --- | --- | --- | --- | --- |
 | Wrist PDA Admin Console Controls | `PixelGame_WristPDA...Page_Admin` | `WristMenuController` | Procedural `UITheme.WireButton` rows | Pixel `CmdRow_Template` / `OptionTemplate` styling |
 | Main-Game Proximity Prompts | Runtime `BillboardGui`s | `PromptUIController` | Circular keybadge + dual-arc ring | 16-bit square pixel keycap + pip hold bar (matching Lobby) |
-| Hotbar Mini-Bar Fills | `PixelGame_Hotbar...Slot_1..4.FillTrack.Fill` | `HotbarController` | Flat `Frame` fill bar | Micro segmented `Pip_*` or pixel-bordered slice |
+| Hotbar Mini-Bar Fills | `PixelGame_Hotbar...Slot_1..3.FillTrack.Fill` | `HotbarController` | Flat `Frame` fill bar | Micro segmented `Pip_*` or pixel-bordered slice |
+| Survival Health & Status Icons | Runtime `PixelGame_Health.HealthRoot` | `HealthBarController` | Procedural 16×16 `EditableImage` icons & hatch tile | Optional `AssetCatalog` uploads |
 | Flip Van Cooldown Overlay | `PixelGame_Speedometer...FlipVanBtn.CooldownFill` | `VanController` | Flat semi-transparent `Frame` | Pixel dither sweep / pip countdown |
 | Parcel Damage Cracks | `PixelGame_ShiftHUD...WireframeParcel.Crack1/2` | `ShiftController` | Rotated diagonal `Frame` lines | Dedicated pixel crack overlays over `Icon_ParcelWireframe` |
 | Remote Van Mini Boost Fill | `PixelGame_WristPDA...MiniBoostTrack.MiniBoostFill` | `WristMenuController` | Flat `Frame` fill | Micro segmented `Pip_*` row |
