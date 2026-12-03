@@ -3794,3 +3794,13 @@
   - Updated `README.md`, `GEMINI.md`, and `CLAUDE.md` together so both Antigravity and Claude teammates read and maintain `Vault/` consistently.
 - **Repository Files Added/Modified:** `Vault/` (`45` notes + shared `.obsidian` templates/types/core-plugins configs), `.gitignore`, `README.md`, `GEMINI.md`, `CLAUDE.md`, `DEVLOG.md`.
 - **Teammate Setup:** Pull `Horrorr-Game` → open Obsidian → **Open folder as vault** → select `Horrorr-Game/Vault`. Optional recommended free community plugins: **Dataview** (leave JS queries OFF), **Kanban**, and **Tasks**.
+
+
+## 2026-12-02 — Riplatki (via Antigravity) — Subtle Edge Fisheye / Wide-Angle POV Lens Effect (`v740`)
+- **Summary of Changes (`"The game part"`, `v740`):**
+  - Added a two-part optical edge fisheye lens effect to `AtmosphereCameraController` inside `HorrorAtmosphereOverlay` (`DisplayOrder = -5`, strictly beneath HUDs) and the `Camera - 8` / `Camera + 8` strip-and-apply pipeline:
+    - **3D Wide-Angle Peripheral Perspective:** Smooth `+8.0°` `FISHEYE_FOV_ADD` via `smoothFisheyeFov` (clamped `<= 112°`), automatically ramping to `0` while `CombatIsAiming == true`, respecting `SettingFisheye ~= false`, and leaving `Scriptable` cameras untouched.
+    - **Baked Brown-Conrady Barrel-Curved `EditableImage` Layers (`384×216`, generated once on boot):** `FisheyeLensVignette` (`ZIndex = 1`, radial elliptical vignette + soft rounded corner curvature, breathing dynamically with threat/fatigue/speed) and `FisheyeBarrelCurvature` (`ZIndex = 3`, edge-weighted curved scanlines with `FISHEYE_BARREL_K = 0.24` + subtle outer-edge chromatic rim), with graceful fallback to the original 4-frame vignette/scanlines if `CreateEditableImage` is unavailable.
+- **Studio Paths Modified:** `StarterPlayer.StarterPlayerScripts.Client.Controllers.AtmosphereCameraController` (saved as `v740`).
+- **New Dependencies / Attributes:** Optional `LocalPlayer` attribute `SettingFisheye` (defaults to enabled when `~= false`).
+- **Verification:** `loadstring` compile check passed (`COMPILE OK`); Play Solo verified `HorrorAtmosphereOverlay` (`DisplayOrder = -5`), `FisheyeLensVignette` (`Visible = true`, `ImageTransparency = 0.29`), `FisheyeBarrelCurvature` (`Visible = true`, `ImageTransparency = 0.10`), `FieldOfView = 78.00` at `SettingFOV = 70` with `LookDot = 1.00000` (zero aim drift), visual `screen_capture` QA, and **0 game console errors** in `get_console_output`.
