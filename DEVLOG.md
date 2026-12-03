@@ -3831,3 +3831,11 @@
     - Renders green current HP (amber/red at low HP), dark teal missing HP, `1.5s` flashing orange cap drain, white `EffectiveMax` marker, right-stacked diagonal-hatched debuff chunks (max 6 + gray `+N` overflow, min `8px`), cyan Capacity Buff cap, Shield outline on Resistance, baked `16×16` pixel icons above each chunk with hover/tap tooltips, and compact `SLOWED X% | ...` summary line.
 - **Studio Paths Created/Modified:** `ReplicatedStorage.Shared.NetDefs`, `ReplicatedStorage.Shared.StatusEffectDefs`, `ServerScriptService.Server.Services.StatusEffectService`, `ServerScriptService.Server.Core.ServiceList`, `SprintService`, `TetherGrabService`, `ChuteShopService`, `ShiftService`, `StarterPlayer.StarterPlayerScripts.Client.Controllers.HealthBarController`, `ControllerList` (saved as `v744`).
 - **Verification:** `loadstring` compile check passed on all 10 scripts (`COMPILE OK`); Play Solo verified startup `BaseMax=125 EffMax=123 SpeedMult=0.968 Wt=8`, multi-debuff test (`Sniper` + `BearTrap` + `Jerrycan` = `Wt=44`, `Hunger`, `Thirst`, `1.5s` smooth drain `123.0 -> 112.2 -> 93.7`, `SpeedMult=0.741`), `Client` UI (`Vis=true`, `HP 106 / 107`, hatched segments + icons), visual `screen_capture` QA, and **0 game console errors** in `get_console_output` before saving (`v744`).
+
+
+## 2026-12-02 — Riplatki (via Antigravity) — Persistent Uncapped Hunger & Thirst (`v746`)
+- **Summary of Changes (`"The game part"`, `v746`):**
+  - Removed automatic between-shift recovery on `Hunger` and `Thirst` in `StatusEffectService` so both persist after finishing a shift until actively relieved (e.g., Rad-Cola Vending Machine).
+  - Removed the `100` severity clamp and per-effect `MaxPenalty` caps (`math.huge` in `StatusEffectDefs`, raised `MaxSpeedPenalty = 0.25`) so Hunger & Thirst keep climbing past `100` (still safely floored globally by `MIN_MAX_HP_RATIO = 0.20 * BaseMax`).
+- **Studio Paths Modified:** `ReplicatedStorage.Shared.StatusEffectDefs`, `ServerScriptService.Server.Services.StatusEffectService` (saved as `v746`).
+- **Verification:** `loadstring` compile check passed (`COMPILE OK`); Play Solo verified `ShiftPhase=Prep | BaseMax=125 EffMax=55 | Hunger=160 Thirst=140 SpeedMult=0.700` (zero decay in Depot, uncapped past `100`) with **0 game console errors** in `get_console_output` before saving (`v746`).
