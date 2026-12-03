@@ -3878,3 +3878,18 @@
     - `HealthBarController` reads `BagTrayOpen` and smoothly lifts `PixelGame_Health.HealthRoot` above `BagTray` while open (`8px+` clearance, `56.5px` gap observed at Studio viewport), returning to `Y = 0.822` when closed.
 - **Studio Paths Modified:** `StarterGui.PixelGame_Hotbar` (`Slot_4`, `BagTray`), `StarterPlayer.StarterPlayerScripts.Client.Controllers.HotbarController`, `StarterPlayer.StarterPlayerScripts.Client.Controllers.HealthBarController` (saved as `v749`).
 - **Verification:** `loadstring` compile check passed on `HotbarController` and `HealthBarController` (`COMPILE OK`); Play Solo verified `BackpackTier` `0 → 1 → 3` (`336×58` → `442×58`, `BagTray` `118×54` → `322×54` showing `[J] GLOCK 9MM`, `[K] SPARE FUEL`, `[L] PEPPER SPRAY`), `screen_capture` visual QA (`healthBottom=331.0 < trayTop=387.5 < trayBottom=441.5 < rootTop=444.5`), and **0 game console errors** in `get_console_output` before saving (`v749`).
+
+
+## 2026-12-02 — Riplatki (via Antigravity) — 4-Tier Flashlight Levels (`Lv 0..3`), Battery Health & Tiered Flickering (`v750`)
+- **Summary of Changes (`"The game part"`, `v750`):**
+  - **Shared 4-Tier Spec (`ReplicatedStorage.Shared.FlashlightDefs`):**
+    - **Level 0 (`LV0 RUSTY LIGHT`, Starter):** `45s` battery health (dies fast), continuous `0.85` baseline flicker, `18`-stud hotspot range / `1.45` brightness, no far relay, corroded-metal starter look.
+    - **Level 1 (`LV1 TAC LIGHT`, `$95`, Shift 1):** `110s` battery, reduced `0.30` occasional flicker, `34`-stud hotspot + `24`-stud far relay, `3.6` brightness.
+    - **Level 2 (`LV2 FLASHLIGHT`, `$165`, Shift 2):** `210s` battery, `0.0` baseline flicker (steady!), `54`-stud hotspot + `44`-stud far relay, `7.2` brightness.
+    - **Level 3 (`LV3 SUPER LIGHT`, `$210`, Shift 3):** `360s` battery, `0.0` baseline flicker + `0.35×` monster-flicker resistance, `78`-stud hotspot + `62`-stud far relay, `11.5` brightness.
+  - **Server Battery & Upgrade Lifecycle (`FlashlightService`, `ChuteShopDefs`, `ChuteShopService`):**
+    - Added server-authoritative `FlashlightBattery`, `FlashlightMaxBattery`, and `FlashlightCharging` attributes with `0.25s` Heartbeat drain while ON, auto-shutoff at `0`, fast recharge when OFF in Depot/Van, `20%` emergency recovery in the field, `OnTierUpgraded` / `RefillBattery` helpers, tier-colored `Handle` + `LensCap` visuals, and guaranteed `ItemsGearRackBay` shelf stocking (`pool[2]`).
+  - **Client Optics & Hotbar HUD (`FlashlightController`, `HotbarController`):**
+    - Implemented baseline tier flickering, `< 25%` low-battery dimming & stutter, tier-driven `Hotspot`/`Spill`/`FarSpot`/`BounceLight` optics, and live Hotbar `Slot_1` tier name + battery percentage/status bar (`DEAD [0%]` / `ON` / `CHG` / `OFF`).
+- **Studio Paths Created/Modified:** `ReplicatedStorage.Shared.FlashlightDefs`, `ReplicatedStorage.Shared.ChuteShopDefs`, `ServerScriptService.Server.Services.FlashlightService`, `ServerScriptService.Server.Services.ChuteShopService`, `StarterPlayer.StarterPlayerScripts.Client.Controllers.FlashlightController`, `StarterPlayer.StarterPlayerScripts.Client.Controllers.HotbarController` (saved as `v750`).
+- **Verification:** `loadstring` compile check passed on all 6 scripts (`COMPILE OK`); Play Solo verified Level 0 drain (`44.7 → 43.3` in 1.5s, `Range=18`, `farEnabled=false`, `flickers=true`), Level 1–3 progression (`MaxBattery` `110/210/360`), Level 3 steady beam (`Range=78`, `farEnabled=true`, `delta=0.000`), `screen_capture` Hotbar Slot 1 QA (`LV3 SUPER LIGHT | 96% ON [F]`), and **0 game console errors** in `get_console_output` before saving (`v750`).
