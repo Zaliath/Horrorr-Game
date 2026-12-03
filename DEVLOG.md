@@ -3919,3 +3919,9 @@
   - **Plug-and-Play FBX Auto-Loader (`FlashlightService`):**
     - Updated `buildFlashlightToolForTier` to accept both short names (`Flashlight_Lv0..3`) and exact Blender FBX import names (`Flashlight_Lv0_Rusty`, `Flashlight_Lv1_Tactical`, `Flashlight_Lv2_Floodlight`, `Flashlight_Lv3_SuperLight`), auto-create an aligned `Handle` + `LensAttachment`, auto-scale raw imports to hand size, and weld all child `MeshPart`s.
 - **Verification:** `loadstring` compile check passed (`COMPILE OK`); Play Solo verified `tier=0 maxBat=45 modelTier=0` with **0 game console errors** before saving (`v754`).
+
+
+## 2026-12-03 — Riplatki (via Antigravity) — Wired Imported Blender PBR Flashlight `MeshPart`s into Tools & `ChuteShop` (`v755`)
+- **Summary of Changes (`"The game part"`, `v755`):**
+  - Wired all 4 user-imported Blender PBR `MeshPart`s (`Flashlight_Lv0_Rusty` `rbxassetid://88675404558374`, `Flashlight_Lv1_Tactical` `rbxassetid://136153476446131`, `Flashlight_Lv2_Floodlight` `rbxassetid://130229024967486`, `Flashlight_Lv3_SuperLight` `rbxassetid://133728733335429`, each with full `SurfaceAppearance` PBR maps) into `ReplicatedStorage.Assets.Tools.FlashlightModels` (`Flashlight_Lv0..3`) and `ReplicatedStorage.Assets.ChuteShop.ItemTemplates` (`Item_TacticalFlashlightPro`, `Item_HeavyFloodTorch`, `Item_UVAnomalyLight`), aligned `-Z` forward (`CFrame.Angles(math.rad(90), 0, 0)`), scaled to hand/shelf sizes, and cleaned up the raw 30-stud imports from `Workspace`.
+- **Verification:** Play Solo verified `LV0_INHAND tier=0 maxBat=45 mesh=rbxassetid://88675404558374 SA=true`, live tier-swap `lv1 -> lv2 -> lv3` with all `SurfaceAppearance` PBR textures intact, `screen_capture` visual QA, and **0 game console errors** before saving (`v755`).
