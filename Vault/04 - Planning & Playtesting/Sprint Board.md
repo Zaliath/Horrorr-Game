@@ -34,6 +34,7 @@ updated: 2026-12-02
 
 ## Done (Recent Ships)
 
+- [x] `v775` Forced First Person in Main Game (kept `[V]` 3rd-person van cam, audited all `Modal` cursor unlocks, `[Y]`/`[U]` Prep shortcuts & FP box carry framing)
 - [x] `v738` Optimized `Medium` ForestQuality (`-63%` rendered forest parts, `-98.6%` shadow casters, `12 Hz` foliage throttle) while leaving `High` & `Ultra` untouched
 - [x] `v728` Fixed 3rd-person van chase-cam occlusion + far-fog streaming (`StreamingMinRadius = 512`, `Atomic` models)
 - [x] `v726` Restored all 11 original high-detail `Ultra` forest prefabs

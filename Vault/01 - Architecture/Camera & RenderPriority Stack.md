@@ -7,7 +7,7 @@ tags:
   - status/live
   - place/main
   - system/camera
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # Camera & RenderPriority Stack
@@ -15,6 +15,14 @@ updated: 2026-12-02
 Back to [[00 - Dashboard]] · Related: [[Van & Physics Gotchas]] · [[Two-Place Architecture]]
 
 All camera modifiers follow a strict **Strip-Before-CameraModule → Apply-After-CameraModule** architecture so mouse aim never drifts and controllers never fight each other.
+
+## Forced First-Person Standard (`The game part`, `v775`)
+- **Main Game Default:** `StarterPlayer.CameraMode = Enum.CameraMode.LockFirstPerson` (`CameraMinZoomDistance = 0.5`, `CameraMaxZoomDistance = 0.5`). *(Lobby `"Graveyard Express"` remains 3rd-person for Emotes/Cosmetics.)*
+- **3rd-Person Exceptions (Temporary Only):**
+  - **Van `[V]` Chase Cam (`VanController`):** Temporarily switches to `Classic` + `Scriptable` while `[V]` is active in a van seat, and immediately restores `LockFirstPerson` (`0.5/0.5`) when toggling `[V]` off or exiting the van.
+  - **Death Screen & Colossal Chaser Cinematic Grab (`DeathScreenController`, `ChaseMonsterController`):** Temporarily uses `Classic` (unlocking cursor for Death Screen / cinematic throw view) and always restores `LockFirstPerson` (`0.5/0.5`) on close/respawn.
+  - **`DoorMonsterController` & `WristMenuController`:** Always restore `LockFirstPerson` (`0.5/0.5`) on foot (preserving `[V]` chase cam when closing Wrist PDA inside the van).
+- **Modal Cursor Hygiene:** Every closed-by-default modal (`PixelGame_VanUpgrades`, `PixelGame_PersonalUpgrades`, `PixelGame_Armory`, `PixelGame_WristPDA`, `PixelGame_QuotaModal`, `PaystubModal`, `SalvageChest`, `Emotes`, `BagTray [4]`) uses `Modal = true` so the cursor unlocks ONLY while open; active on-foot HUDs (`CarriedCorpseHUD`, Hotbar Slots `1–4`) MUST keep `Modal = false` so mouse-look stays locked. Top-bar Prep actions support `[Y]` (Start/Ready Shift) and `[U]` (Quota Terminal).
 
 ---
 
