@@ -90,4 +90,4 @@ Visible massless 3D parts under `DeliveryVan.UpgradeAttachments` (bought via `Pi
   - `Tier 1` — `TacticalFlashlightPro` (`$95`) *(sears/strips armor on Progenitor)*
   - `Tier 2` — `HeavyFloodTorch` (`$155`) *(wide high-output beam)*
   - `Tier 3` — `UVAnomalyLight` (`$210`) *(blinds & loosens [[ProgenitorCrawlie]] grip)*
-- **Other Shelf Gear:** Medkits (`+55 HP`), Pepper Spray (`[X]` cone stun/repel), Adrenaline Stamina Kits, Hands-Free Shoulder Clips (`[T]`).
+- **Other Shelf Gear:** Field Utility Backpack (`$95`, worn 3D pack — expands Specimen Pouch from `1–2` → `8`, adds a 3rd Weapon/Gear Slot, `3×` Jerrycan & `6×` Pepper Spray at `+6` base weight + item weight), Medkits (`+55 HP`), Pepper Spray (`[X]` cone stun/repel), Adrenaline Stamina Kits, Hands-Free Shoulder Clips (`[T]`).

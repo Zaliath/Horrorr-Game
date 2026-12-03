@@ -3839,3 +3839,14 @@
   - Removed the `100` severity clamp and per-effect `MaxPenalty` caps (`math.huge` in `StatusEffectDefs`, raised `MaxSpeedPenalty = 0.25`) so Hunger & Thirst keep climbing past `100` (still safely floored globally by `MIN_MAX_HP_RATIO = 0.20 * BaseMax`).
 - **Studio Paths Modified:** `ReplicatedStorage.Shared.StatusEffectDefs`, `ServerScriptService.Server.Services.StatusEffectService` (saved as `v746`).
 - **Verification:** `loadstring` compile check passed (`COMPILE OK`); Play Solo verified `ShiftPhase=Prep | BaseMax=125 EffMax=55 | Hunger=160 Thirst=140 SpeedMult=0.700` (zero decay in Depot, uncapped past `100`) with **0 game console errors** in `get_console_output` before saving (`v746`).
+
+
+## 2026-12-02 — Riplatki (via Antigravity) — Field Utility Backpack (`Item_FieldBackpack`) & Dynamic Carry Caps (`v746`)
+- **Summary of Changes (`"The game part"`, `v746`):**
+  - **3D Model & ChuteShop Item (`ReplicatedStorage.Assets.ChuteShop.ItemTemplates.Item_FieldBackpack`, `ChuteShopDefs`, `ChuteShopService`):**
+    - Built a 14-part stylized Field Utility Backpack (olive canvas pack, leather straps, brass buckles, side utility pouches, bedroll, side-clipped specimen containment tube) always stocked in `ItemsGearRackBay` (`$95`), welding onto the player's back (`EquippedFieldBackpack`) when purchased and persisting across respawns.
+  - **PEAK-Style Capacity vs. Weight Trade-Off (`BioSalvageDefs`, `BioSalvageService`, `CombatService`, `SalvageService`, `StatusEffectService`, `BioSalvageController`, `HotbarController`):**
+    - **Without the Field Backpack:** Specimen carry is capped at **`1–2`** (`2` unarmed, `1` when carrying a primary weapon in `WeaponSlot1`), Weapons/Gear at `2`, Jerrycans at `1`, Pepper Spray at `3`.
+    - **With the Field Backpack:** Expands Specimen cap to **`8`**, unlocks a **3rd Weapon/Gear Slot (`WeaponSlot3`)** accessible in the `MISC` hotbar slot & `[Q]` Quick-Swap, raises Jerrycan cap to **`3`** and Pepper Spray cap to **`6`**, while adding `+6` base bag weight plus the weight of stowed Slot 3 gear/specimens/jerrycans.
+- **Studio Paths Created/Modified:** `ReplicatedStorage.Assets.ChuteShop.ItemTemplates.Item_FieldBackpack`, `BioSalvageDefs`, `ChuteShopDefs`, `StatusEffectDefs`, `ChuteShopService`, `BioSalvageService`, `CombatService`, `SalvageService`, `StatusEffectService`, `BioSalvageController`, `HotbarController` (saved as `v746`).
+- **Verification:** `loadstring` compile check passed on all 10 scripts (`COMPILE OK`); Play Solo verified `ShelfProp_Item_FieldBackpack` stocked on `ItemsGearRackBay`, `GetPouchCapacity` (`2` unarmed → `1` with `Glock` → `8` with `HasFieldBackpack`), live `StatusWeight` (`15` → `31` with Pack `+6` & Slot 3 `Crowbar +10`), `screen_capture` visual QA, and **0 game console errors** in `get_console_output` before saving (`v746`).
