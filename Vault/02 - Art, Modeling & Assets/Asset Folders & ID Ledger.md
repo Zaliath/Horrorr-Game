@@ -24,6 +24,7 @@ Back to [[00 - Dashboard]] · Related: [[Blender 5.3 to Roblox Pipeline]] · [[M
 | `blender/` | 109 | Working local `.blend` & intermediate exports — *keep untracked in git!* | Local Blender archive |
 | `ColossalConcept/` | 10 | Colossal Skinwalker concept renders & source files | `ReplicatedStorage.Assets.Monsters.Monster6_Skinwalker` |
 | `EncounterBoard/` | 8 | Encounter/dispatch board models & textures | `Workspace.StartArea` / `LobbyMap` |
+| `Flashlights/` | 27 | `Flashlights_All4.blend`, 4 Cycles PBR-baked `.fbx` models (`Lv0`–`Lv3`), `1024×1024` maps (`Albedo+AO`, `Roughness`, `Metallic`, `Normal`) & 5 studio renders | `ReplicatedStorage.Assets.Tools.FlashlightModels` (via `Ctrl+M` Import 3D) |
 | `ForestOverhaul/` | 14 | `ForestPack1_Trees`, `ForestPack2_Foliage`, `ForestPack3_Props` (`.blend`/`.fbx`/`.glb` + matte PBR + renders) | `ReplicatedStorage.Assets.Forest` (11 prefabs) |
 | `Houses/` | 11 | `House_A_Cabin`, `House_B_Suburban`, `House_C_Ranch` | `ReplicatedStorage.Assets.MapModels.HorrorKit_Houses` |
 | `Landmarks/` | 10 | `CoveredBridge`, `PoliceRoadblock`, `BurningWreck` | `ReplicatedStorage.Assets.MapModels.HorrorKit_Props` |

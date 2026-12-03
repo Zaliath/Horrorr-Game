@@ -3905,3 +3905,17 @@
     - Replaced the broken sideways-cylinder placeholder with 4 properly `-Z`-aligned multi-part models (`Flashlight_Lv0..3`, 9/18/15/22 parts). `FlashlightService:buildFlashlightToolForTier` supports both multi-part `Model`s and imported `.fbx` `MeshPart`s and swaps the player's `Flashlight` tool automatically when upgrading `0 → 1 → 2 → 3`.
 - **Studio Paths Created/Modified:** `ReplicatedStorage.Assets.Tools.FlashlightModels` (`Flashlight_Lv0..3`), `ReplicatedStorage.Shared.FlashlightDefs`, `ServerScriptService.Server.Services.FlashlightService`, `ServerStorage.Modules.Monsters.ProgenitorMonster` (saved as `v752`).
 - **Verification:** `loadstring` compile check passed (`COMPILE OK`); Play Solo verified clean spawn at `tier=0 maxBat=45 modelTier=0 parts=9` (`LV0 RUSTY LIGHT | 74% ON [F]`), `OnTierUpgraded` model swapping `lv1(18) -> lv2(15) -> lv3(22)`, `screen_capture` visual QA, Blender `Preview_Flashlights_All4.png` inspection, and **0 game console errors** before saving (`v752`).
+
+
+## 2026-12-03 — Riplatki (via Antigravity) — High-Craft Cycles PBR Blender Flashlights (`Lv 0..3`) & Plug-and-Play `.fbx` Auto-Loader (`v754`)
+- **Summary of Changes (`Assets\Flashlights\` & `"The game part"`, `v754`):**
+  - **Blender 5.3 High-Craft PBR Flashlights (`C:\Users\abrah\OneDrive\Documents\GitHub\Horrorr-Game\Assets\Flashlights\`):**
+    - Rebuilt all 4 flashlights with revolved 32-segment lathed profiles, true hollow parabolic reflectors + interior bulbs/LEDs, beveled machined details, smooth-by-angle shading, and Cycles-baked `1024×1024` PBR maps (`Albedo+AO`, `Roughness`, `Metallic`, `Normal` packed with Blender 5.3 Non-Color reload):
+      - `Flashlight_Lv0_Rusty.fbx` (~2,584 tris): Stepped dented tin barrel, crooked riveted top switch, corroded retaining ring, hollow reflector + glass incandescent bulb, wire hanger loop.
+      - `Flashlight_Lv1_Tactical.fbx` (~3,992 tris): Matte-black anodized barrel with cut grip grooves, chamfered hex collar, 3 neck cooling fins, 6 beveled strike-bezel teeth, hollow reflector + Cree LED, pocket clip.
+      - `Flashlight_Lv2_Floodlight.fbx` (~2,068 tris): Beveled slate industrial body, twin side battery pods in steel straps, hazard-stripe side plates, oversized flared flood bell with safety-amber collar, hollow mirror reflector, 4 cage bars, chamfered top bridge handle.
+      - `Flashlight_Lv3_SuperLight.fbx` (~2,842 tris): Gunmetal titanium core, twin armored heatsink shrouds with 6 cooling fins, glowing cyan focus collar, true triple-optic recessed mirror cups, top tactical rail, glowing side charge tube, armored end-cap + D-ring.
+    - Verified all 5 Cycles studio renders (`Preview_Flashlights_All4.png` + `Preview_Lv0..3.png`).
+  - **Plug-and-Play FBX Auto-Loader (`FlashlightService`):**
+    - Updated `buildFlashlightToolForTier` to accept both short names (`Flashlight_Lv0..3`) and exact Blender FBX import names (`Flashlight_Lv0_Rusty`, `Flashlight_Lv1_Tactical`, `Flashlight_Lv2_Floodlight`, `Flashlight_Lv3_SuperLight`), auto-create an aligned `Handle` + `LensAttachment`, auto-scale raw imports to hand size, and weld all child `MeshPart`s.
+- **Verification:** `loadstring` compile check passed (`COMPILE OK`); Play Solo verified `tier=0 maxBat=45 modelTier=0` with **0 game console errors** before saving (`v754`).
