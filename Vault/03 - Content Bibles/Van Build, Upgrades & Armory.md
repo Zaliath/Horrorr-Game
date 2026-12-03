@@ -8,7 +8,7 @@ tags:
   - place/main
   - system/van
   - system/combat
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # Van Build, Upgrades, ChuteShop & Armory
@@ -90,7 +90,7 @@ Visible massless 3D parts under `DeliveryVan.UpgradeAttachments` (bought via `Pi
   - `Level 1` — `Item_TacticalFlashlightPro` (`LV1 TAC LIGHT`, `$95`, Shift 1): `110s` battery, occasional flicker (`0.30`), `54`-stud reach (`46` hotspot + `40` far relay at `-14`), `9.2` hotspot / `2.10` spill / `3.20` far brightness *(sears/strips armor on Progenitor)*.
   - `Level 2` — `Item_HeavyFloodTorch` (`LV2 FLASHLIGHT`, `$165`, Shift 2): `210s` battery, zero baseline flicker (`0.0`), `80`-stud reach (`60` hotspot + `56` far relay at `-24`), `14.0` hotspot / `3.20` spill / `5.80` far brightness.
   - `Level 3` — `Item_UVAnomalyLight` (`LV3 SUPER LIGHT`, `$210`, Shift 3): `360s` battery, zero baseline flicker (`0.0`), `96`-stud reach (`60` hotspot + `60` far relay at `-36`), `20.0` hotspot / `4.60` spill / `9.20` far brightness *(blinds & loosens [[ProgenitorCrawlie]] grip; strongly resists monster flicker)*.
-  - *Models, Shoulder Harness & Recharge:* Everyone spawns at `Level 0` (no gamepass tier skip); `FlashlightService` dynamically swaps `Flashlight_Lv0..3` models from `ReplicatedStorage.Assets.Tools.FlashlightModels`. `[T]` Shoulder Clip is **locked until buying `Item_BatteryCrate` (`$50`)** in `ChuteShop` (`UnlockedShoulderClip`), which mounts a flush-fitted R6 `ShoulderFlashlightHarness` with chest/shoulder/cross straps, clamp cradle, status LED, aux battery pack, and the player's mounted Blender PBR flashlight. Fast-charges when OFF in Depot or seated in `DeliveryVan`; emergency trickle up to `20%` when OFF in the field; `Item_BatteryCrate` refills battery to `100%`.
+  - *Models, Shoulder Harness & AA Batteries:* Everyone spawns at `Level 0` (no gamepass tier skip); `FlashlightService` dynamically swaps `Flashlight_Lv0..3` models from `ReplicatedStorage.Assets.Tools.FlashlightModels`. `[T]` Shoulder Clip is **locked until buying `Item_BatteryCrate` (`$50`)** in `ChuteShop` (`UnlockedShoulderClip`), which unlocks the flush-fitted R6 `ShoulderFlashlightHarness` without auto-clipping or auto-turning ON the flashlight (`FlashlightOn` stays as-is so battery is never wasted). **Zero passive/Depot/Van auto-recharge:** flashlights never recharge by themselves—players scavenge physical **AA Batteries (`+45%` charge each)** spawned across the map by `ChunkBuilder` (house porches, roadside/pull-off car wrecks, burning wrecks, police roadblocks/blockades) and inside **Emergency Salvage Chests (`SalvageService` Bay 03)**, carrying up to `3 / 5 / 7 / 9` spares (scaled by `BackpackTier`) and loading them via `[R]` (unarmed on foot) or `HotbarController` Slot 3 / Bag Tray `[J/K/L]`.
 - **3 Survival Bag Tiers (`ChuteShop` — `BackpackTier` `0 → 3`):**
   - `Tier 0` (No Bag): `1–2` Specimens (`2` unarmed / `1` w/ primary weapon), `2` Weapons, `1` Jerrycan, `3` Pepper Spray (`0` wt).
   - `Tier 1` — `Item_CinchBundle` (`$55`, Shift 1): Minecraft-style hip bundle sack (`4` Specimens, `2` Weapons, `2` Jerrycans, `4` Pepper Spray, `+2` wt).
