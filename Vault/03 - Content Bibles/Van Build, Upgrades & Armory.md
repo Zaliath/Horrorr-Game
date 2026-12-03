@@ -90,4 +90,9 @@ Visible massless 3D parts under `DeliveryVan.UpgradeAttachments` (bought via `Pi
   - `Tier 1` — `TacticalFlashlightPro` (`$95`) *(sears/strips armor on Progenitor)*
   - `Tier 2` — `HeavyFloodTorch` (`$155`) *(wide high-output beam)*
   - `Tier 3` — `UVAnomalyLight` (`$210`) *(blinds & loosens [[ProgenitorCrawlie]] grip)*
-- **Other Shelf Gear:** Field Utility Backpack (`$95`, worn 3D pack — expands Specimen Pouch from `1–2` → `8`, adds a 3rd Weapon/Gear Slot, `3×` Jerrycan & `6×` Pepper Spray at `+6` base weight + item weight), Medkits (`+55 HP`), Pepper Spray (`[X]` cone stun/repel), Adrenaline Stamina Kits, Hands-Free Shoulder Clips (`[T]`).
+- **3 Survival Bag Tiers (`ChuteShop` — `BackpackTier` `0 → 3`):**
+  - `Tier 0` (No Bag): `1–2` Specimens (`2` unarmed / `1` w/ primary weapon), `2` Weapons, `1` Jerrycan, `3` Pepper Spray (`0` wt).
+  - `Tier 1` — `Item_CinchBundle` (`$55`, Shift 1): Minecraft-style hip bundle sack (`4` Specimens, `2` Weapons, `2` Jerrycans, `4` Pepper Spray, `+2` wt).
+  - `Tier 2` — `Item_CourierPouch` (`$115`, Shift 2): Cross-body leather satchel pouch (`6` Specimens, `3` Weapons / `Slot 3`, `2` Jerrycans, `5` Pepper Spray, `+4` wt).
+  - `Tier 3` — `Item_FieldBackpack` (`$195`, Shift 3): Heavy external-frame expedition rucksack (`8` Specimens, `3` Weapons / `Slot 3`, `3` Jerrycans, `6` Pepper Spray, `+6` wt).
+- **Other Shelf Gear:** Medkits (`+55 HP`), Pepper Spray (`[X]` cone stun/repel), Adrenaline Stamina Kits, Hands-Free Shoulder Clips (`[T]`).

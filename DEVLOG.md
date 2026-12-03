@@ -3850,3 +3850,19 @@
     - **With the Field Backpack:** Expands Specimen cap to **`8`**, unlocks a **3rd Weapon/Gear Slot (`WeaponSlot3`)** accessible in the `MISC` hotbar slot & `[Q]` Quick-Swap, raises Jerrycan cap to **`3`** and Pepper Spray cap to **`6`**, while adding `+6` base bag weight plus the weight of stowed Slot 3 gear/specimens/jerrycans.
 - **Studio Paths Created/Modified:** `ReplicatedStorage.Assets.ChuteShop.ItemTemplates.Item_FieldBackpack`, `BioSalvageDefs`, `ChuteShopDefs`, `StatusEffectDefs`, `ChuteShopService`, `BioSalvageService`, `CombatService`, `SalvageService`, `StatusEffectService`, `BioSalvageController`, `HotbarController` (saved as `v746`).
 - **Verification:** `loadstring` compile check passed on all 10 scripts (`COMPILE OK`); Play Solo verified `ShelfProp_Item_FieldBackpack` stocked on `ItemsGearRackBay`, `GetPouchCapacity` (`2` unarmed → `1` with `Glock` → `8` with `HasFieldBackpack`), live `StatusWeight` (`15` → `31` with Pack `+6` & Slot 3 `Crowbar +10`), `screen_capture` visual QA, and **0 game console errors** in `get_console_output` before saving (`v746`).
+
+
+## 2026-12-02 — Riplatki (via Antigravity) — 3-Tier Survival Bag Progression (`Cinch Bundle` → `Courier Pouch` → `Expedition Pack`) (`v747`)
+- **Summary of Changes (`"The game part"`, `v747`):**
+  - **3 High-Craft 3D Bag Models (`ReplicatedStorage.Assets.ChuteShop.ItemTemplates`):**
+    - `Item_CinchBundle` (16 parts): Minecraft-style bulging leather sack with pinched neck, braided hemp drawstring ring, flared ruffled top collar folds, dangling knot tails, brass toggle bead & belt clip (worn on hip).
+    - `Item_CourierPouch` (22 parts): Rounded waxed-canvas & saddle-leather cross-body satchel with curved storm flap, twin brass clasps, front zip pocket & side-clipped glowing specimen vial (worn on low hip/back).
+    - `Item_FieldBackpack` (30 parts): External aluminum-frame expedition rucksack with padded shoulder harness, sternum strap, storm hood, leather compression straps, lashed tarp bedroll & caged bio-specimen canister (worn on back).
+  - **Tiered `BackpackTier` (`0 → 1 → 2 → 3`) Scaling (mirrors `FlashlightTier`):**
+    - `Tier 0` (No Bag): `1–2` Specimens, `2` Weapons, `1` Jerrycan, `3` Pepper Spray (`+0` wt).
+    - `Tier 1` (`Item_CinchBundle`, `$55`, Shift 1): `4` Specimens, `2` Weapons, `2` Jerrycans, `4` Pepper Spray (`+2` wt).
+    - `Tier 2` (`Item_CourierPouch`, `$115`, Shift 2): `6` Specimens, `3` Weapons (`WeaponSlot3`), `2` Jerrycans, `5` Pepper Spray (`+4` wt).
+    - `Tier 3` (`Item_FieldBackpack`, `$195`, Shift 3): `8` Specimens, `3` Weapons (`WeaponSlot3`), `3` Jerrycans, `6` Pepper Spray (`+6` wt).
+    - `ChuteShopService` guarantees the current shift's highest unlocked bag tier is stocked in `ItemsGearRackBay` (`pool[1]`).
+- **Studio Paths Created/Modified:** `ReplicatedStorage.Assets.ChuteShop.ItemTemplates.Item_CinchBundle`, `Item_CourierPouch`, `Item_FieldBackpack`, `BioSalvageDefs`, `ChuteShopDefs`, `StatusEffectDefs`, `ChuteShopService`, `BioSalvageService`, `CombatService`, `SalvageService`, `StatusEffectService`, `HotbarController` (saved as `v747`).
+- **Verification:** `loadstring` compile check passed on all 9 scripts (`COMPILE OK`); Play Solo verified `ShelfBundle=true`, `Tmpls=(16,22,30)`, `Cap=(2,1,4,6,8)`, `Wt=(15,17,19,21)` across `BackpackTier = 0..3`, and **0 game console errors** in `get_console_output` before saving (`v747`).
