@@ -4003,3 +4003,14 @@
   - **Reverse Stow & Flashlight Pull Animations (`BagAnimController`):**
     - Added `Stow:*` reverse reach-and-tuck animations (carrying the 3D prop into the bag and vanishing on grab) and `Flashlight` pull-out visibility hiding during reach.
 - **Verification:** `loadstring` compile check passed (`ALL 4 COMPILE OK`); Play Solo verified `BagStore` (`BagSlot1=Flashlight`, `FlashlightOn=false`, `BagPullKind=Stow:Flashlight`), `BagStore(2, Jerrycan)`, `BagSwap(1, 2)`, `BagRemove(1)`, Hotbar `Slot1=IN BAG [K]`, `Slot3=JERRYCAN`, `DragGhost=OK`, `screen_capture` HUD QA, and **0 new game console errors** before saving (`v770`).
+
+
+## 2026-12-03 — Riplatki (via Antigravity) — Optimized Oil Trail & Lighter Fire System (`OilFireService` / `OilFireController`, `v772`)
+- **Summary of Changes (`"The game part"`, `v772`):**
+  - **3D `"Gas Canister"` & `"Lighter"` Tools + `ChuteShop` Kit (`Item_OilFireKit`, `$75`):**
+    - Built multi-part crimson `"Gas Canister"` (`OilPourStream` spout emitter) and brushed-brass stormproof Zippo `"Lighter"` (`WickFlame`, `LighterGlow`, `FlintSparks`) in `ReplicatedStorage.Assets.Tools`, plus `Item_OilFireKit` in `ChuteShopDefs` (`ItemsGearRackBay`).
+  - **Spatial-Hashed, Frontier-Driven `OilFireService` (`ServiceList`):**
+    - Replaced `O(N²)` `GetDescendants()` / `GetTouchingParts()` / `SelectionBox` / unanchored-part physics with a **`CELL_SIZE = 6` spatial hash grid + neighbor adjacency graph + `0.11s` burning frontier queue**, single downward `Raycast` surface-normal alignment (`Anchored`, `CanCollide = false`), `MAX_TOTAL_NODES = 160` pool recycling, decimated `PointLight`s (`<= 12`) and crackle `Sound`s (`<= 4`), `22s` burn + `6s` scorch fade-out, O(1) player burn DoT, and `MonsterService` flare-repel + fire burn damage (`18` dmg/tick). Road Flares (`CombatService`) also ignite nearby oil trails.
+  - **Client Controls, Hotbar & Bag Storage (`OilFireController`, `HotbarController`, `ChuteShopService`, `BagAnimController`):**
+    - Hold `[LMB]` with `"Gas Canister"` to pour oil; click `[LMB]` with `"Lighter"` for flint sparks, strike SFX, and `11`-stud standoff ignition; both tools integrate with Hotbar Slot 3 (`OIL CAN`, `LIGHTER`) and `BagSlot1..3` drag-and-drop / `[J/K/L]` stow & pull animations.
+- **Verification:** `loadstring` compile check passed (`ALL 10 COMPILE OK`); Play Solo verified `GrantKit` (`OilFuel=100`, `HasLighter=true`), 5-node oil pour (`Anchored=true`, zero `SelectionBox`/`InnerBox`), `0.95s` fire cascade (`FireNodes=5`, decimated `Lights=2`, `Sounds=1`, `Emitters=5`), `screen_capture`, and **0 new game console errors** before saving (`v772`).
