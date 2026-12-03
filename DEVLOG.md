@@ -3952,3 +3952,13 @@
     - **Forward / Backward Depth Parallax:** Moving forward gently scales the HUD closer (`UIScale` + subtle radial perspective push) and springs back; moving backward recedes slightly.
     - **Strafe, Bobbing, Jump/Fall & Van Driving:** Adds grounded figure-8 walk/sprint view-bobbing, idle breathing, strafe counter-sway, jump/fall G-force with landing thump, and seated `DeliveryVan` acceleration/road micro-rumble, while respecting dynamic base-position updates (`HealthBarController` `BagTray` lift) and `UITheme.PulsePop` tweens with zero drift.
 - **Verification:** `loadstring` compile check passed (`COMPILE OK`); Play Solo verified movement/turning response and zero-drift settle (`hotbarPos={0.5, 0}, {0.985, 1}`, `healthPos={0.5, 0}, {0.822, 0}`, `deathUntouched=true`), `screen_capture` visual QA, and **0 game console errors** before saving (`v760`).
+
+
+## 2026-12-03 — Riplatki (via Antigravity) — Purchase-Gated `[T]` Shoulder Clip & Flush R6 Tactical Shoulder Harness (`v761`)
+- **Summary of Changes (`"The game part"`, `v761`):**
+  - **Enforced Purchase Gate (`FlashlightService`, `FlashlightController`, `ChuteShopService`):**
+    - `[T]` (`ClipToggle`) now requires `UnlockedShoulderClip == true` (purchased via `Item_BatteryCrate` `$50` in `ChuteShop`, guaranteed stocked in `ItemsGearRackBay` `pool[3]`). Pressing `[T]` before buying keeps `FlashlightShoulderClip = false` and prompts the player to buy it in `ChuteShop`.
+  - **Flush-Fitted Blocky-R6 `ShoulderFlashlightHarness` (`FlashlightService:syncShoulderHarness`):**
+    - Replaced the old floating gray block with a 23-part flush-fitted R6 harness (charcoal nylon waist/shoulder/diagonal cross-chest straps + gunmetal buckle, upper-right chest machined clamp cradle with 4 corner bolts, brass tension knob, status LED, amber-striped aux battery pack, and the player's actual mounted Blender PBR `MeshPart` flashlight inside the clamp).
+    - Updated `FlashlightController` clipped beam origin to `CFrame.new(0.62, 0.62, -1.28)` to fire directly from the mounted lens.
+- **Verification:** `loadstring` compile check passed (`COMPILE OK`); Play Solo verified `[T]` lock gate (`unlocked=false clipped=false harness=false`), unlocked 23-part R6 harness + `MountedFlashlightMesh`, front-3/4 `screen_capture` visual QA (`CLIPPED [T] | 69% ON [F]`), and **0 game console errors** before saving (`v761`).
