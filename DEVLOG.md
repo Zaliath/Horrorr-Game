@@ -3991,3 +3991,15 @@
   - **Replicated Reach-and-Pull Animation (`BagAnimController`, registered in `ControllerList`):**
     - Drives `BackpackJoint.Transform` walk/sprint bounce & grab jiggle, hides the local bag in 1st person (`< 1.8` studs), poses the off-hand on the bag when `BagTrayOpen == true`, and plays a 3-phase `0.76s` reach-and-pull animation (reaching to Hip / Waist / Over-Shoulder Back, playing 3D canvas/latch SFX, revealing pulled weapons or spawning temporary 3D `AA Battery` / `Jerrycan` / `Pepper Spray` / `Specimen Vial` props in hand) when using bag slots (`HotbarController` `[J/K/L]` + `CombatService`).
 - **Verification:** `loadstring` compile check passed (`ALL 5 COMPILE OK`); Play Solo verified Tier 1 Hip (`jointC0=(-1.18,-0.72,0.16)`, `45` parts), Tier 2 Waist (`CrossStrapFront` + reach `seq=0->1`), Tier 3 Back (`SternumStrap`, `jointZ=0.92`, `BagPullTempProp` spawn & cleanup `sawProp=true cleanedUp=true`), 3rd-person `screen_capture` visual QA, and **0 new game console errors** before saving (`v765`).
+
+
+## 2026-12-03 — Riplatki (via Antigravity) — Hotbar ↔ Bag Drag-and-Drop & Equip-to-Stow (`[J/K/L]`, `v770`)
+- **Summary of Changes (`"The game part"`, `v770`):**
+  - **Server-Authoritative `BagSlot1..3` Storage (`ChuteShopService`, `CombatService`):**
+    - Added `BagSlot1`, `BagSlot2`, `BagSlot3` player attributes and `ChuteShopAction` handlers (`BagStore`, `BagRemove`, `BagSwap`) with ownership validation, anti-duplication, auto-holstering/stowing when stowing equipped weapons/flashlights, and auto-assignment of `Weapon3` into the first empty bag slot.
+  - **Drag-and-Drop & Equip+Keybind Stow (`HotbarController`):**
+    - Added `DragGhost` + drop-target `UIStroke` highlights so players can drag items from Hotbar Slots `1–3` into `BagSlot_1..3` (auto-opening `BagTray` on drag), swap between bag slots, or drag out back to the Hotbar.
+    - Equipping a weapon or flashlight and pressing **`[J]`/`[K]`/`[L]`** on an empty bag slot (`STOW ITEM / PRESS [J/K/L]`) stows it directly into that slot; pressing `[J]`/`[K]`/`[L]` on an occupied slot pulls & equips/uses it (or stows it back if already held). Stowed items move out of Slot 3 and show `IN BAG [J/K/L]` on Slots `1–2`.
+  - **Reverse Stow & Flashlight Pull Animations (`BagAnimController`):**
+    - Added `Stow:*` reverse reach-and-tuck animations (carrying the 3D prop into the bag and vanishing on grab) and `Flashlight` pull-out visibility hiding during reach.
+- **Verification:** `loadstring` compile check passed (`ALL 4 COMPILE OK`); Play Solo verified `BagStore` (`BagSlot1=Flashlight`, `FlashlightOn=false`, `BagPullKind=Stow:Flashlight`), `BagStore(2, Jerrycan)`, `BagSwap(1, 2)`, `BagRemove(1)`, Hotbar `Slot1=IN BAG [K]`, `Slot3=JERRYCAN`, `DragGhost=OK`, `screen_capture` HUD QA, and **0 new game console errors** before saving (`v770`).
