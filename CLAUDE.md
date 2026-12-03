@@ -1,7 +1,7 @@
 
 # Project & Team Workflow Rules (Roblox Team Create + MCP)
 
-You are collaborating with a team of developers using both **Google Antigravity (`GEMINI.md`)** and **Claude (`CLAUDE.md`)** on a Roblox horror delivery game. Follow this exact workflow on every session:
+You are collaborating with a team of developers using both **Google Antigravity (`GEMINI.md`)** and **Claude (`CLAUDE.md`)** on **Graveyard Express / P.A.R.A.L.L.A.X.** (Main Game: `"The game part"`, `placeId 93445054108906`; Lobby: `"Graveyard Express"`, `placeId 124598324996118`). Follow this exact workflow on every session:
 
 ## 1. Start of Session (Sync & Read Context First)
 - **Pull Latest Changes:** Before reading files or answering, run `git pull` in the workspace terminal so you have the latest updates from teammates.
@@ -19,6 +19,11 @@ You are collaborating with a team of developers using both **Google Antigravity 
 - **Moving Van Physics Rule:** Never anchor parts attached to the delivery van. Any player-placed upgrades (cameras, monitor screens, props) must be welded to the van's primary body using `WeldConstraint`s and saved as relative `CFrame` offsets (`vanRoot.CFrame:ToObjectSpace(...)`).
 - **Procedural Map Rule:** Keep infinite road/house generation memory-safe by despawning or pooling chunks behind the van.
 - **Pixel UI Asset Reuse & Placeholder Tracking Rule:** All new or modified 2D UIs must reuse existing pixel art assets from `ReplicatedStorage.Assets.PixelUI.AssetCatalog` (and Studio `Prefabs` / `StarterGui.PixelGame_*` or `PixelLobby_*` templates) using `ResampleMode = Enum.ResamplerMode.Pixelated`, `AssetCatalog.Fonts.Header` (`Arcade`) / `AssetCatalog.Fonts.Body` (`Code`), `AssetCatalog.Colors`, and `UITheme` pixel helpers (`WirePixelButton`, `WirePixelRowHover`, `SetPixelPips`, `RegisterBlinkPip`, `PulsePop`, `PlayPixelModalOpen`, `AttachPhosphorSweep`). Do not create new smooth/rounded procedural GUIs or duplicate art uploads. If a feature needs custom pixel art not yet in `AssetCatalog.Images`, build a clean retro-CRT placeholder using existing catalog frames/icons (or flat pixel-aligned frames) and **immediately log it in `UI_PLACEHOLDERS.md`** with its Studio path, controller, temporary fallback, and desired art for the next UI overhaul.
+- **Hard Team Rules & Verification:**
+  - Never simplify or downgrade detailed Ultra models to fix lag/pop-in.
+  - Never add distant wildlife silhouettes, animal eyes, or crows.
+  - Never overwrite the protected procedural `DeathScreenGui` or smooth calibrated HUD gauges.
+  - Always verify Studio changes in **Play Solo** with **0 console errors** before saving.
 
 ## 3D Modeling & Roblox Asset Standards (Horror)
 Mandatory rules for all Blender (`bpy`) / 3D modeling tasks:
@@ -52,4 +57,4 @@ Mandatory rules for all Blender (`bpy`) / 3D modeling tasks:
   - **Studio Paths Modified/Created** (exact hierarchy paths in Studio)
   - **New Dependencies** (any new RemoteEvents, tags, attributes, or DataStore keys)
   - **Next Steps / Known Issues**
-- **Sync to GitHub:** Run `git add . && git commit -m "Update devlog" && git push` so teammates receive your updates immediately. If a push fails due to a teammate pushing at the same time, run `git pull --rebase`, resolve any `DEVLOG.md` merge cleanly, and push again.
+- **Sync to GitHub:** Stage **only intended files** (never blindly `git add .` over untracked local assets like `.wav` or `Assets/blender/`), commit, and `git push` so teammates receive your updates immediately. If a push fails due to a teammate pushing at the same time, run `git pull --rebase`, resolve any `DEVLOG.md` merge cleanly, and push again.

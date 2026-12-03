@@ -3878,3 +3878,11 @@
     - `HealthBarController` reads `BagTrayOpen` and smoothly lifts `PixelGame_Health.HealthRoot` above `BagTray` while open (`8px+` clearance, `56.5px` gap observed at Studio viewport), returning to `Y = 0.822` when closed.
 - **Studio Paths Modified:** `StarterGui.PixelGame_Hotbar` (`Slot_4`, `BagTray`), `StarterPlayer.StarterPlayerScripts.Client.Controllers.HotbarController`, `StarterPlayer.StarterPlayerScripts.Client.Controllers.HealthBarController` (saved as `v749`).
 - **Verification:** `loadstring` compile check passed on `HotbarController` and `HealthBarController` (`COMPILE OK`); Play Solo verified `BackpackTier` `0 → 1 → 3` (`336×58` → `442×58`, `BagTray` `118×54` → `322×54` showing `[J] GLOCK 9MM`, `[K] SPARE FUEL`, `[L] PEPPER SPRAY`), `screen_capture` visual QA (`healthBottom=331.0 < trayTop=387.5 < trayBottom=441.5 < rootTop=444.5`), and **0 game console errors** in `get_console_output` before saving (`v749`).
+
+
+## 2026-12-02 — Miah (via Antigravity) — Synced Graveyard Express Team Rules & Safe Git Staging
+- **Summary of Changes:**
+  - Updated `GEMINI.md`, `CLAUDE.md`, and `README.md` with the Graveyard Express / P.A.R.A.L.L.A.X. place IDs (`93445054108906` Main Game, `124598324996118` Lobby), hard team guardrails (no simplifying Ultra models for lag/pop-in, no distant wildlife silhouettes/animal eyes/crows, never overwrite protected procedural `DeathScreenGui` or smooth calibrated HUD gauges, Play Solo verification with 0 console errors before saving), and selective git staging (avoiding blind `git add .` over untracked `.wav`/`Assets/blender/`).
+- **Studio Paths Modified/Created:** None (repo workflow docs only: `GEMINI.md`, `CLAUDE.md`, `README.md`, `DEVLOG.md`).
+- **New Dependencies:** None.
+- **Next Steps / Known Issues:** None.
