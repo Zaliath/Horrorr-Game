@@ -3866,3 +3866,15 @@
     - `ChuteShopService` guarantees the current shift's highest unlocked bag tier is stocked in `ItemsGearRackBay` (`pool[1]`).
 - **Studio Paths Created/Modified:** `ReplicatedStorage.Assets.ChuteShop.ItemTemplates.Item_CinchBundle`, `Item_CourierPouch`, `Item_FieldBackpack`, `BioSalvageDefs`, `ChuteShopDefs`, `StatusEffectDefs`, `ChuteShopService`, `BioSalvageService`, `CombatService`, `SalvageService`, `StatusEffectService`, `HotbarController` (saved as `v747`).
 - **Verification:** `loadstring` compile check passed on all 9 scripts (`COMPILE OK`); Play Solo verified `ShelfBundle=true`, `Tmpls=(16,22,30)`, `Cap=(2,1,4,6,8)`, `Wt=(15,17,19,21)` across `BackpackTier = 0..3`, and **0 game console errors** in `get_console_output` before saving (`v747`).
+
+
+## 2026-12-02 — Riplatki (via Antigravity) — Selectable Hotbar Bag Slot (`[4]`), Expandable Bag Tray & `[J]/[K]/[L]` Keybinds (`v749`)
+- **Summary of Changes (`"The game part"`, `v749`):**
+  - **Selectable Bag Slot & Expandable Bag Tray (`StarterGui.PixelGame_Hotbar`, `HotbarController`):**
+    - Added `Slot_4` (`BUNDLE` / `POUCH` / `BACKPACK`) to `HotbarRoot.Slots` (hidden when `BackpackTier == 0` so the hotbar stays compact `336×58`; widens cleanly to `442×58` when `BackpackTier >= 1`). Clicking `Slot_4` or pressing **`[4]`** on foot toggles `BagTray` directly above the hotbar (`BagTrayOpen` attribute).
+    - `BagTray` dynamically scales to the player's bag tier (`1` slot `[J]` at Tier 1, `2` slots `[J][K]` at Tier 2, `3` slots `[J][K][L]` at Tier 3) and displays stored `WeaponSlot3`, spare `Jerrycan` fuel charges, `PepperSpray`, `BioPouch` specimens, or vacant `EMPTY [J/K/L]` slots.
+    - Pressing **`[J]`**, **`[K]`**, **`[L]`** (on foot, alive, not seated so `VanController`'s seated `K`/`L` cab/headlight keys stay intact) or clicking any bag slot card selects/uses that item.
+  - **Dynamic HUD Clearance (`HealthBarController`):**
+    - `HealthBarController` reads `BagTrayOpen` and smoothly lifts `PixelGame_Health.HealthRoot` above `BagTray` while open (`8px+` clearance, `56.5px` gap observed at Studio viewport), returning to `Y = 0.822` when closed.
+- **Studio Paths Modified:** `StarterGui.PixelGame_Hotbar` (`Slot_4`, `BagTray`), `StarterPlayer.StarterPlayerScripts.Client.Controllers.HotbarController`, `StarterPlayer.StarterPlayerScripts.Client.Controllers.HealthBarController` (saved as `v749`).
+- **Verification:** `loadstring` compile check passed on `HotbarController` and `HealthBarController` (`COMPILE OK`); Play Solo verified `BackpackTier` `0 → 1 → 3` (`336×58` → `442×58`, `BagTray` `118×54` → `322×54` showing `[J] GLOCK 9MM`, `[K] SPARE FUEL`, `[L] PEPPER SPRAY`), `screen_capture` visual QA (`healthBottom=331.0 < trayTop=387.5 < trayBottom=441.5 < rootTop=444.5`), and **0 game console errors** in `get_console_output` before saving (`v749`).

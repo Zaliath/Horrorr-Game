@@ -67,7 +67,7 @@ Visible massless 3D parts under `DeliveryVan.UpgradeAttachments` (bought via `Pi
 ---
 
 ## 4. Depot Armory & 8 Blender PBR Weapons (`CombatService` / `WeaponDefs`)
-2-slot loadout (`PixelGame_Hotbar` sleek 3-slot bar: `[1]` Flashlight, `[2]` Weapon 1, `[3]` unified **Misc Slot** merging Weapon 2 + Jerrycan + Pepper Spray + carried items + BioPouch, with `[4]`/RMB to cycle Misc and `[Q]` Quick-Swap). **Fear trade-off:** Drawing any weapon stows your Flashlight (`FlashlightOn = false`); loud shots shrink `MonsterService` cooldowns and attract [[CreepyCrawlies]], [[ForestHunter]], [[Karnabo]], and [[Colossal Chaser]].
+2-slot loadout (`PixelGame_Hotbar` sleek 3-slot bar: `[1]` Flashlight, `[2]` Weapon 1, `[3]` unified **Misc Slot** merging Weapon 2 + Jerrycan + Pepper Spray + carried items + BioPouch, with `[4]`/RMB to cycle Misc when unarmed with a bag and `[Q]` Quick-Swap; owning a Survival Bag unlocks **`Slot_4` (`[4]` / click)** to toggle the expandable **Bag Tray** above the hotbar with **`[J]` / `[K]` / `[L]`** bag slot selection). **Fear trade-off:** Drawing any weapon stows your Flashlight (`FlashlightOn = false`); loud shots shrink `MonsterService` cooldowns and attract [[CreepyCrawlies]], [[ForestHunter]], [[Karnabo]], and [[Colossal Chaser]].
 
 | Weapon | Buy | Ammo Refill | Damage & Weakpoint | Reload | Noise | Best Against |
 | --- | --- | --- | --- | --- | --- | --- |
