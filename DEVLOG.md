@@ -3962,3 +3962,10 @@
     - Replaced the old floating gray block with a 23-part flush-fitted R6 harness (charcoal nylon waist/shoulder/diagonal cross-chest straps + gunmetal buckle, upper-right chest machined clamp cradle with 4 corner bolts, brass tension knob, status LED, amber-striped aux battery pack, and the player's actual mounted Blender PBR `MeshPart` flashlight inside the clamp).
     - Updated `FlashlightController` clipped beam origin to `CFrame.new(0.62, 0.62, -1.28)` to fire directly from the mounted lens.
 - **Verification:** `loadstring` compile check passed (`COMPILE OK`); Play Solo verified `[T]` lock gate (`unlocked=false clipped=false harness=false`), unlocked 23-part R6 harness + `MountedFlashlightMesh`, front-3/4 `screen_capture` visual QA (`CLIPPED [T] | 69% ON [F]`), and **0 game console errors** before saving (`v761`).
+
+
+## 2026-12-03 — Riplatki (via Antigravity) — Top-of-Shoulder Clamp Mount & Upgraded `ChuteShop` Shoulder Clip Model (`v763`)
+- **Summary of Changes (`"The game part"`, `v763`):**
+  - **Top-of-Shoulder Mount (`FlashlightService:syncShoulderHarness`, `FlashlightController`):** Moved the machined U-clamp cradle, status LED, brass tension dial, and mounted Blender PBR flashlight (`MountedFlashlightMesh`) off the chest onto the **top of the right shoulder** (`Y = +1.04..+1.38`, `X = +0.94`, `Z = -0.18`), and updated `FlashlightController` clipped beam origin to `CFrame.new(0.94, 1.28, -0.78)`.
+  - **Upgraded `ChuteShop.ItemTemplates.Item_BatteryCrate` (17-part `Model`):** Replaced the old box `MeshPart` with a detailed 3D Shoulder Clip & Harness display model (folded nylon harness straps, contoured shoulder saddle, gunmetal U-clamp cradle with angled jaws & steel rivets, side lock-wing, brass tension dial, glowing status LED, and amber-striped aux battery pack).
+- **Verification:** `loadstring` compile check passed (`COMPILE OK`); Play Solo front-3/4 closeup `screen_capture` confirmed the clamp & Blender flashlight sit cleanly on top of the right shoulder with **0 game console errors** before saving (`v763`).
