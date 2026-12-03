@@ -3942,3 +3942,13 @@
   - **`FlashlightController` (`stepFlashlightArmPoses`):** Replaced the waist-level `92°` hold with a raised **over-the-shoulder / head-height survivor pose** (`146°` pitch + `16°` outward shoulder flare so it never clips the head/hood/cape), elastic draw-in settle (`0.42s`), crisp thumb-click recoil (`0.18s`), organic breathing + figure-8 locomotion sway, subtle `Neck` beam-tracking tilt, and braced `Left Shoulder` off-hand poise.
   - **`FlashlightService` (`buildFlashlightToolForTier`):** Calibrated `tool.Grip = CFrame.new(0, -0.08, -0.06) * CFrame.Angles(math.rad(56), 0, 0)` so the Blender flashlight sits overhand in the raised fist pointing level forward (`-Z`).
 - **Verification:** `loadstring` compile check passed (`COMPILE OK`); Play Solo front-3/4 `screen_capture` verified `handleDotFwd=0.92 handleLookY=0.23`, clean over-shoulder silhouette with zero head/cape clipping, and **0 game console errors** before saving (`v758`).
+
+
+## 2026-12-03 — Riplatki (via Antigravity) — Spring-Damper HUD View-Bobbing, Turn Inertia & Depth Parallax (`HUDInertiaController`, `v760`)
+- **Summary of Changes (`"The game part"`, `v760`):**
+  - **New `HUDInertiaController` (`StarterPlayer.StarterPlayerScripts.Client.Controllers.HUDInertiaController`, registered in `ControllerList`):**
+    - Applies smooth 2nd-order spring-damper inertia across whitelisted gameplay HUD panels (`PixelGame_Hotbar`, `PixelGame_Health`, `PixelGame_Stamina`, `PixelGame_ShiftHUD`, `PixelGame_BioSalvage`, `PixelGame_CombatHUD`, `PixelGame_Speedometer`, `PixelGame_Notification`), leaving `DeathScreenGui`, full-screen vignettes, center `Crosshair`, and interactive modals untouched.
+    - **Camera Turn Inertia:** Turning left slides the HUD slightly right (`+X`) then glides back; turning right slides left (`-X`); looking up/down nudges vertically (`±Y`).
+    - **Forward / Backward Depth Parallax:** Moving forward gently scales the HUD closer (`UIScale` + subtle radial perspective push) and springs back; moving backward recedes slightly.
+    - **Strafe, Bobbing, Jump/Fall & Van Driving:** Adds grounded figure-8 walk/sprint view-bobbing, idle breathing, strafe counter-sway, jump/fall G-force with landing thump, and seated `DeliveryVan` acceleration/road micro-rumble, while respecting dynamic base-position updates (`HealthBarController` `BagTray` lift) and `UITheme.PulsePop` tweens with zero drift.
+- **Verification:** `loadstring` compile check passed (`COMPILE OK`); Play Solo verified movement/turning response and zero-drift settle (`hotbarPos={0.5, 0}, {0.985, 1}`, `healthPos={0.5, 0}, {0.822, 0}`, `deathUntouched=true`), `screen_capture` visual QA, and **0 game console errors** before saving (`v760`).
