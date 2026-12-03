@@ -3893,3 +3893,15 @@
     - Implemented baseline tier flickering, `< 25%` low-battery dimming & stutter, tier-driven `Hotspot`/`Spill`/`FarSpot`/`BounceLight` optics, and live Hotbar `Slot_1` tier name + battery percentage/status bar (`DEAD [0%]` / `ON` / `CHG` / `OFF`).
 - **Studio Paths Created/Modified:** `ReplicatedStorage.Shared.FlashlightDefs`, `ReplicatedStorage.Shared.ChuteShopDefs`, `ServerScriptService.Server.Services.FlashlightService`, `ServerScriptService.Server.Services.ChuteShopService`, `StarterPlayer.StarterPlayerScripts.Client.Controllers.FlashlightController`, `StarterPlayer.StarterPlayerScripts.Client.Controllers.HotbarController` (saved as `v750`).
 - **Verification:** `loadstring` compile check passed on all 6 scripts (`COMPILE OK`); Play Solo verified Level 0 drain (`44.7 → 43.3` in 1.5s, `Range=18`, `farEnabled=false`, `flickers=true`), Level 1–3 progression (`MaxBattery` `110/210/360`), Level 3 steady beam (`Range=78`, `farEnabled=true`, `delta=0.000`), `screen_capture` Hotbar Slot 1 QA (`LV3 SUPER LIGHT | 96% ON [F]`), and **0 game console errors** in `get_console_output` before saving (`v750`).
+
+
+## 2026-12-03 — Riplatki (via Antigravity) — Level 0 Spawn Fix, 4 Blender Flashlight `.fbx` Models & Tier-Swapping Studio Tools (`v752`)
+- **Summary of Changes (`"The game part"`, `v752`):**
+  - **Fixed Level 2 Spawn Bug (`FlashlightDefs`, `ProgenitorMonster`):**
+    - Removed the `GP_TacticalFlashlight` tier-2 auto-bump in `FlashlightDefs.GetEffectiveTier` and `ProgenitorMonster` so every player always spawns at **Level 0 (`LV0 RUSTY LIGHT`, 45s battery)**.
+  - **4 New Blender 5.3 PBR Flashlight Models (`Assets\Flashlights\`):**
+    - Modeled, UV-atlas textured (512×512 Albedo `.jpg`, Non-Color Roughness & Metallic `.png` packed cleanly), rendered (`Preview_Flashlights_All4.png`), and exported (`Flashlights_All4.blend` + `Flashlight_Lv0_Rusty.fbx`, `Flashlight_Lv1_Tactical.fbx`, `Flashlight_Lv2_Floodlight.fbx`, `Flashlight_Lv3_SuperLight.fbx`) oriented `-Z` forward.
+  - **Working Tier-Swapping Studio Models (`ReplicatedStorage.Assets.Tools.FlashlightModels`, `FlashlightService`):**
+    - Replaced the broken sideways-cylinder placeholder with 4 properly `-Z`-aligned multi-part models (`Flashlight_Lv0..3`, 9/18/15/22 parts). `FlashlightService:buildFlashlightToolForTier` supports both multi-part `Model`s and imported `.fbx` `MeshPart`s and swaps the player's `Flashlight` tool automatically when upgrading `0 → 1 → 2 → 3`.
+- **Studio Paths Created/Modified:** `ReplicatedStorage.Assets.Tools.FlashlightModels` (`Flashlight_Lv0..3`), `ReplicatedStorage.Shared.FlashlightDefs`, `ServerScriptService.Server.Services.FlashlightService`, `ServerStorage.Modules.Monsters.ProgenitorMonster` (saved as `v752`).
+- **Verification:** `loadstring` compile check passed (`COMPILE OK`); Play Solo verified clean spawn at `tier=0 maxBat=45 modelTier=0 parts=9` (`LV0 RUSTY LIGHT | 74% ON [F]`), `OnTierUpgraded` model swapping `lv1(18) -> lv2(15) -> lv3(22)`, `screen_capture` visual QA, Blender `Preview_Flashlights_All4.png` inspection, and **0 game console errors** before saving (`v752`).
