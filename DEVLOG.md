@@ -3804,3 +3804,16 @@
 - **Studio Paths Modified:** `StarterPlayer.StarterPlayerScripts.Client.Controllers.AtmosphereCameraController` (saved as `v740`).
 - **New Dependencies / Attributes:** Optional `LocalPlayer` attribute `SettingFisheye` (defaults to enabled when `~= false`).
 - **Verification:** `loadstring` compile check passed (`COMPILE OK`); Play Solo verified `HorrorAtmosphereOverlay` (`DisplayOrder = -5`), `FisheyeLensVignette` (`Visible = true`, `ImageTransparency = 0.29`), `FisheyeBarrelCurvature` (`Visible = true`, `ImageTransparency = 0.10`), `FieldOfView = 78.00` at `SettingFOV = 70` with `LookDot = 1.00000` (zero aim drift), visual `screen_capture` QA, and **0 game console errors** in `get_console_output`.
+
+
+## 2026-12-02 — Riplatki (via Antigravity) — Sleek 3-Slot Hotbar & Unified Misc Carry Slot (`v741`)
+- **Summary of Changes (`"The game part"`, `v741`):**
+  - **Smaller, Sleeker `StarterGui.PixelGame_Hotbar` (`744×76` 6-slot → `336×58` 3-slot, `SliceScale = 1.0`):**
+    - Removed unused Cargo (`Slot_2`) and Wrist PDA (`Slot_4`) slots and consolidated into 3 clean bottom-center cards (`Slot_1`, `Slot_2`, `Slot_3`) with clickable `ClickHit` overlays and non-wrapping `Arcade`/`Code` labels (`TextWrapped = false` before `TextScaled = true`).
+  - **Unified Misc Slot & Keybind Consolidation (`HotbarController`, `CombatService`):**
+    - **`[1]` Flashlight:** Toggles Flashlight (`FlashlightToggle`).
+    - **`[2]` Primary Weapon (`WeaponSlot1`):** Equips/holsters primary weapon or utility (`CombatAction: Equip, 1`).
+    - **`[3]` Unified `MISC` Slot:** Merges `WeaponSlot2`, `JerrycanCharges`, `PepperSprayCharges`, active carried physical items (`CarryingShopItem`, `CarryingCorpse`, `CarryingPackage`), and `BioPouchCount` into one carry-all slot; `[3]` / LMB uses/equips/drops the active misc item, and **`[4]` / RMB** cycles between carried misc items when holding multiple (`3 (1/N)` indicator), while `[Q]` Quick-Swap continues to work.
+    - Updated `CombatService` Slot 1/2 purchase notification text to reference `[Key 2]` (Weapon Slot) and `[Key 3]` (Misc Slot).
+- **Studio Paths Modified:** `StarterGui.PixelGame_Hotbar`, `StarterPlayer.StarterPlayerScripts.Client.Controllers.HotbarController`, `ServerScriptService.Server.Services.CombatService` (saved as `v741`).
+- **Verification:** `loadstring` compile check passed (`COMPILE OK: HotbarController`, `COMPILE OK: CombatService`); Play Solo verified `HotbarRoot` (`Visible = true`, `Size = 336×58`, `SlotCount = 3`), `Fits = true` on all labels (`Slot_1` `BASIC LIGHT`, `Slot_2` `WEAPON`, `Slot_3` `JERRYCAN`), visual `screen_capture` QA, and **0 game console errors** in `get_console_output` before saving (`v741`).
