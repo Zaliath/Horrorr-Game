@@ -3979,3 +3979,15 @@
     - Added 3D copper-top `WorldAABattery` pickups (`+45%` battery each, anti-dupe `BatteryId` per shift) on **house porches** (delivery & decorative), around **roadside/pull-off car wrecks, burning wrecks, police roadblocks, and blockades**, and inside **Emergency Salvage Chests** (new `BAY 03 // AA BATTERIES` + interior `LootBatteryProp`).
     - Added `FlashlightSpareBatteries` (`3 / 5 / 7 / 9` cap by `BackpackTier`), **`[R]`** quick-reload when unarmed on foot (`FlashlightController`), and `HotbarController` Slot 3 / Bag Tray `[J/K/L]` support.
 - **Verification:** `loadstring` compile check passed (`COMPILE OK`); Play Solo verified `On=false Clip=false Unlock=true` on Shoulder Clip unlock, `0` auto-recharge (`43.4 -> 43.4`, `Charging=false`), `9` streamed `WorldAABattery` pickups (`BurnWreckBat`, `RoadWreckBat`, `PorchBat`, `RoadblockBat`), `FlashlightToggle("LoadBattery")` (`43.4 -> 45.0`, `Spares: 2 -> 1`), and **0 game console errors** before saving (`v764`).
+
+
+## 2026-12-03 — Riplatki (via Antigravity) — Wearable Hip/Waist/Back Bags & Replicated Reach-and-Pull Animation (`v765`)
+- **Summary of Changes (`"The game part"`, `v765`):**
+  - **Flush-Fitted Wearable Bag Mounting (`ChuteShopService:attachWorldBackpack`):**
+    - **Tier 1 (`Item_CinchBundle`):** Left-hip cinch sack with flush 4-sided leather waist belt, brass buckle & hip carabiner (`X = -1.18, Y = -0.72`).
+    - **Tier 2 (`Item_CourierPouch`):** Left-waist satchel with leather waist belt + diagonal cross-body courier strap & brass chest slider (`X = -0.96, Y = -0.64, Z = +0.50`).
+    - **Tier 3 (`Item_FieldBackpack`):** Back expedition rucksack with dual shoulder straps, sternum buckle & hip belt (`Z = +0.92`).
+    - Mounted via `Motor6D` (`BackpackJoint`) with live `BackpackTier` attribute sync and `BagPullSeq`/`BagPullKind`/`BagPullItemId`/`BagTrayOpen` replication.
+  - **Replicated Reach-and-Pull Animation (`BagAnimController`, registered in `ControllerList`):**
+    - Drives `BackpackJoint.Transform` walk/sprint bounce & grab jiggle, hides the local bag in 1st person (`< 1.8` studs), poses the off-hand on the bag when `BagTrayOpen == true`, and plays a 3-phase `0.76s` reach-and-pull animation (reaching to Hip / Waist / Over-Shoulder Back, playing 3D canvas/latch SFX, revealing pulled weapons or spawning temporary 3D `AA Battery` / `Jerrycan` / `Pepper Spray` / `Specimen Vial` props in hand) when using bag slots (`HotbarController` `[J/K/L]` + `CombatService`).
+- **Verification:** `loadstring` compile check passed (`ALL 5 COMPILE OK`); Play Solo verified Tier 1 Hip (`jointC0=(-1.18,-0.72,0.16)`, `45` parts), Tier 2 Waist (`CrossStrapFront` + reach `seq=0->1`), Tier 3 Back (`SternumStrap`, `jointZ=0.92`, `BagPullTempProp` spawn & cleanup `sawProp=true cleanedUp=true`), 3rd-person `screen_capture` visual QA, and **0 new game console errors** before saving (`v765`).
