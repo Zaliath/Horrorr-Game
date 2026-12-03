@@ -3935,3 +3935,10 @@
     - **Level 2 (`LV2 FLASHLIGHT`):** `80`-stud reach (`60` hotspot + `56` far at `-24`, `14.0` / `3.20` / `5.80` brightness).
     - **Level 3 (`LV3 SUPER LIGHT`):** `96`-stud reach (`60` hotspot + `60` far at `-36`, `20.0` / `4.60` / `9.20` brightness).
 - **Verification:** `loadstring` compile check passed (`COMPILE OK`); Play Solo outdoor dark-night highway QA verified both **Level 0** (`hsRange=32 hsBri=4.75 spBri=1.05`, clearly visible road & lane markings) and **Level 3** (`hsRange=60 hsBri=20.00 spBri=4.60 farRange=60 farBri=9.20`), `screen_capture` visual QA, and **0 game console errors** before saving (`v757`).
+
+
+## 2026-12-03 — Riplatki (via Antigravity) — Over-the-Shoulder Survivor Flashlight Animation & Grip (`v758`)
+- **Summary of Changes (`"The game part"`, `v758`):**
+  - **`FlashlightController` (`stepFlashlightArmPoses`):** Replaced the waist-level `92°` hold with a raised **over-the-shoulder / head-height survivor pose** (`146°` pitch + `16°` outward shoulder flare so it never clips the head/hood/cape), elastic draw-in settle (`0.42s`), crisp thumb-click recoil (`0.18s`), organic breathing + figure-8 locomotion sway, subtle `Neck` beam-tracking tilt, and braced `Left Shoulder` off-hand poise.
+  - **`FlashlightService` (`buildFlashlightToolForTier`):** Calibrated `tool.Grip = CFrame.new(0, -0.08, -0.06) * CFrame.Angles(math.rad(56), 0, 0)` so the Blender flashlight sits overhand in the raised fist pointing level forward (`-Z`).
+- **Verification:** `loadstring` compile check passed (`COMPILE OK`); Play Solo front-3/4 `screen_capture` verified `handleDotFwd=0.92 handleLookY=0.23`, clean over-shoulder silhouette with zero head/cape clipping, and **0 game console errors** before saving (`v758`).
