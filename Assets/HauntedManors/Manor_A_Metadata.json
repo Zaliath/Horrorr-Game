@@ -1,0 +1,419 @@
+{
+  "Name": "Manor_A_GrandFoyer",
+  "DisplayName": "BLACKWOOD ESTATE",
+  "FootprintHalfX": 62,
+  "FootprintHalfZ": 52,
+  "BBoxOffsetZ": -6.0,
+  "DoorZ": -34.0,
+  "DoorHingeL": [
+    -5.6,
+    1.0,
+    -34.0
+  ],
+  "DoorHingeR": [
+    5.6,
+    1.0,
+    -34.0
+  ],
+  "DropPadPos": [
+    -16.5,
+    4.65,
+    -25.0
+  ],
+  "Lights": [
+    {
+      "pos": [
+        -8.2,
+        10.4,
+        -37.2
+      ],
+      "kind": "Porch",
+      "range": 26,
+      "brightness": 1.4
+    },
+    {
+      "pos": [
+        8.2,
+        10.4,
+        -37.2
+      ],
+      "kind": "Porch",
+      "range": 26,
+      "brightness": 1.4
+    },
+    {
+      "pos": [
+        0.0,
+        33.5,
+        3.0
+      ],
+      "kind": "HeroChandelier",
+      "range": 62,
+      "brightness": 2.45
+    },
+    {
+      "pos": [
+        -38.5,
+        13.7,
+        -6.0
+      ],
+      "kind": "Chandelier",
+      "range": 42,
+      "brightness": 1.65
+    },
+    {
+      "pos": [
+        38.5,
+        13.7,
+        2.0
+      ],
+      "kind": "Chandelier",
+      "range": 42,
+      "brightness": 1.65
+    },
+    {
+      "pos": [
+        -38.5,
+        32.2,
+        -10.0
+      ],
+      "kind": "Chandelier",
+      "range": 42,
+      "brightness": 1.65
+    },
+    {
+      "pos": [
+        -38.5,
+        32.2,
+        16.0
+      ],
+      "kind": "Chandelier",
+      "range": 42,
+      "brightness": 1.65
+    },
+    {
+      "pos": [
+        38.5,
+        32.2,
+        -10.0
+      ],
+      "kind": "Chandelier",
+      "range": 42,
+      "brightness": 1.65
+    },
+    {
+      "pos": [
+        38.5,
+        32.2,
+        16.0
+      ],
+      "kind": "Chandelier",
+      "range": 42,
+      "brightness": 1.65
+    },
+    {
+      "pos": [
+        0.0,
+        32.5,
+        -24.5
+      ],
+      "kind": "Chandelier",
+      "range": 42,
+      "brightness": 1.65
+    },
+    {
+      "pos": [
+        -14.0,
+        11.1,
+        -30.7
+      ],
+      "kind": "Sconce",
+      "range": 28,
+      "brightness": 1.15
+    },
+    {
+      "pos": [
+        14.0,
+        11.1,
+        -30.7
+      ],
+      "kind": "Sconce",
+      "range": 28,
+      "brightness": 1.15
+    },
+    {
+      "pos": [
+        -48.599999999999994,
+        11.1,
+        -16.0
+      ],
+      "kind": "Sconce",
+      "range": 28,
+      "brightness": 1.15
+    },
+    {
+      "pos": [
+        -48.599999999999994,
+        11.1,
+        16.0
+      ],
+      "kind": "Sconce",
+      "range": 28,
+      "brightness": 1.15
+    },
+    {
+      "pos": [
+        48.599999999999994,
+        11.1,
+        -16.0
+      ],
+      "kind": "Sconce",
+      "range": 28,
+      "brightness": 1.15
+    },
+    {
+      "pos": [
+        48.599999999999994,
+        11.1,
+        16.0
+      ],
+      "kind": "Sconce",
+      "range": 28,
+      "brightness": 1.15
+    },
+    {
+      "pos": [
+        -28.0,
+        11.1,
+        30.7
+      ],
+      "kind": "Sconce",
+      "range": 28,
+      "brightness": 1.15
+    },
+    {
+      "pos": [
+        28.0,
+        11.1,
+        30.7
+      ],
+      "kind": "Sconce",
+      "range": 28,
+      "brightness": 1.15
+    },
+    {
+      "pos": [
+        -48.599999999999994,
+        29.1,
+        -18.0
+      ],
+      "kind": "Sconce",
+      "range": 28,
+      "brightness": 1.15
+    },
+    {
+      "pos": [
+        -48.599999999999994,
+        29.1,
+        12.0
+      ],
+      "kind": "Sconce",
+      "range": 28,
+      "brightness": 1.15
+    },
+    {
+      "pos": [
+        48.599999999999994,
+        29.1,
+        -18.0
+      ],
+      "kind": "Sconce",
+      "range": 28,
+      "brightness": 1.15
+    },
+    {
+      "pos": [
+        48.599999999999994,
+        29.1,
+        12.0
+      ],
+      "kind": "Sconce",
+      "range": 28,
+      "brightness": 1.15
+    },
+    {
+      "pos": [
+        -26.0,
+        29.1,
+        -30.7
+      ],
+      "kind": "Sconce",
+      "range": 28,
+      "brightness": 1.15
+    },
+    {
+      "pos": [
+        26.0,
+        29.1,
+        -30.7
+      ],
+      "kind": "Sconce",
+      "range": 28,
+      "brightness": 1.15
+    },
+    {
+      "pos": [
+        37.2500010899135,
+        7.600000074931553,
+        -1.1199998004095895
+      ],
+      "kind": "Candle",
+      "range": 18,
+      "brightness": 1.0
+    }
+  ],
+  "ContrabandSpots": [
+    [
+      -38.5,
+      1.1,
+      -6.0
+    ],
+    [
+      37.5,
+      5.05,
+      4.0
+    ],
+    [
+      0.0,
+      13.1,
+      25.5
+    ],
+    [
+      -38.0,
+      19.7,
+      -14.0
+    ],
+    [
+      38.0,
+      19.7,
+      10.0
+    ],
+    [
+      0.0,
+      19.7,
+      -24.5
+    ]
+  ],
+  "SupplySpots": [
+    [
+      -45.0,
+      1.1,
+      -24.0
+    ],
+    [
+      -42.0,
+      1.1,
+      10.0
+    ],
+    [
+      -30.0,
+      1.1,
+      24.0
+    ],
+    [
+      38.0,
+      4.85,
+      -24.0
+    ],
+    [
+      32.0,
+      1.1,
+      -14.0
+    ],
+    [
+      43.0,
+      1.1,
+      22.0
+    ],
+    [
+      16.0,
+      1.1,
+      -26.0
+    ],
+    [
+      -14.0,
+      1.1,
+      14.0
+    ],
+    [
+      -43.0,
+      19.7,
+      -22.0
+    ],
+    [
+      -34.0,
+      19.7,
+      2.0
+    ],
+    [
+      -42.0,
+      19.7,
+      24.0
+    ],
+    [
+      43.0,
+      19.7,
+      -22.0
+    ],
+    [
+      34.0,
+      19.7,
+      0.0
+    ],
+    [
+      42.0,
+      19.7,
+      24.0
+    ]
+  ],
+  "SwarmSpawns": [
+    [
+      0.0,
+      14.5,
+      24.0
+    ],
+    [
+      -36.0,
+      2.5,
+      4.0
+    ],
+    [
+      36.0,
+      2.5,
+      4.0
+    ]
+  ],
+  "Triangles": {
+    "ManorA_ExteriorBrick": 148,
+    "ManorA_RoofSlate": 220,
+    "ManorA_StoneAndWindowFrames_1": 14000,
+    "ManorA_StoneAndWindowFrames_2": 1136,
+    "ManorA_WindowGlowGlass": 372,
+    "ManorA_CrimsonDamaskWalls": 72,
+    "ManorA_MahoganyFloor1": 12,
+    "ManorA_NavyCarpetFloor2": 36,
+    "ManorA_WalnutArchitecture_1": 14000,
+    "ManorA_WalnutArchitecture_2": 2692,
+    "ManorA_VaultedCeiling": 24,
+    "ManorA_PersianRugFoyer": 2,
+    "ManorA_CrimsonRugsAndRunner": 568,
+    "ManorA_OilPaintings": 16,
+    "ManorA_FurnitureWood": 2680,
+    "ManorA_PropsDetail_1": 14000,
+    "ManorA_PropsDetail_2": 9576,
+    "ManorA_LampGlobes": 5220,
+    "ManorA_CandleFlames": 54,
+    "ManorA_FrontDoorL": 228,
+    "ManorA_FrontDoorR": 228
+  }
+}

@@ -1,0 +1,392 @@
+{
+  "Name": "Manor_B_HearthLodge",
+  "DisplayName": "ASHVALE MANOR LODGE",
+  "FootprintHalfX": 62,
+  "FootprintHalfZ": 52,
+  "BBoxOffsetZ": -6.0,
+  "DoorZ": -34.5,
+  "DoorHingeL": [
+    -5.6,
+    1.1,
+    -34.5
+  ],
+  "DoorHingeR": [
+    5.6,
+    1.1,
+    -34.5
+  ],
+  "DropPadPos": [
+    16.5,
+    4.75,
+    -26.5
+  ],
+  "CeilingFanPos": [
+    -37.0,
+    14.5,
+    -8.0
+  ],
+  "Lights": [
+    {
+      "pos": [
+        -8.2,
+        10.4,
+        -37.7
+      ],
+      "kind": "Porch",
+      "range": 26,
+      "brightness": 1.4
+    },
+    {
+      "pos": [
+        8.2,
+        10.4,
+        -37.7
+      ],
+      "kind": "Porch",
+      "range": 26,
+      "brightness": 1.4
+    },
+    {
+      "pos": [
+        46.89999989100865,
+        4.3400002377373825,
+        -4.000000017029898
+      ],
+      "kind": "Fireplace",
+      "range": 56,
+      "brightness": 2.65
+    },
+    {
+      "pos": [
+        -37.2499976839338,
+        7.700000490461076,
+        -13.759999615805489
+      ],
+      "kind": "Candle",
+      "range": 24,
+      "brightness": 1.35
+    },
+    {
+      "pos": [
+        16.0,
+        25.799999999999997,
+        -10.0
+      ],
+      "kind": "HeroChandelier",
+      "range": 58,
+      "brightness": 2.2
+    },
+    {
+      "pos": [
+        8.0,
+        27.799999999999997,
+        12.0
+      ],
+      "kind": "Chandelier",
+      "range": 52,
+      "brightness": 1.9
+    },
+    {
+      "pos": [
+        -36.5,
+        30.799999999999997,
+        -14.0
+      ],
+      "kind": "Chandelier",
+      "range": 40,
+      "brightness": 1.55
+    },
+    {
+      "pos": [
+        -36.5,
+        30.799999999999997,
+        12.0
+      ],
+      "kind": "Chandelier",
+      "range": 40,
+      "brightness": 1.55
+    },
+    {
+      "pos": [
+        36.0,
+        30.799999999999997,
+        27.5
+      ],
+      "kind": "Chandelier",
+      "range": 38,
+      "brightness": 1.5
+    },
+    {
+      "pos": [
+        -49.599999999999994,
+        10.4,
+        -22.0
+      ],
+      "kind": "Sconce",
+      "range": 28,
+      "brightness": 1.15
+    },
+    {
+      "pos": [
+        -49.599999999999994,
+        10.4,
+        -4.0
+      ],
+      "kind": "Sconce",
+      "range": 28,
+      "brightness": 1.15
+    },
+    {
+      "pos": [
+        -49.599999999999994,
+        10.4,
+        14.0
+      ],
+      "kind": "Sconce",
+      "range": 28,
+      "brightness": 1.15
+    },
+    {
+      "pos": [
+        -26.0,
+        10.4,
+        -28.0
+      ],
+      "kind": "Sconce",
+      "range": 28,
+      "brightness": 1.15
+    },
+    {
+      "pos": [
+        -13.0,
+        11.1,
+        -31.000000000000004
+      ],
+      "kind": "Sconce",
+      "range": 28,
+      "brightness": 1.15
+    },
+    {
+      "pos": [
+        13.0,
+        11.1,
+        -31.000000000000004
+      ],
+      "kind": "Sconce",
+      "range": 28,
+      "brightness": 1.15
+    },
+    {
+      "pos": [
+        49.599999999999994,
+        11.1,
+        -22.0
+      ],
+      "kind": "Sconce",
+      "range": 28,
+      "brightness": 1.15
+    },
+    {
+      "pos": [
+        49.599999999999994,
+        11.1,
+        14.0
+      ],
+      "kind": "Sconce",
+      "range": 28,
+      "brightness": 1.15
+    },
+    {
+      "pos": [
+        34.0,
+        11.1,
+        31.000000000000004
+      ],
+      "kind": "Sconce",
+      "range": 28,
+      "brightness": 1.15
+    },
+    {
+      "pos": [
+        -10.0,
+        11.1,
+        31.000000000000004
+      ],
+      "kind": "Sconce",
+      "range": 28,
+      "brightness": 1.15
+    },
+    {
+      "pos": [
+        -49.599999999999994,
+        28.1,
+        -18.0
+      ],
+      "kind": "Sconce",
+      "range": 28,
+      "brightness": 1.15
+    },
+    {
+      "pos": [
+        -49.599999999999994,
+        28.1,
+        12.0
+      ],
+      "kind": "Sconce",
+      "range": 28,
+      "brightness": 1.15
+    },
+    {
+      "pos": [
+        49.599999999999994,
+        28.1,
+        27.5
+      ],
+      "kind": "Sconce",
+      "range": 28,
+      "brightness": 1.15
+    }
+  ],
+  "ContrabandSpots": [
+    [
+      -37.0,
+      5.15,
+      -8.0
+    ],
+    [
+      24.0,
+      1.2,
+      -8.0
+    ],
+    [
+      -37.0,
+      4.95,
+      20.0
+    ],
+    [
+      -36.0,
+      19.8,
+      -12.0
+    ],
+    [
+      36.0,
+      19.8,
+      27.5
+    ],
+    [
+      8.0,
+      19.8,
+      28.0
+    ]
+  ],
+  "SupplySpots": [
+    [
+      -45.0,
+      1.2,
+      -26.0
+    ],
+    [
+      -44.0,
+      1.2,
+      6.0
+    ],
+    [
+      -30.0,
+      1.2,
+      26.0
+    ],
+    [
+      38.0,
+      1.2,
+      -24.0
+    ],
+    [
+      42.0,
+      1.2,
+      12.0
+    ],
+    [
+      28.0,
+      1.2,
+      24.0
+    ],
+    [
+      -8.0,
+      1.2,
+      -24.0
+    ],
+    [
+      -10.0,
+      1.2,
+      18.0
+    ],
+    [
+      -44.0,
+      19.8,
+      -22.0
+    ],
+    [
+      -30.0,
+      19.8,
+      4.0
+    ],
+    [
+      -42.0,
+      19.8,
+      24.0
+    ],
+    [
+      22.0,
+      19.8,
+      27.5
+    ],
+    [
+      44.0,
+      19.8,
+      27.5
+    ],
+    [
+      -10.0,
+      19.8,
+      27.5
+    ]
+  ],
+  "SwarmSpawns": [
+    [
+      8.0,
+      21.0,
+      27.0
+    ],
+    [
+      -36.0,
+      2.5,
+      8.0
+    ],
+    [
+      34.0,
+      2.5,
+      -6.0
+    ]
+  ],
+  "Triangles": {
+    "ManorB_ExteriorTimber": 156,
+    "ManorB_StoneAndWindows": 6372,
+    "ManorB_HearthBrickChimney": 108,
+    "ManorB_RoofSlate": 144,
+    "ManorB_WindowGlowGlass": 312,
+    "ManorB_WarmCedarSlats": 132,
+    "ManorB_MahoganyFloors": 36,
+    "ManorB_WalnutArchitecture": 12460,
+    "ManorB_CrimsonCarpetsAndRunner": 486,
+    "ManorB_AccentPersianRug": 2,
+    "ManorB_OilPaintings": 14,
+    "ManorB_FurnitureWood": 2380,
+    "ManorB_PropsDetail_1": 14000,
+    "ManorB_PropsDetail_2": 4380,
+    "ManorB_LampGlobes": 4264,
+    "ManorB_HearthAndCandleFire": 102,
+    "ManorB_CeilingFanHub": 212,
+    "ManorB_FrontDoorL": 228,
+    "ManorB_FrontDoorR": 228
+  }
+}
