@@ -7,7 +7,7 @@ tags:
   - status/live
   - place/both
   - system/ui
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 
 # UI & Template Rules
@@ -48,3 +48,7 @@ These elements were intentionally kept or reverted per user design:
    - `PixelGame_MonsterAlerts` (`ChaseBanner.MeterBg` & `DoorMashHUD.MashBarFrame`)
 3. **Fullscreen optical/screen-space VFX:** `WindowMonsterFX`, `ChaseMonsterFX`, `DoorMonsterHUD`, `HorrorAtmosphereOverlay` (VHS snow/scanlines/vignette), `LightningFlashGui`, `ReviveCinematicGui`.
 4. **3D world-space monitors:** `DeliveryVan.CabInterior.TrackerScreen` GPS radar, `CamMonitor`, and `BrokenBorder_*` glass rim cracks.
+
+## 5. Non-Destructive Runtime HUD Polish & Inertia (`v760` / `v794`)
+- **`HUDInertiaController` (`v760`):** Applies 2nd-order spring-damper turn inertia, walk/sprint bobbing, forward/back depth parallax, and van micro-rumble to whitelisted `PixelGame_*` panels while leaving `DeathScreenGui`, vignettes, crosshair, and interactive modals untouched.
+- **`HUDPolishController` + `ReplicatedStorage.Shared.HUDThemeConfig` (`v794`):** Non-destructive runtime CRT polish layer (Roblox Topbar safe-zone alignment at `Y >= 58px` for `[M] WRIST PDA` + `[N] CURSOR` + `QuotaStatusBar`, analog-CRT hardware bezels/rivets/status LEDs, `Graphic_ECGHeartbeat` health frame cohesion, tactile Hotbar focus brackets & 5-cell battery ticks, `PixelGame_HUDAtmosphere` vignette, monster `EM NOISE` flickers, and bottom-left `KeybindMicroDock`) with **zero destructive edits** to `StarterGui`, `HealthBarController`, or `DeathScreenGui`. Toggle/revert instantaneously via `HUDThemeConfig.Enabled = false` or `LocalPlayer:SetAttribute("HUDPolishEnabled", false)`.

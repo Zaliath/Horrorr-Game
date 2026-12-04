@@ -9,7 +9,7 @@ tags:
   - system/map
   - system/contracts
   - system/forest
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Contracts, Procedural Map, Traffic & Weather
@@ -36,8 +36,8 @@ Drops `MaxPicks + 2` wrought-iron cages from the warehouse archway (`X = -39, Y 
 ---
 
 ## 2. Procedural Map Network (`MapService`, `ProceduralRoadGraph`, `ChunkBuilder`)
-- **Streaming:** `SPAWN_RADIUS = 1100`, `DESPAWN_RADIUS = 1250`, `MAX_SPAWNS_PER_TICK = 24` (`0.25s` interval). Endless forward Factory Depot relocates `6–8` cells ahead each shift.
-- **11 Road Templates** (`Road_CulDeSac` excluded → zero dead ends): `Road_Straight`, `Road_Cracked`, `Road_Turn90`, `Road_TIntersection`, `Road_Bridge`, `Road_PulloffBay`, `Road_DamagedRough`, `Road_CrossIntersection`, `Road_Roundabout`, `Road_SCurve`, `Road_WideTurn90`.
+- **Streaming & Forest Density (`v794`–`v795`):** `SPAWN_RADIUS = 920`, `DESPAWN_RADIUS = 1080`, `MAX_SPAWNS_PER_TICK = 8` (`0.25s` interval, Ring-1-first sorting), `FOREST_BORDER_RADIUS = 3` (`300` studs past the road — well past `FogEnd = 210` with outer `ForestBoundary` & `BuildPineRidgeSegment` dark treeline backdrop intact). Balanced Ring 1–3 tree density: **Ring 1** `6–8` trees (`46%` full-fidelity `Ultra` custom Blender trees, shadows ON), **Ring 2** `6–8` trees (`26%` custom trees, `CastShadow = false`), **Ring 3** `5–6` lightweight 1-part deadwood fog silhouettes (`CastShadow = false`). Endless forward Factory Depot relocates `6–8` cells ahead each shift.
+- **11 Road Templates** (`Road_CulDeSac` excluded → zero dead ends): `Road_Straight`, `Road_Cracked`, `Road_Turn90`, `Road_TIntersection`, `Road_Bridge` *(flush `BridgeApproachBankNorth/South` + deepened `RiverBank` wedges sealing all approach gaps, `v795`)*, `Road_PulloffBay`, `Road_DamagedRough`, `Road_CrossIntersection`, `Road_Roundabout`, `Road_SCurve`, `Road_WideTurn90`.
 - **6 Looping Macro Formations (no back-to-back repeats):**
   1. Deep-Forest Wing ("Out-and-Back Sweep", 4–5 cells out)
   2. Staggered Asymmetrical "Z-Split"
@@ -46,7 +46,7 @@ Drops `MaxPicks + 2` wrought-iron cages from the warehouse archway (`X = -39, Y 
   5. Double-Roundabout "Figure-8 / S-Hub" (separated by `Road_Bridge`)
   6. Sweeping S-Curve Chicane Split
 - **3 Rare Highway Landmarks (`Atomic`):** `Landmark_CoveredBridge`, `Landmark_PoliceRoadblock` (strobes), `Landmark_BurningWreck`.
-- **Walk-Inside 2-Story Haunted Manors ([[Haunted Manors & Contraband]], `v783`):** `2` Manors on Shifts `1–3` → `3` on Shifts `4–6` → `4` on Shifts `7–9` (`Manor_A_GrandFoyer` / "Blackwood Estate" & `Manor_B_HearthLodge` / "Ashvale Manor Lodge", `Atomic`, `82` studs lateral with `64`-stud tree-free clearings, gravel driveway, lit `ManorEstateSign`, and full-footprint `FootprintHalfX/Z` grass suppression in `ForestAtmosphereController`). `1–2` mandatory stops per shift are promoted to `INSIDE DROP` Haunted Manors (`InteriorDropTable.ManorDropPad`); [[PorchMonster]] skips manors.
+- **Walk-Inside 2-Story Haunted Manors ([[Haunted Manors & Contraband]], `v783`–`v794`):** `2` Manors on Shifts `1–3` → `3` on Shifts `4–6` → `4` on Shifts `7–9` (`Manor_A_GrandFoyer` / "Blackwood Estate" & `Manor_B_HearthLodge` / "Ashvale Manor Lodge", 100% Blender 5.3 PBR, `Atomic`, `96` studs lateral with `78`-stud tree-free clearings, `>= 12` spine cells / `~2,000+` studs past Depot and `MIN_MANOR_GAP = 14` spine cells / `~2,200+` studs apart, gravel driveway, lit `ManorEstateSign`, and full-footprint `FootprintHalfX/Z` grass suppression in `ForestAtmosphereController`). `1–2` mandatory stops per shift are promoted to `INSIDE DROP` Haunted Manors (`InteriorDropTable.ManorDropPad`); [[PorchMonster]] skips manors.
 - **5 Creepy Backwoods Clearings (Rings 1–2, 17-stud tree-free ring):** `Prop_AbandonedWell`, `Prop_OldGravestones`, `Prop_WoodsTotem`, `Prop_AbandonedCampfire`, `Prop_HuntingBlind_Rotted`.
 - **Creeping `BackFogBarrier`:** `3,200`-stud wide trailing dark-fog & debris wall `10–11` cells behind `maxReachedSpine`. Swallowing an undelivered house auto-marks it **MISSED** (never softlocks). Houses [[Fogwardens]] & [[ProgenitorCrawlie]].
 - **Ambient Traffic (`TrafficService` / `TrafficSedan`):** Max `2` sedans (`115` parts, `Persistent` streaming, paused during [[PhantomSemi]]). Right-hand lane (`+11.5`), passes obstructions, honks/waits, reverses (`3.4s`) or executes `1.15s` U-turns.

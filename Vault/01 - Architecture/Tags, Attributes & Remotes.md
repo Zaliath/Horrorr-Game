@@ -7,7 +7,7 @@ tags:
   - status/live
   - place/both
   - system/networking
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Tags, Attributes & Remotes Registry
@@ -48,8 +48,8 @@ Back to [[00 - Dashboard]] · Related: [[Two-Place Architecture]] · [[Settings 
 
 ## 3. Key Replicated Attributes
 ### `LocalPlayer` / `Player` Attributes
-- **Settings (persisted in `Clockwork_Acc_v1`):** `SettingFOV`, `SettingViewBobbing`, `SettingCameraShake`, `SettingVanStartThirdPerson`, `SettingMasterVolume`, `SettingRainQuality`, **`SettingForestQuality`** (`"Low" | "Medium" | "High" | "Ultra"`).
-- **Gameplay State:** `CarryingPackage`, `CarryingShopItem`, `CarryingContraband`, `CarriedContrabandUid/Id/Name/Weight/Value`, `TetherContrabandWeight`, `InManorZone`, `ManorCurseSurgeProx`, `ManorCurseSurgeUrgency`, `FreeCursorUnlocked`, `BackpackTier`, `HasFieldBackpack`, `BioPouchCount`, `BioPouchMax`, `WeaponSlot1Id`–`WeaponSlot3Id`, `FlashlightOn`, `FlashlightShoulderClip`, `FlashlightAimPitch`, `IsSprinting`, `IsExhausted`, `Stamina`, `MaxStamina`, `BaseMaxHealth`, `EffectiveMaxHealth`, `StatusSpeedMult`, `StatusWeight`, `StatusHunger`, `StatusThirst`, `TetherItemVolume`, `TetherItemId`, `CombatIsAiming`, `CombatCamRecoilPitch/Yaw/Roll/Z`, `CombatAdsFovDelta`, `WristMenuOpen`, `VanSwitchActive`, `DoorRipDragging`, `RemoteVanCamMode`, `ForestHunterKnockback`, `IsDeveloper`, `AdminWalkSpeed`, `AdminFly`, `AssetsPreloaded`.
+- **Settings (persisted in `Clockwork_Acc_v1`):** `SettingFOV`, `SettingViewBobbing`, `SettingCameraShake`, `SettingVanStartThirdPerson`, `SettingMasterVolume`, `SettingRainQuality`, **`SettingForestQuality`** (`"Low" | "Medium" | "High" | "Ultra"`), `SettingFisheye` *(optional toggle, defaults enabled)*.
+- **Gameplay State:** `CarryingPackage`, `CarryingShopItem`, `CarryingContraband`, `CarriedContrabandUid/Id/Name/Weight/Value`, `TetherContrabandWeight`, `InManorZone`, `ManorCurseSurgeProx`, `ManorCurseSurgeUrgency`, `FreeCursorUnlocked`, `HUDPolishEnabled`, `BackpackTier`, `HasFieldBackpack`, `BagSlot1`–`BagSlot3`, `BagTrayOpen`, `BagPullSeq`/`BagPullKind`/`BagPullItemId`, `BioPouchCount`, `BioPouchMax`, `WeaponSlot1Id`–`WeaponSlot3Id`, `FlashlightTier`, `FlashlightOn`, `FlashlightBattery`, `FlashlightMaxBattery`, `FlashlightCharging`, `FlashlightSpareBatteries`, `UnlockedShoulderClip`, `FlashlightShoulderClip`, `FlashlightAimPitch`, `OilFuel`, `HasLighter`, `IsSprinting`, `IsExhausted`, `Stamina`, `MaxStamina`, `BaseMaxHealth`, `EffectiveMaxHealth`, `StatusSpeedMult`, `StatusWeight`, `StatusHunger`, `StatusThirst`, `TetherItemVolume`, `TetherItemId`, `CombatIsAiming`, `CombatCamRecoilPitch/Yaw/Roll/Z`, `CombatAdsFovDelta`, `WristMenuOpen`, `VanSwitchActive`, `DoorRipDragging`, `RemoteVanCamMode`, `ForestHunterKnockback`, `IsDeveloper`, `AdminWalkSpeed`, `AdminFly`, `AssetsPreloaded`.
 
 ### `Workspace.DeliveryVan` Attributes
 - **Core / Doors:** `Scale`, `DriveSign`, `SteerSign`, `MaxCargoBoxes`, `CargoBoxes`, `ContrabandWeightPenalty`, `VanFuel`, `VanHealth`, `VanBoostFov`, `VanCoastUntil`, `VanStunned`, `VanSwallowed`, `HeadlightsOn`, `RemoteDriverUserId`, `FrontDoorOpenL/R`, `SlideDoorOpen`, `RearDoorsOpen`, `WindowCoverL/R`, `WindowBrokenL/R`, `WindowRollL/R`, `WindowRollTargetL/R`.
@@ -69,8 +69,8 @@ Back to [[00 - Dashboard]] · Related: [[Two-Place Architecture]] · [[Settings 
 | **Core & Handshake** | `ClientReady` (C2S), `PingSample` (RF C2S), `Notification` (S2C) |
 | **Shift, Map & Payday** | `ShiftState` (S2C), `ShiftAction` (C2S), `DeliveryFX` (S2C), `ShiftPaystub` (S2C), `DispatchPA` (S2C), `BestiaryUnlock` (S2C), `TeamPing` (C2S), `TeamPingFX` (S2C) |
 | **Van & Upgrades** | `UpgradeAction` (C2S), `UpgradeState` (S2C), `VanImpact` (C2S), `VanDamageFX` (S2C), `VanCamSwitch` (C2S), `VanBuildAction` (RF C2S), `VanBuildState` (S2C), `VanBuildFX` (S2C), `MinigunFire` (C2S) *(plus van-embedded `DeliveryVan.VanControl`)* |
-| **Player, PDA & Tether** | `FlashlightToggle` (C2S), `FlashlightAim` (C2S), `SprintInput` (C2S), `StatusEffectsState` (S2C), `WristAction` (C2S), `WristState` (S2C), `WalkieCallout` (C2S), `WalkieCalloutFX` (S2C), `PlayerAction` (C2S), `PlayerActionFX` (S2C), `PerformEmote` (Both), `SetEmoteWheelSlot` (C2S), `TetherAction` (RF C2S), `TetherAim` (C2S), `TetherFX` (S2C) |
-| **Combat, Salvage & Shops** | `CombatAction` (C2S), `CombatFX` (S2C), `CombatState` (S2C), `CombatShopAction` (RF C2S), `BioSalvageAction` (RF C2S), `BioSalvageDrop` (C2S), `BioSalvageFX` (S2C), `BioSalvageState` (S2C), `ChuteShopAction` (C2S), `ChuteShopFX` (S2C), `SalvageAction` (C2S), `SalvageState` (S2C), `ContrabandAction` (C2S), `ContrabandFX` (S2C), `ContrabandState` (S2C) *(plus legacy `OpenShop`)* |
+| **Player, PDA & Tether** | `FlashlightToggle` (C2S), `FlashlightAim` (C2S), `SprintInput` (C2S), `StatusEffectsState` (S2C), `WristAction` (C2S), `WristState` (S2C), `WalkieCallout` (C2S), `WalkieCalloutFX` (S2C), `PlayerAction` (C2S), `PlayerActionFX` (S2C), `PerformEmote` (Both), `EmoteFreezeLock` (C2S), `SetEmoteWheelSlot` (C2S), `TetherAction` (RF C2S), `TetherAim` (C2S), `TetherFX` (S2C) |
+| **Combat, Salvage & Shops** | `CombatAction` (C2S), `CombatFX` (S2C), `CombatState` (S2C), `CombatShopAction` (RF C2S), `OilFireAction` (C2S), `OilFireFX` (S2C), `BioSalvageAction` (RF C2S), `BioSalvageDrop` (C2S), `BioSalvageFX` (S2C), `BioSalvageState` (S2C), `ChuteShopAction` (C2S), `ChuteShopFX` (S2C), `SalvageAction` (C2S), `SalvageState` (S2C), `ContrabandAction` (C2S), `ContrabandFX` (S2C), `ContrabandState` (S2C) *(plus legacy `OpenShop`)* |
 | **Contracts & Death** | `ContractAction` (RF C2S), `ContractState` (S2C), `ContractFX` (S2C), `DeathReport` (S2C), `ReviveRequest` (C2S) |
 | **Monsters** | `WindowCover` (C2S), `WindowHit` (C2S), `DoorMash` (C2S), `ForestHunterSpotted` (C2S), `StareGaze` (C2S), `CargoDefend` (C2S), `PorchFlash` (C2S), `HitchhikerInteract` (C2S), `FogFlash` (C2S), `CrawlieStomp` (C2S), `CrawlieMash` (C2S), `CrawlieFX` (S2C), `SpireLightProvoke` (C2S), `SpireStruggleMash` (C2S), `ProgenitorAction` (C2S), `ProgenitorFX` (S2C) |
 

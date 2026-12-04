@@ -35,7 +35,7 @@ updated: 2026-12-04
 - [[Roblox Studio & MCP Quirks]] — Engine gotchas, `Loader` VM isolation, `DataService:GetAccountData`, group imports, git path.
 
 ### 01 — Architecture & Data Contracts
-- [[Two-Place Architecture]] — Complete live inventory of Services (26 Main / 8 Lobby), Controllers (54 Main / 18 Lobby), and Shared modules.
+- [[Two-Place Architecture]] — Complete live inventory of Services (29 Main / 8 Lobby), Controllers (61 Main / 18 Lobby), and Shared modules (25 Main / 14 Lobby).
 - [[Tags, Attributes & Remotes]] — Full `NetDefs` registry for both places, `CollectionService` tags, Attributes, and `CollisionGroup`s.
 - [[Camera & RenderPriority Stack]] — Exact per-frame priority pipeline (`Camera - 8` → `Camera + 26`) so cameras & shakes never collide.
 - [[Settings & Persistence]] — `Clockwork_Acc_v1` `ProfileStore` schema, `TeleportData`, and live Wrist PDA / Lobby settings.
