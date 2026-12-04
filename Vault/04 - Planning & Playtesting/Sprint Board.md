@@ -34,6 +34,7 @@ updated: 2026-12-03
 
 ## Done (Recent Ships)
 
+- [x] `v790` Playtest polish pack: suppressed oversized local FP player shadow, added `[N]` FP mouse-unlock keybind + cleaned Shift button text, swapped TTS to US Male (`VoiceId = "3"`) restricted strictly to Pip's 2nd warning alarm, widened Haunted Manor spacing (`~2,000+` st from start / `~2,200+` st apart), fixed Creepy Crawlies invisible wall (`BlenderMeshes.CanQuery = false` + `RespectCanCollide = true`) & pinned visible finisher, permanent manor sealing when empty (`0` Crawlies if nobody inside), and muted `WildlifeAmbianceController` + outdoor tension/panic beds inside manors with trimmed volume
 - [x] `v788` Rebuilt both Haunted Manors 100% in Blender 5.3 PBR (`Manor_A_GrandFoyer` `119×67×88` & `Manor_B_HearthLodge` `115×65×90`), boosted indoor supplies to `8–12` (Contraband unchanged `2–3`), added ambient horror light flicker + brownout sputters, articulated Blender doors + stream-in open sync, and replaced outdoor ambience/rain inside manors with Medal-matched dark-house interior ambience (`InManorZone`)
 - [x] `v783` Walk-Inside 2-Story Haunted Manors (`Manor_A_GrandFoyer`, `Manor_B_HearthLodge`), 4 Cursed Contraband artifacts (`35s` Curse Surge + Crawlie swarm), `10m 40s+` shift timers, `$750+` quotas & scaling `75s+` Corporate Audit sell-off (`ChuteShop` `SELL LOOT / BIO` + Tether + Van physics)
 - [x] `v775` Forced First Person in Main Game (kept `[V]` 3rd-person van cam, audited all `Modal` cursor unlocks, `[Y]`/`[U]` Prep shortcuts & FP box carry framing)
