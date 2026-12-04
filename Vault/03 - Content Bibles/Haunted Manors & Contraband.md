@@ -43,7 +43,7 @@ Each spawned Haunted Manor places **`2–3` Contraband items** *(unchanged)* in 
 | Item ID | Name | Base Value | PEAK Weight | Active Carry / In-Van Curse & Counterplay |
 | --- | --- | --- | --- | --- |
 | **`Contraband_CursedClock`** | Cursed Mantle Clock | `$240` | `+10` | Periodically chimes loudly (`14–21s`) → builds nearby Fear (`+8`) and lures monsters (`ReportGunshotNoise`). Press **`[R]`** (carried or loose) to muffle for `38s`. |
-| **`Contraband_HauntedRadio`** | Haunted Static Radio | `$285` | `+8` | Broadcasts distorted `AudioTextToSpeech` DSP whispers (`18–26s`), flickers van headlights, drains `-2` van fuel, and builds Fear (`+6`). Press **`[R]`** to smack/mute for `42s`. |
+| **`Contraband_HauntedRadio`** | Haunted Static Radio | `$285` | `+8` | Broadcasts spatial distorted AM radio static & warped ghost-frequency bursts (`18–26s`, zero TTS — TTS is strictly reserved for Pip's 2nd warning alarm!), flickers van headlights, drains `-2` van fuel, and builds Fear (`+6`). Press **`[R]`** to smack/mute for `42s`. |
 | **`Contraband_BioVial`** | Unstable Bio-Vial | `$340` | `+9` | **Fragile:** throwing (`[LMB]`) or hard van crashes (`Δv >= 34`) crack it (`-25%` value per crack) or shatter it on hit 2 into a toxic Fear mist (`+30` Fear + green mist burst). Drop gently with **`[G]`** or carry via PDA Tether. |
 | **`Contraband_HeavySafe`** | Heavy Corporate Safe | `$460` | `+28` | Massive PEAK carry weight AND reduces `DeliveryVan` acceleration & top speed (`ContrabandWeightPenalty` `+0.14` per safe in cargo). |
 
@@ -51,10 +51,11 @@ Each spawned Haunted Manor places **`2–3` Contraband items** *(unchanged)* in 
 
 ---
 
-## 3. 35-Second Curse Surge & Escalated Loop (`ContrabandService`, `CreepyCrawlieMonster`)
+## 3. 35-Second Curse Surge, Scary Alarm Soundscape & Permanent Seal (`ContrabandService`, `ContrabandController`, `AudioController`, `CreepyCrawlieMonster`)
 - Lifting the **first** Contraband inside any Haunted Manor triggers its **`35s` Curse Surge**:
-  1. Warm sconces & chandeliers blow out with spark bursts into erratic crimson emergency flicker.
-  2. `PixelGame_ContrabandHUD` displays a flashing 16-bit CRT **`!! CURSE SURGE // ESCAPE MANOR !!`** countdown (`Modal = false`) with FP dread tremor in the final `12s`.
+  1. Warm sconces & chandeliers blow out with spark bursts + echoing estate doom gong into erratic crimson emergency flicker.
+  2. **Scary Curse Surge Alarm Shift (`AudioController`, `v794`):** Calm manor ambience smoothly ducks `-86%` while a 4-layer horror alarm takes over (`ManorSurgeKlaxon` distorted echoing siren, `ManorSurgeBellToll` accelerating haunted doom-bell every `4.6s -> 1.75s`, `ManorSurgeSub` swelling dread bass, and `ManorSurgeHeartbeat` accelerating heartbeat driven by `ManorCurseSurgeProx` / `ManorCurseSurgeUrgency`).
+  3. `PixelGame_ContrabandHUD` displays a flashing 16-bit CRT **`!! CURSE SURGE // ESCAPE MANOR !!`** countdown (`Modal = false`) with FP dread tremor in the final `12s`.
   3. At **`0s`** (`v790` permanent seal rules):
      - If **`>= 1` alive player is still inside**: front double doors slam & **jam** (`DoorsJammed = true` — teammates outside or a `Crowbar` pry them open instantly, otherwise hold `[E]` inside), **`CreepyCrawlieMonster:SpawnAtExactPos`** erupts a swarm from `SwarmSpawn_1..3` *(even on Shift 1!)*, and nearby highway monsters are alerted. The moment **0 alive players remain inside** (after escaping or dying, `0.65s` threshold grace), the doors slam & **PERMANENTLY SEAL** (`DoorsPermanentlySealed = true`, `DoorPrompt.Enabled = false`).
      - If **0 alive players are inside at `0s`**: **zero Creepy Crawlies spawn**, and the manor slams **PERMANENTLY SEALED** immediately (`DoorsPermanentlySealed = true`, cannot be reopened).
