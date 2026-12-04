@@ -48,7 +48,7 @@ Both places belong to **Universe `10777912870`** and share the `--!strict` modul
 `BestiaryDefs`, `BioSalvageDefs`, `ChuteShopDefs`, `CombatVFX`, `Config`, `ContrabandDefs`, `ContractDefs`, `CosmeticDefs`, `EmoteChoreography`, `Enums`, `FlashlightDefs`, `HUDThemeConfig`, `Loader`, `LobbyEmoteDefs`, `NetDefs`, `Spring`, `StatusEffectDefs`, `TaxConfig`, `Types`, `UITheme`, `Util`, `VanBuildDefs`, `VanDamage`, `VanUpgrades`, `WeaponDefs`.
 
 ### `StarterGui` Templates (14 UI + `Cmdr`)
-`PixelGame_Armory`, `PixelGame_BioSalvage`, `PixelGame_CombatHUD`, `PixelGame_Hotbar`, `PixelGame_MonsterAlerts`, `PixelGame_Notification`, `PixelGame_PersonalUpgrades`, `PixelGame_ShiftHUD`, `PixelGame_Speedometer`, `PixelGame_Stamina`, `PixelGame_VanImmersion`, `PixelGame_VanUpgrades`, `PixelGame_WristPDA`, `Realism Mod` *(plus `Cmdr`, and runtime `DeathScreenGui`, `PixelGame_Health`, `PixelGame_ContrabandHUD`, `PixelGame_HUDAtmosphere`)*.
+`PixelGame_Armory`, `PixelGame_BioSalvage`, `PixelGame_CombatHUD`, `PixelGame_Hotbar`, `PixelGame_MonsterAlerts`, `PixelGame_Notification`, `PixelGame_PersonalUpgrades`, `PixelGame_ShiftHUD`, `PixelGame_Speedometer`, `PixelGame_Stamina`, `PixelGame_VanImmersion`, `PixelGame_VanUpgrades`, `PixelGame_WristPDA`, `Realism Mod` *(plus `Cmdr`, and runtime `DeathScreenGui`, `PixelGame_Health`, `PixelGame_ContrabandHUD`, `PixelGame_HUDAtmosphere`, `PixelGame_Leaderboard`)*.
 
 ---
 
