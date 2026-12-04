@@ -7,7 +7,7 @@ tags:
   - status/live
   - place/both
   - system/economy
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # Economy, Tax, BioSalvage & Progression
@@ -16,15 +16,18 @@ Back to [[00 - Dashboard]] · Related: [[Settings & Persistence]] · [[Van Build
 
 ---
 
-## 1. Shift Loop & Quotas (`ShiftService`)
-- **Starter Cushion (Shift #1):** `$200` quota, `150 CR` brand-new account stipend, one-time `+$150 CR` `FirstShift` lobby credit bonus, pre-departure road-timer hold (`hasVanDepartedDepot`), paused Prep fuel drain, extended warehouse Purge grace (`85s` / `110s`).
+## 1. Shift Loop, Extended Timers, Raised Quotas & Corporate Audit (`ShiftService`, `v783`)
+- **Extended Shift Timer (`8–10+` min):** `420 + #stops * 40 + hauntedManors * 50` (Shift #1 = `640s` / **`10m 40s`**), giving crews time to deliver parcels AND raid walk-inside [[Haunted Manors & Contraband]]. Pre-departure road-timer hold (`hasVanDepartedDepot`) and paused Prep fuel drain remain active.
+- **Raised Quotas (Mandating Contraband Hauls):** Shift 1 = **`$750`**, Shift 2 = `$950`, Shift 3 = `$1,150`, Shift 4 = `$1,550`, Shift 7 = `$2,350` × Double-Down multiplier. Starter accounts still receive `150 CR` stipend + one-time `+$150 CR` `FirstShift` lobby credit bonus.
+- **Scaling Corporate Audit Sell-Off Countdown (Purge Redesign):** Returning to Depot short of Quota starts a **`75s` base + `15s` per extra Haunted Manor above 2** (`75s` Shifts 1–3, `90s` Shifts 4–6, `105s` Shifts 7–9, `120s` Shifts 10+) Corporate Audit countdown (pauses depot loiter purge, locks `ToggleReady`, pulses depot red, displays 16-bit CRT `CorporateAuditBanner`). Selling [[Haunted Manors & Contraband|Cursed Contraband]] or Bio-Salvage on `ChuteShop`'s `SELL LOOT / BIO` pad credits **both Team Cash AND Shift Quota** via `ShiftService:AddQuotaRevenue` — reaching Quota immediately cancels Corporate Audit & unlocks the Quota Terminal; hitting `0s` still short fires `triggerQuotaDefaultLiquidation`.
 - **Quota Cycle:** 4-shift quota window (`QuotaExtractionBoard` in `StartArea`) with scaling `PayoutMultiplier`, `StreakJackpot` (`0%` tax), and **Extract vs Double Down** decision when quota clears (`DoubleDownTier` boosts both payout and monster toughness `+0.25/tier`).
 - **Payouts & Bonuses:**
   - Standard delivery stop: `+$100–$120` + on-time shift bonus (forfeited if stop is missed or timer hits `0:00`).
+  - **Cursed Contraband (`ContrabandService`):** `$240` (`Cursed Mantle Clock`), `$285` (`Haunted Static Radio`), `$340` (`Unstable Bio-Vial`, `-25%` if cracked), `$460` (`Heavy Corporate Safe`) — sold on `ChuteShop` `SELL` pad for Team Cash + Quota + `20%` Personal Cash cut.
   - [[Hitchhiker]] (Shoulder variant): `+$150` tip at next delivery stop.
   - [[Contracts, Map & Weather|Polaroid Contracts]]: `+35%` to `+65%` payout / `+25%` to `+50%` salvage bonuses.
-  - Roadside `SalvageChest`s: Free Credits & Jerrycans.
-  - **BioSalvage (`BioSalvageService` / `BioSalvageDefs`):** Sell monster corpses & Specimen Pouch parts (`Part_SeveredClaw`, `Part_JaggedFang`, `Part_OcularGlobe`, `Part_ChitinCarapace`, `Part_WendigoAntler`) in `ChuteShop` `SELL` mode (e.g., [[Karnabo]] `$165` bounty + drops).
+  - Roadside `SalvageChest`s: Free Credits & Jerrycans; indoor manor supplies: `AA Batteries`, `Rad-Cola`, `Canned Rations`, `Stashed Cash`.
+  - **BioSalvage (`BioSalvageService` / `BioSalvageDefs`):** Sell monster corpses & Specimen Pouch parts (`Part_SeveredClaw`, `Part_JaggedFang`, `Part_OcularGlobe`, `Part_ChitinCarapace`, `Part_WendigoAntler`) in `ChuteShop` `SELL` mode (also counts toward Shift Quota & Audit via `AddQuotaRevenue`!).
 
 ---
 

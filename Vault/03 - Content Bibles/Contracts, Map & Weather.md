@@ -9,7 +9,7 @@ tags:
   - system/map
   - system/contracts
   - system/forest
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # Contracts, Procedural Map, Traffic & Weather
@@ -46,6 +46,7 @@ Drops `MaxPicks + 2` wrought-iron cages from the warehouse archway (`X = -39, Y 
   5. Double-Roundabout "Figure-8 / S-Hub" (separated by `Road_Bridge`)
   6. Sweeping S-Curve Chicane Split
 - **3 Rare Highway Landmarks (`Atomic`):** `Landmark_CoveredBridge`, `Landmark_PoliceRoadblock` (strobes), `Landmark_BurningWreck`.
+- **Walk-Inside 2-Story Haunted Manors ([[Haunted Manors & Contraband]], `v783`):** `2` Manors on Shifts `1–3` → `3` on Shifts `4–6` → `4` on Shifts `7–9` (`Manor_A_GrandFoyer` / "Blackwood Estate" & `Manor_B_HearthLodge` / "Ashvale Manor Lodge", `Atomic`, `82` studs lateral with `64`-stud tree-free clearings, gravel driveway, lit `ManorEstateSign`, and full-footprint `FootprintHalfX/Z` grass suppression in `ForestAtmosphereController`). `1–2` mandatory stops per shift are promoted to `INSIDE DROP` Haunted Manors (`InteriorDropTable.ManorDropPad`); [[PorchMonster]] skips manors.
 - **5 Creepy Backwoods Clearings (Rings 1–2, 17-stud tree-free ring):** `Prop_AbandonedWell`, `Prop_OldGravestones`, `Prop_WoodsTotem`, `Prop_AbandonedCampfire`, `Prop_HuntingBlind_Rotted`.
 - **Creeping `BackFogBarrier`:** `3,200`-stud wide trailing dark-fog & debris wall `10–11` cells behind `maxReachedSpine`. Swallowing an undelivered house auto-marks it **MISSED** (never softlocks). Houses [[Fogwardens]] & [[ProgenitorCrawlie]].
 - **Ambient Traffic (`TrafficService` / `TrafficSedan`):** Max `2` sedans (`115` parts, `Persistent` streaming, paused during [[PhantomSemi]]). Right-hand lane (`+11.5`), passes obstructions, honks/waits, reverses (`3.4s`) or executes `1.15s` U-turns.

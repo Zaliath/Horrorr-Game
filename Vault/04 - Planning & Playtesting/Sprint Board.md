@@ -7,7 +7,7 @@ tags:
   - type/planning
   - status/live
   - place/both
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 ## Up Next (Prioritized)
@@ -34,6 +34,7 @@ updated: 2026-12-02
 
 ## Done (Recent Ships)
 
+- [x] `v783` Walk-Inside 2-Story Haunted Manors (`Manor_A_GrandFoyer`, `Manor_B_HearthLodge`), 4 Cursed Contraband artifacts (`35s` Curse Surge + Crawlie swarm), `10m 40s+` shift timers, `$750+` quotas & scaling `75s+` Corporate Audit sell-off (`ChuteShop` `SELL LOOT / BIO` + Tether + Van physics)
 - [x] `v775` Forced First Person in Main Game (kept `[V]` 3rd-person van cam, audited all `Modal` cursor unlocks, `[Y]`/`[U]` Prep shortcuts & FP box carry framing)
 - [x] `v738` Optimized `Medium` ForestQuality (`-63%` rendered forest parts, `-98.6%` shadow casters, `12 Hz` foliage throttle) while leaving `High` & `Ultra` untouched
 - [x] `v728` Fixed 3rd-person van chase-cam occlusion + far-fog streaming (`StreamingMinRadius = 512`, `Atomic` models)

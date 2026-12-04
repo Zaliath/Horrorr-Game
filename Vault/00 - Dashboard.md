@@ -6,7 +6,7 @@ tags:
   - type/hub
   - status/live
   - place/both
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # Graveyard Express — Master Vault Dashboard
@@ -21,7 +21,7 @@ updated: 2026-12-02
 ## Live Roblox Places (Team Create)
 | Place | Place ID | Role | Saved Version / Status |
 | --- | --- | --- | --- |
-| **The game part** | `93445054108906` | Main Game (Procedural highway, Delivery Van, 16 live monsters, ChuteShop, Armory, Contracts) | Active (`v775`) |
+| **The game part** | `93445054108906` | Main Game (Procedural highway, Delivery Van, 16 live monsters, Haunted Manors & Contraband, ChuteShop, Armory, Contracts) | Active (`v783`) |
 | **Graveyard Express** *(formerly `THE horror driving game`)* | `124598324996118` | Walkable Parking-Lot Lobby (Lot 04, Garage, Supply Cage, Emotes Lounge, 6-Bay Matchmaking) | Active |
 
 ---
@@ -51,6 +51,7 @@ updated: 2026-12-02
 - [[Monsters Index]] — Complete master table of **20 entities** (16 scripted live, 1 partial, 3 built models awaiting AI: [[Thumper]], [[TimberMaw]], [[Mothman]]).
 - [[Mascots & Corporate Lore]] — [[Mascots & Corporate Lore#Pip|Pip]] (3-strike bunker defense & Shift 4 warning), [[Mascots & Corporate Lore#Parcel|Parcel]], and P.A.R.A.L.L.A.X. voice/PA tone.
 - [[Van Build, Upgrades & Armory]] — 15 modular grid `VanModules`, 10 tiered upgrades, 8 Blender PBR weapons, 4 flashlight tiers, and 23 `ChuteShop` items.
+- [[Haunted Manors & Contraband]] — 2 walk-inside 2-story Victorian manors (`Blackwood Estate`, `Ashvale Manor Lodge`), 4 Cursed Contraband artifacts, `35s` Curse Surge, `10m 40s+` shifts, `$750+` quotas & scaling `75s+` Corporate Audit sell-off.
 - [[Contracts, Map & Weather]] — 6 Drop-Cage Polaroid contracts, 6 looping road formations, landmarks, `TrafficSedan`, `RainController`, and `ForestQuality` presets.
 - [[Economy, Tax & Progression]] — Shift quotas, `TaxConfig` corporate tax & property fines, BioSalvage payouts, Monetization, Daily Login, Cosmetics, Promo Codes.
 
