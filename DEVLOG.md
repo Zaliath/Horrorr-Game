@@ -4205,3 +4205,10 @@
     - Computes directional travel yaw (`±24°` forward/strafe, `±20°` back-diagonal, `0°` idle/airborne) and splits `25%` (`±6°` max) to `RootJoint.C0` and `75%` (`±18°`) pivoted around each leg's hip socket (`PIVOT_L/R = (±0.5, -1, 0)`) on `Left Hip.C0` / `Right Hip.C0`, keeping backward reverse playback sync and adding a `0.06`-stud flat-ground deadzone on curb/step/slope foot placement (`normal.Y < 0.997` slope threshold).
 - **Studio Paths Modified:** `StarterPlayer.StarterPlayerScripts.Client.Controllers.{ProceduralLocomotionController, SprintController}` (saved as `v802`).
 - **Verification:** Edit-mode `loadstring` passed (`COMPILE_OK`); Play Solo verified flat idle (`deg=(0.0,0.0,0.0), lhY=-1.000, rhY=-1.000`), right strafe (`vel=15.5, rj=(0.0,-6.0,0.0), lhY=-17.9°, rhY=-17.9°`), backpedal (`walkSpd=-0.97`), `0.6`-stud curb step (`lhY=-0.639, rhY=-1.184, rjY=-0.313, after=-0.981`), live undo/restore, and **`0` new game script errors**.
+
+
+## 2026-12-04 — justhyne1205 (via Antigravity) — Gentle Forest Tree Count & Ring 2 Shadow/Part Trim (`v803`)
+- **Summary of Changes (`"The game part"`, `v803`; Lobby untouched):**
+  - **Goldilocks Forest Density Trim (`ServerStorage.Modules.ChunkBuilder`):** Gently dialed back per-chunk tree counts by `1–2` trees (`Ring 1: 6–8 -> 5–7` [`40%` custom trees, full `Ultra` fidelity & shadows], `Ring 2: 6–8 -> 5–6` [`18%` lighter `29–44`-part `customLightTreeNames`, zero `159`-part sagging pines in mid-fog, lossless Ring-1-only `CastShadow` via `OrigCastShadow`], `Ring 3: 5–6 -> 4–5` lightweight 1-part deadwood silhouettes) to ease lag while preserving a dense forest look.
+- **Studio Paths Modified:** `ServerStorage.Modules.ChunkBuilder` (saved as `v803`).
+- **Verification:** `loadstring` passed (`COMPILE_OK`); Play Solo highway benchmark confirmed `Chunks=235`, `CustomTrees=217` (`Pines=30`, `Parts=11,255`, `Shadows=846`), `DeadTrees=733` (`Shadows=238`), and **0 game script console errors** in `get_console_output`.
