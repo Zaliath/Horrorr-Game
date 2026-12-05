@@ -4136,7 +4136,6 @@
 - **Verification:** `loadstring` passed `4/4`; Play Solo verified `CorePlayerList=false`, `HasLB=true`, `HasRow=true`, `ToastPos={0.986,0},{0,133}` (expanded) & `{0.986,0},{0,83}` (collapsed) with visual `screen_capture`s (`custom_leaderboard_expanded_v2`, `custom_leaderboard_collapsed_v2`), live `Revert()` -> `ReApply()` (`CoreList=true` -> `false`, `ToastPos` restored), and **`0` game script console errors**.
 
 
-<<<<<<< Updated upstream
 ## 2026-12-04 — Antigravity — Dispatch Ignition Switch, Live Crew Roster Synergy & Cinematic CRT Phase Stamps (`v797`)
 - **Summary of Changes (`"The game part"`, `v797`; Lobby untouched):**
   - **Granular Undo Flags (`ReplicatedStorage.Shared.HUDThemeConfig`):** Added `DispatchIgnitionButton = true`, `CrewRosterSynergy = true`, and `CinematicPhaseStamps = true` inside `HUDThemeConfig.Features` (each independently undoable, or all reverted together via `HUDThemeConfig.Enabled = false` / `LocalPlayer:SetAttribute("HUDPolishEnabled", false)`).
@@ -4162,7 +4161,8 @@
       - **ESC-Menu & Undo Safety:** Yields to Roblox's ESC menu (`GuiService.MenuOpened`/`MenuClosed`, restoring `MouseIconEnabled = true`) and cleanly reverts via `HUDThemeConfig.Features.CustomCursor = false` / `HUDThemeConfig.Enabled = false` / `LocalPlayer:SetAttribute("CustomCursorEnabled", false)`.
 - **Studio Paths Created/Modified:** `StarterPlayer.StarterPlayerScripts.Client.Controllers.{ShiftController, CustomCursorController (new)}`, `ReplicatedStorage.Shared.HUDThemeConfig`, `StarterPlayer.StarterPlayerScripts.Client.Core.ControllerList` (saved as `v798`).
 - **Verification:** `loadstring` passed `4/4`; Play Solo verified `MenuHintVis=true` even after `WristMenuOpenedOnce=true`, `CustomCursorActive=true`, `OSIconInLocked=false`, visual `screen_capture` (`pda_fix_and_custom_cursor`), live `Revert()` -> `ReApply()` (`HasCC=false, OSIcon=true` -> `HasCC=true, OSIcon=false`), and **`0` game script console errors**.
-=======
+
+
 ## 2026-12-04 — justhyne1205 (via Antigravity) — Manor Porch Colliders, Sealed Forest Border Corners, Sky-Lift Flip Van & Louder Curse Surge Alarms (`v799`)
 - **Summary of Changes (`"The game part"`, `v799`; Lobby untouched):**
   - **Solid Haunted Manor Porch & Exterior Colliders (`ReplicatedStorage.Assets.HauntedManors.{Manor_A_GrandFoyer, Manor_B_HearthLodge}`):** Added `10` invisible `ManorColliders` to `Manor_A_GrandFoyer` (4 fluted portico columns, front/side stone balustrades leaving the center steps open, portico roof deck, and Gothic witch-turret) and `10` to `Manor_B_HearthLodge` (4 stone-base lodge pillars, front timber railings, portico roof deck, 2 cantilevered bay windows, and exterior brick chimney) so players can no longer phase through manor porches or exterior trim.
@@ -4171,4 +4171,3 @@
   - **Louder Haunted Manor Curse Surge Alarms (`AudioController`, `ContrabandController`):** Boosted all 4 Curse Surge alarm layers (`ManorSurgeKlaxon` `0.56..0.88`, `ManorSurgeBellToll` `0.58..0.88`, `ManorSurgeSub` `0.38..0.62`, `ManorSurgeHeartbeat` `0.32..0.68`) and `CurseSurgeStart`/`CurseSurgeZero` shock SFX (`1.15/0.92` & `1.25/1.05`, `200`-stud rolloff).
 - **Studio Paths Modified:** `ReplicatedStorage.Assets.HauntedManors.{Manor_A_GrandFoyer, Manor_B_HearthLodge}`, `Workspace.Factory.Hand_Truck_01`, `ServerStorage.Modules.ChunkBuilder`, `ServerScriptService.Server.Services.{MapService, ShiftService}`, `StarterPlayer.StarterPlayerScripts.Client.Controllers.{VanController, AudioController, ContrabandController}` (saved as `v799`).
 - **Verification:** `loadstring` passed `6/6` (`ALL_6_SCRIPTS_COMPILE_OK`); Play Solo verified `HandTruck=(-3.2,8.0,208.5)`, indoor FlipVan safe ceiling-clamped lift (`6.03 -> 16.67 -> 6.06`, `cdDur=6.03s`), outdoor FlipVan sky-lift (`targetY=15.36`), `Manor_A_GrandFoyer` solid porch rail/column raycasts (`RailL/R=HIT`, `Col=HIT`, `CenterStepsClear=true`), `41/48` convex pine-ridge segments wrapped (`MaxNearW=146`, `MaxFarW=216`), boosted Curse Surge bell (`0.646`), visual `screen_capture` (`QA_ManorPorticoAndForestBorder`), and **0 game script console errors** in `get_console_output`.
->>>>>>> Stashed changes
