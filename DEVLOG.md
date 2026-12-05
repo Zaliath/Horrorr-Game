@@ -4195,3 +4195,13 @@
   - **First-Person Look-Down Body Pullback (`SprintController`):** Added subtle camera-pitch pullback (`-0.38` Z, `+0.10` Y at steep downward pitch) in `stepFirstPersonBodyAndFootsteps` so feet and curb steps remain clearly framed in first person.
 - **Studio Paths Created/Modified:** `StarterPlayer.StarterCharacterScripts.Animate`, `StarterPlayer.StarterPlayerScripts.Client.Controllers.{ProceduralLocomotionController (new), SprintController}`, `StarterPlayer.StarterPlayerScripts.Client.Core.ControllerList` (saved as `v801`).
 - **Verification:** Edit-mode `loadstring` passed (`ALL_4_COMPILE_OK`); Play Solo verified `ProceduralLocomotionActive = true`, right strafe (`vel=15.5, rjYaw=-33.7°, rjRoll=-5.2°`), backpedal (`vel=15.5, walkSpd=-0.97`), `0.6`-stud left-foot curb step (`lhY=0.150, rhY=-1.206, rjY=-0.379`), live undo/restore (`lhY=-1.000, rhY=-1.000, rjY=0.000` -> `active=true`), and **`0` new game script errors**.
+
+
+## 2026-12-04 — Antigravity — Refined Subtle Directional R6 Leg Rotation & Deadzoned Curb Stepping (`v802`)
+- **Summary of Changes (`"The game part"`, `v802`; Lobby untouched):**
+  - **Removed Exaggerated Torso/Swing Overlays (`ProceduralLocomotionController`, `SprintController`):**
+    - Removed `LeanPitch`, `LeanRoll`, unsynced `StrafeCycle` hip swing, and `IdleFootYaw` torso twisting from `ProceduralLocomotionController`, and reverted `SprintController`'s look-down `CameraOffset` pullback back to `-0.62` so the torso/arms never twist into the first-person camera or intensify the walk animation.
+  - **Subtle Hip-Socket-Pivoted Directional Leg Rotation (`ProceduralLocomotionController`):**
+    - Computes directional travel yaw (`±24°` forward/strafe, `±20°` back-diagonal, `0°` idle/airborne) and splits `25%` (`±6°` max) to `RootJoint.C0` and `75%` (`±18°`) pivoted around each leg's hip socket (`PIVOT_L/R = (±0.5, -1, 0)`) on `Left Hip.C0` / `Right Hip.C0`, keeping backward reverse playback sync and adding a `0.06`-stud flat-ground deadzone on curb/step/slope foot placement (`normal.Y < 0.997` slope threshold).
+- **Studio Paths Modified:** `StarterPlayer.StarterPlayerScripts.Client.Controllers.{ProceduralLocomotionController, SprintController}` (saved as `v802`).
+- **Verification:** Edit-mode `loadstring` passed (`COMPILE_OK`); Play Solo verified flat idle (`deg=(0.0,0.0,0.0), lhY=-1.000, rhY=-1.000`), right strafe (`vel=15.5, rj=(0.0,-6.0,0.0), lhY=-17.9°, rhY=-17.9°`), backpedal (`walkSpd=-0.97`), `0.6`-stud curb step (`lhY=-0.639, rhY=-1.184, rjY=-0.313, after=-0.981`), live undo/restore, and **`0` new game script errors**.
