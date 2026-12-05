@@ -7,7 +7,7 @@ tags:
   - status/live
   - place/both
   - system/economy
-updated: 2026-12-03
+updated: 2026-12-05
 ---
 
 # Economy, Tax, BioSalvage & Progression
@@ -56,7 +56,7 @@ Unified cross-place `Credits` (`LobbyCurrency`) settle **idempotently once** on 
 
 ## 4. Lobby Meta-Progression (`Graveyard Express`, `124598324996118`)
 - **7-Day Weekly Attendance (`DailyLoginService` / `DailyLoginDefs`):** Repeating UTC-day cycle: Days 1/3/6 Credits, Days 2/5 Revives, Day 4 Crew Emote (`NervousScan`, `LeanChill`, `FlashlightCheck`, `VictoryPump`, `PanicJitters`), Day 7 Jackpot Van Skin (`MidnightBlack`, `HazardYellow`, `BloodRust`, `PhosphorGreen`, `AshenSlate`) with automatic duplicate Credits/Revive fallback.
-- **Cosmetics (`CosmeticDefs`):** 10 Lobby Credit cosmetics across `VanPaint`, `Horn`, and `Bobblehead`.
+- **Cosmetics (`CosmeticDefs`):** `19` non-P2W Lobby cosmetics across `VanPaint` (including `ForestCamo`, `BoneChalk`, `BrassIndustrial`, and achievement-locked `SkinwalkerTrophy` unlocked via `ChaserSurvivor`), `Horn`, `Bobblehead`, and `FlashlightSkin` (`StandardIssue`, `HazardAmber`, `BrassAntique`, `PhosphorTac`, `CrimsonBone`, `ObsidianChrome`, browsable in Lobby `Garage` `LIGHTS` tab and Wrist PDA `Page_Supply`).
 - **Pre-Game Supply Cage (`LobbySupplyDefs`):** Buy up to 3 stock & stage up to 3 items per shift (`TacticalMedkit`, `SpareJerrycan`, `RoadFlares`, `HighLumenBattery`, `StaminaShot`).
 - **Crew Emotes (`LobbyEmoteDefs`):** 8 live 3D `Motor6D` co-op emotes (`CrewWave`, `NervousScan`, `DispatchSalute`, `LeanChill`, `FlashlightCheck`, `Boat`, `VictoryPump`, `PanicJitters`) + admin-exclusive cinematic emote **`Whatever`** (`giveemote`/`revokeemote`/`testwhatever`).
 - **Badges:** `FirstShift`, `ChaserSurvivor`, `Shift5`, `CleanDriver`.

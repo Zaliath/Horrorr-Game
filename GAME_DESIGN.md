@@ -298,6 +298,26 @@ Two players: a driver and a navigator. The navigator sees the map and calls out 
 - **4 Cursed Contraband Artifacts, Boosted Supplies, `35s` Curse Surge & Permanent Sealing (`ContrabandDefs`, `ContrabandService`, `ContrabandController`):**
   - Each manor spawns `2–3` physical Contraband items in `Workspace.ContrabandItems` (persisting across highway chunk despawns when loaded in `DeliveryVan`) plus **`8–12` indoor supplies** across `14` `SupplySpot`s (guaranteeing `3× AA Batteries`, `3× Stale Rad-Cola`, `1× Canned Rations`, `1× Stashed Cash` + extras):
     1. **Cursed Mantle Clock (`$240`, `+10 wt`):** Loud periodic chimes build Fear & lure nearby monsters (`[R]` muffle for `38s`).
+
+## Per-Player Run Card Upgrades (`CardUpgradeDefs`, `CardUpgradeService`, `CardUpgradeController`)
+- **Shift-End Ceiling Drop-Cages (`Workspace.CardUpgradeCages`):** On Shift 2+ Depot arrival (and Cmdr `dropcards [shift]` for Shift 1 testing), 3 wrought-iron & brass drop-cages (`ReplicatedStorage.Assets.CardDraft.UpgradeCageTemplate`, Blender asset `Assets/Cards/UpgradeDropCage.fbx`) descend at `X = -18.0, -13.2, -8.4, Z = 272.4` alongside Contract cages. Clicking or pressing `[E]` opens the **`StarterGui.PixelGame_CardDraft`** 16-bit CRT draft modal.
+- **Per-Player Run-Only Draft (`Duration = "Run"`):** Every courier rolls an independent 3-card offer (mix of upgrades `LV 1 -> LV 2 -> LV 3` to owned cards and new cards). **All cards last for the current run only (`[RUN ONLY]`)** — no permanent meta cards — and clear cleanly on `ResetForNewRun()`, resetting `DeliveryVan.UpgradeCardRack` (unanchored massless welded board opposite `ContractCorkboard`).
+- **5 Rarity Colors & Rerolls (`2` per draft):** `Common`, `Uncommon`, `Rare`, `Epic`, and **`Curse`** (high upside + explicit downside, e.g., `BloodPact`, `GlassEngine`, `DimmedCurse`).
+- **6 Tag Synergies & Hard Stat Caps (`CardUpgradeDefs.StatCaps`):** Tags (`FIRE`, `ARMOR`, `SPEED`, `OPTICS`, `SALVAGE`, `CURSE`) unlock **2-piece & 3-piece Synergy** bonuses (e.g. `Pyre`, `Bastion`, `Overdrive`, `Crosshair`, `Butcher`, `Hexed Pact`), while strict per-player & crew hard caps prevent any card or stack from breaking combat (`CombatService`), fire (`OilFireService`), stamina (`SprintService`), flashlight battery (`FlashlightService`), bio-salvage (`BioSalvageService`), status HP/resist (`StatusEffectService`), payouts (`ShiftService`), or van speed/boost/armor (`VanUpgrades`).
+
+## 4 Difficulty Modes (`DifficultyDefs`, Lobby & Main Game)
+- **Selectable in Lobby Bays (`HubLobbyService` / `BayHUD`) & Shift 1 Prep (`ShiftService` / Wrist PDA / Cmdr `setdifficulty`):**
+  1. **`CASUAL`:** `0.75x` monster toughness/damage, `1.25x` shift clock, `0.80x` payout/quota, softer van & Fear gain (`0.75x`).
+  2. **`STANDARD`:** `1.0x` baseline balanced ruleset.
+  3. **`HARDCORE`:** `1.25x` monster toughness/damage, `0.85x` shift clock, `1.35x` payout, heightened van damage & Fear (`1.30x`), higher Curse card weight.
+  4. **`NIGHTMARE`:** `1.45x` monster toughness/damage, `0.75x` shift clock, `1.75x` payout, punishing Fear spikes (`1.60x`) & Curse weights (`2.0x`).
+
+## Fear Meter Escalation (`BioSalvageService` -> `MonsterService`)
+- **Active Threat Triggers:** Firing loud weapons (`CombatService` `NoiseRadius`, `VanBuildService` Minigun) and hauling/staying near rotting corpses (`BioSalvageService:AddFear`) spike per-player `Fear` (`0..100`, scaled by `DifficultyDefs.FearGainMult` and `CardUpgradeDefs` `FearResist`).
+- **3-Tier Attraction (`workspace:SetAttribute("CrewFearTier", 0..3)`):** `40%+` (`HIGH FEAR`), `70%+` (`DREAD — BIG THREATS DRAWN!`) speeds up `directorCooldown` (`1.5x`) and nudges `Karnabo`/`Wulver`/`PhantomSemi`/`ChaseMonster`, and `90%+` (`TERROR — APEX LURE!`) accelerates `directorCooldown` (`1.8x`) and actively pulls apex threats (`SpireStalker` on Shift 3+, `Progenitor`, or `ChaseMonster` surge).
+
+## Non-P2W Van & Flashlight Cosmetics (`CosmeticDefs`, Both Places)
+- **Zero Stat Advantages:** Added 3 Credit `VanPaint`s (`ForestCamo`, `BoneChalk`, `BrassIndustrial`), the achievement-locked **`SkinwalkerTrophy`** van paint (unlocked by earning `ChaserSurvivor`, not purchasable with Credits), and **6 purely cosmetic `FlashlightSkin`s** (`StandardIssue`, `HazardAmber`, `BrassAntique`, `PhosphorTac`, `CrimsonBone`, `ObsidianChrome`) browsable in the Lobby `Garage` `LIGHTS` tab and equippable mid-run via Wrist PDA (`Page_Supply`). *(Note: Standalone Skinwalker boss fight was intentionally omitted per creative direction.)*
     2. **Haunted Static Radio (`$285`, `+8 wt`):** Distorted spatial AM radio static & warped ghost-frequency bursts (zero TTS), van headlight flicker & fuel drain (`[R]` smack/mute for `42s`).
     3. **Unstable Bio-Vial (`$340`, `+9 wt`):** Fragile — hard tosses or van crashes (`Δv >= 34`) crack (`-25%`) or shatter into toxic Fear mist.
     4. **Heavy Corporate Safe (`$460`, `+28 wt`):** Heavy PEAK carry weight and slows `DeliveryVan` acceleration/top speed while loaded (`ContrabandWeightPenalty`).

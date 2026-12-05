@@ -26,6 +26,7 @@ This document tracks every UI screen, icon, widget, or procedural control that i
 | UI Element | Studio Hierarchy / Path | Controller / Owner | Temporary Fallback Used | Needed Custom Art for Next UI Pass |
 | --- | --- | --- | --- | --- |
 | 12 Monster Bestiary Portraits | `StarterGui.PixelGame_WristPDA.BottomRightDock.Body.Page_Guide.GuideList.EntryTemplate.PortraitFrame.Icon` (and Lobby `PixelLobby_Dossier`) | `WristMenuController` | Shares `Icon_MonsterUnknown`, `Icon_Skull`, and `Tile_DitherStatic` | 12 unique 32×32 dithered pixel monster portraits (one per monster) |
+| Run Card Draft Modal Card Icons | `StarterGui.PixelGame_CardDraft.Backdrop.ModalRoot.CardsRow.Card_1..3.IconImg` | `CardUpgradeController` | Reuses existing `AssetCatalog.Images` (`Icon_Bolt`, `Icon_Flare`, `Icon_Medkit`, `Icon_Eye`, `Icon_Engine`, `Icon_Flashlight`, `Icon_Wrench`, `Icon_Clock`, `Icon_Credits`, `Icon_Skull`, `Icon_Warning`) | Dedicated 16×16 / 24×24 Run Card pixel emblem set |
 | Secondary Monster Threat HUDs | Runtime `PlayerGui.ForestHunterHUD`, `StareMonsterHUD`, `PorchMonsterHUD`, `HitchhikerHUD` | `ForestHunterController`, `StareMonsterController`, `PorchMonsterController`, `HitchhikerController` | Separate runtime `ScreenGui`s instead of unified `PixelGame_MonsterAlerts` banners | Consolidate remaining secondary monster prompts/alerts into `StarterGui.PixelGame_MonsterAlerts` |
 
 ---

@@ -6,7 +6,7 @@ tags:
   - type/planning
   - status/planned
   - place/both
-updated: 2026-12-02
+updated: 2026-12-05
 ---
 
 # Active Backlog & Roadmap
@@ -34,6 +34,7 @@ Back to [[00 - Dashboard]] · Kanban View: [[Sprint Board]] · Related: [[UI Pla
 - [ ] **Consolidate secondary monster HUDs** (`ForestHunterHUD`, `StareMonsterHUD`, `PorchMonsterHUD`, `HitchhikerHUD`) into unified `StarterGui.PixelGame_MonsterAlerts`.
 - [ ] **Main-Game `PromptUIController`:** Upgrade circular keybadge prompts to 16-bit square pixel keycap + pip hold bar matching Lobby.
 - [ ] **Remaining procedural micro-fills:** Wrist PDA Admin rows (`CmdRow_Template`), Hotbar Slots 1–4 mini-bars, Flip Van cooldown sweep, Parcel crack overlays, Remote Van mini boost fill.
+- [ ] **Run Card Draft Custom Emblems:** Replace temporary `AssetCatalog.Images.Icon_*` reuse on `StarterGui.PixelGame_CardDraft.CardsRow.Card_1..3.IconImg` with dedicated 16×16 / 24×24 pixel card emblems.
 
 ---
 

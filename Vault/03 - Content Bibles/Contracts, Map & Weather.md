@@ -9,7 +9,7 @@ tags:
   - system/map
   - system/contracts
   - system/forest
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # Contracts, Procedural Map, Traffic & Weather
@@ -32,6 +32,13 @@ Drops `MaxPicks + 2` wrought-iron cages from the warehouse archway (`X = -39, Y 
 | **`BlackoutHighway`** | `+40%` payout | Darkened highway environment. |
 | **`ColossalGrounds`** | `+65%` payout | Heightened [[Colossal Chaser]] threat pressure. |
 | **`Contract_MidnightBrood`** *(referenced in `ProgenitorMonster`)* | High risk | Allows [[ProgenitorCrawlie]] to spawn outside `BackFogBarrier` (under-van shadows, house light snuffing, dark treeline). |
+
+---
+
+## 1b. Per-Player Run Card Upgrades, 4 Difficulties & Fear Escalation
+- **Per-Player Run Card Draft (`CardUpgradeDefs`, `CardUpgradeService`, `CardUpgradeController`):** Shift 2+ Depot arrivals (and Cmdr `dropcards`) lower 3 wrought-iron drop-cages (`X = -18.0, -13.2, -8.4, Z = 272.4`) opening `StarterGui.PixelGame_CardDraft`. Every player drafts from an independent 3-card offer (upgrades `LV 1–3` or new cards), **Run-only (`[RUN ONLY]`, no permanent cards)**, across 5 rarities (`Common`, `Uncommon`, `Rare`, `Epic`, `Curse`), `2` rerolls, 6 tag synergies (`FIRE`, `ARMOR`, `SPEED`, `OPTICS`, `SALVAGE`, `CURSE`), and strict `StatCaps`. Active cards pin to the massless welded `DeliveryVan.UpgradeCardRack`.
+- **4 Difficulties (`DifficultyDefs`):** `CASUAL`, `STANDARD`, `HARDCORE`, and `NIGHTMARE` selectable in Lobby bays and Shift 1 Prep (Wrist PDA / Cmdr `setdifficulty`).
+- **Fear Meter Escalation (`BioSalvageService` -> `MonsterService`):** Loud gunshots (`CombatService`, `VanBuildService` Minigun) and rotting corpses drive `Fear` (`0..100`) and `workspace:SetAttribute("CrewFearTier", 0..3)`, accelerating `directorCooldown` and pulling bigger/apex monsters (`Karnabo`, `Wulver`, `PhantomSemi`, `ChaseMonster`, `SpireStalker` on Shift 3+, `Progenitor`) at `70%+` and `90%+`.
 
 ---
 
