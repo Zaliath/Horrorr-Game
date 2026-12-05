@@ -4219,3 +4219,11 @@
   - **Added a Small Amount of Trees Back (`ServerStorage.Modules.ChunkBuilder`):** Dialed Ring 1–3 tree counts right between `v803` and `v795` (`Ring 1: 5–7 -> 6–7` [`43%` custom trees, full `Ultra` fidelity & shadows], `Ring 2: 5–6 -> 5–7` [`22%` lighter `29–44`-part `customLightTreeNames`, keeping `CastShadow = false` & zero `159`-part pines in mid-fog], `Ring 3: 4–5 -> 4–6` lightweight 1-part deadwood silhouettes).
 - **Studio Paths Modified:** `ServerStorage.Modules.ChunkBuilder` (saved as `v804`).
 - **Verification:** `loadstring` passed (`COMPILE_OK`); Play Solo highway check confirmed `Chunks=203`, `CustomTrees=259` (`Pines=30`, `Parts=13,034`, `Shadows=1,030`), `DeadTrees=686` (`Shadows=205`), and **0 game script console errors** in `get_console_output`.
+
+
+## 2026-12-05 — Antigravity — Eliminated Side-to-Side Walk Torso Sway & Stabilized Strafe Rotation (`v805`)
+- **Summary of Changes (`"The game part"`, `v805`; Lobby untouched):**
+  - **Stabilized `RootJoint.Transform` (`ProceduralLocomotionController`):** Stripped side-to-side X translation, yaw twist, and roll sway baked into the walk animation's `RootJoint.Transform` on `RunService.Stepped` while preserving subtle vertical bounce (`0.5×`) and minimal pitch (`0.2×`), leaving limbs, arms, and non-locomotion states (`Seated`, `ActiveEmote`, `MonsterGrabbed`, `AdminFly`, `ProceduralLocomotionEnabled = false`) untouched.
+  - **Smooth Strafe-Only Yaw (`ProceduralLocomotionController`):** Replaced velocity-angle `atan2` branching with continuous `Humanoid.MoveDirection:Dot(flatRight)` (`-rightInput * 18°`, split `55%` / `±10°` on `RootJoint` and `45%` / `±8°` on `Left/Right Hip` pivots) so strafing left/right applies a steady, slight turn without wobble or sign flips.
+- **Studio Paths Modified:** `StarterPlayer.StarterPlayerScripts.Client.Controllers.ProceduralLocomotionController` (saved as `v805`).
+- **Verification:** Edit-mode `loadstring` passed (`COMPILE_OK`); multi-frame Play Solo check verified forward walk (`yaw=0.00°, wob=0.00°, roll=0.00°`), right strafe (`yaw=-9.90°, wob=0.18°, roll=0.00°`), left strafe (`yaw=9.90°, wob=0.23°, roll=0.00°`), backpedal (`yaw=0.00°, wob=0.31°, walkSpd=-0.97`), `0.6`-stud curb step (`lhY=-0.592, rhY=-1.186`), live undo/restore (`act=false, lhY=-1.000, rest=true`), and **`0` new game script errors**.
