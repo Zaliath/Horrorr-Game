@@ -7,7 +7,7 @@ tags:
   - status/live
   - place/both
   - system/ui
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 
 # UI & Template Rules
@@ -48,3 +48,9 @@ These elements were intentionally kept or reverted per user design:
    - `PixelGame_MonsterAlerts` (`ChaseBanner.MeterBg` & `DoorMashHUD.MashBarFrame`)
 3. **Fullscreen optical/screen-space VFX:** `WindowMonsterFX`, `ChaseMonsterFX`, `DoorMonsterHUD`, `HorrorAtmosphereOverlay` (VHS snow/scanlines/vignette), `LightningFlashGui`, `ReviveCinematicGui`.
 4. **3D world-space monitors:** `DeliveryVan.CabInterior.TrackerScreen` GPS radar, `CamMonitor`, and `BrokenBorder_*` glass rim cracks.
+
+## 5. Non-Destructive Runtime HUD Polish & Inertia (`v760` / `v794`)
+- **`HUDInertiaController` (`v760`):** Applies 2nd-order spring-damper turn inertia, walk/sprint bobbing, forward/back depth parallax, and van micro-rumble to whitelisted `PixelGame_*` panels while leaving `DeathScreenGui`, vignettes, crosshair, and interactive modals untouched.
+- **`HUDPolishController` + `ReplicatedStorage.Shared.HUDThemeConfig` (`v794` / `v797`):** Non-destructive runtime CRT polish layer (Roblox Topbar safe-zone alignment at `Y >= 58px` for `[M] WRIST PDA` + `[N] CURSOR` + `QuotaStatusBar`, analog-CRT hardware bezels/rivets/status LEDs, `Graphic_ECGHeartbeat` health frame cohesion, tactile Hotbar focus brackets & 5-cell battery ticks, `PixelGame_HUDAtmosphere` vignette, monster `EM NOISE` flickers, bottom-left `KeybindMicroDock`, weathered `StartNextShiftBtn` Dispatch Ignition Switch `HUDPolish_IgnitionSkin`, and `~1.8s` typewriter `PhaseStampBanner` on Manor entry / Curse Surge / Shift / Quota) with **zero destructive edits** to `StarterGui`, `HealthBarController`, or `DeathScreenGui`. Toggle/revert instantaneously via `HUDThemeConfig.Enabled = false` (or per-feature in `HUDThemeConfig.Features`) or `LocalPlayer:SetAttribute("HUDPolishEnabled", false)`.
+- **`LeaderboardController` (`v795` / `v797`):** Replaces Roblox's default `PlayerList` with `PlayerGui.PixelGame_Leaderboard` (custom analog-CRT Crew Roster showing avatar headshot, micro-HP bar, live status chips `KIA`/`MANOR`/`SURGE!`/`CURSED`/`DRV`/`VAN`/`CARGO`/`CORPSE`/`ACTIVE`, `Cash`/`Deliveries`/`Shifts`, `[Tab]` collapse/expand, automatic `ToastList` clearance, plus `CrewRosterSynergy`: KIA `Graphic_FlatlineECG` sweep + radio static cut, `[C]` Walkie `TX` portrait equalizer, and urgent Curse Surge strobe). Toggle/revert cleanly via `HUDThemeConfig.Features.CustomLeaderboard = false` (or `CrewRosterSynergy = false`) or `LocalPlayer:SetAttribute("CustomLeaderboardEnabled", false)`.
+- **`CustomCursorController` (`v798`):** Replaces the default OS cursor with `PlayerGui.PixelGame_CustomCursor` (16-bit stepped CRT arrow with amber bevel, phosphor-green `[ ]` hover brackets over clickable `GuiButton`s, click ripple, subtle 3-dot phosphor trail, and minimal `3×3` First-Person `CenterReticle` that yields to `CombatHUD` crosshairs & Roblox's ESC menu). Revert cleanly via `HUDThemeConfig.Features.CustomCursor = false` or `LocalPlayer:SetAttribute("CustomCursorEnabled", false)`.

@@ -3881,8 +3881,187 @@
 
 
 ## 2026-12-02 — Miah (via Antigravity) — Synced Graveyard Express Team Rules & Safe Git Staging
-- **Summary of Changes:**
-  - Updated `GEMINI.md`, `CLAUDE.md`, and `README.md` with the Graveyard Express / P.A.R.A.L.L.A.X. place IDs (`93445054108906` Main Game, `124598324996118` Lobby), hard team guardrails (no simplifying Ultra models for lag/pop-in, no distant wildlife silhouettes/animal eyes/crows, never overwrite protected procedural `DeathScreenGui` or smooth calibrated HUD gauges, Play Solo verification with 0 console errors before saving), and selective git staging (avoiding blind `git add .` over untracked `.wav`/`Assets/blender/`).
-- **Studio Paths Modified/Created:** None (repo workflow docs only: `GEMINI.md`, `CLAUDE.md`, `README.md`, `DEVLOG.md`).
+- **Summary of Changes:** Updated `GEMINI.md`, `CLAUDE.md`, and `README.md` with project place IDs, team guardrails, and selective git-staging guidance.
+- **Studio Paths Modified/Created:** None; workflow docs only.
+- **New Dependencies:** None.
+- **Next Steps / Known Issues:** None.
+
+## 2026-12-02 — Riplatki (via Antigravity) — 4-Tier Flashlight Levels, Battery Health & Tiered Flickering (`v750`)
+- **Summary of Changes:** Added four flashlight tiers, server-authoritative battery drain/recharge and upgrades, tiered optics/flicker, and Hotbar battery status. Verified tier progression, battery drain, HUD, and zero console errors.
+- **Studio Paths Modified/Created:** `ReplicatedStorage.Shared.FlashlightDefs`, `ReplicatedStorage.Shared.ChuteShopDefs`, `ServerScriptService.Server.Services.{FlashlightService, ChuteShopService}`, `StarterPlayer.StarterPlayerScripts.Client.Controllers.{FlashlightController, HotbarController}`.
+- **New Dependencies:** Flashlight battery and charging attributes.
+- **Next Steps / Known Issues:** None.
+
+## 2026-12-03 — Riplatki (via Antigravity) — Level 0 Spawn Fix, Flashlight Models & Tier-Swapping Tools (`v752`)
+- **Summary of Changes:** Removed the tier-2 spawn bump, created four Blender flashlight models, and added automatic tier-based tool swapping. Verified Level 0 spawn and upgrades through Level 3 with zero console errors.
+- **Studio Paths Modified/Created:** Flashlight models, `FlashlightDefs`, `FlashlightService`, and `ProgenitorMonster`.
+- **New Dependencies:** None.
+- **Next Steps / Known Issues:** None.
+
+## 2026-12-03 — Riplatki (via Antigravity) — High-Craft PBR Flashlights & FBX Auto-Loader (`v754`)
+- **Summary of Changes:** Rebuilt all four flashlights with PBR maps and updated `FlashlightService` to load Blender FBX names, align/scale imports, and weld child meshes. Verified compilation and Level 0 spawn with zero console errors.
+- **Studio Paths Modified/Created:** `Assets/Flashlights/`, `FlashlightService`.
+- **New Dependencies:** None.
+- **Next Steps / Known Issues:** None.
+
+## 2026-12-03 — Riplatki (via Antigravity) — Imported PBR Flashlight Meshes Wired into Tools and ChuteShop (`v755`)
+- **Summary of Changes:** Wired imported PBR MeshParts into flashlight tools and ChuteShop templates, aligned and scaled them, and removed raw imports from Workspace. Verified tier swaps retain PBR textures and zero console errors.
+- **Studio Paths Modified/Created:** `ReplicatedStorage.Assets.Tools.FlashlightModels`, `ReplicatedStorage.Assets.ChuteShop.ItemTemplates`.
+- **New Dependencies:** None.
+- **Next Steps / Known Issues:** None.
+
+## 2026-12-03 — Riplatki (via Antigravity) — Proportional Optics Boost Across Flashlight Levels (`v757`)
+- **Summary of Changes:** Increased flashlight brightness, spill, bounce, and tiered reach while retaining engine-valid SpotLight ranges; softened Level 0 flicker. Verified dark-highway visibility at Levels 0 and 3 and zero console errors.
+- **Studio Paths Modified/Created:** `FlashlightDefs`, `FlashlightController`.
+- **New Dependencies:** None.
+- **Next Steps / Known Issues:** None.
+
+## 2026-12-03 — Riplatki (via Antigravity) — Over-the-Shoulder Flashlight Animation & Grip (`v758`)
+- **Summary of Changes:** Added a raised survivor flashlight pose and calibrated tool grip for a forward-facing hold. Verified framing and zero console errors.
+- **Studio Paths Modified/Created:** `FlashlightController`, `FlashlightService`.
+- **New Dependencies:** None.
+- **Next Steps / Known Issues:** None.
+
+## 2026-12-03 — Riplatki (via Antigravity) — HUD View-Bobbing, Turn Inertia & Depth Parallax (`v760`)
+- **Summary of Changes:** Added `HUDInertiaController` for gameplay HUD movement, camera-turn inertia, depth parallax, locomotion bobbing, and van rumble while excluding protected and interactive UI. Verified settling without drift and zero console errors.
+- **Studio Paths Modified/Created:** New `HUDInertiaController`, `ControllerList`.
+- **New Dependencies:** None.
+- **Next Steps / Known Issues:** None.
+
+## 2026-12-03 — Riplatki (via Antigravity) — Purchase-Gated Shoulder Clip & Tactical Harness (`v761`)
+- **Summary of Changes:** Gated the `[T]` shoulder clip behind purchase and added a fitted R6 harness with the mounted PBR flashlight. Verified the purchase gate, harness, and zero console errors.
+- **Studio Paths Modified/Created:** `FlashlightService`, `FlashlightController`, `ChuteShopService`.
+- **New Dependencies:** `UnlockedShoulderClip` attribute.
+- **Next Steps / Known Issues:** None.
+
+## 2026-12-03 — Riplatki (via Antigravity) — Top-of-Shoulder Clamp Mount & ChuteShop Display (`v763`)
+- **Summary of Changes:** Moved the flashlight clamp and beam origin to the right shoulder and upgraded the ChuteShop shoulder-clip display model. Verified visual fit and zero console errors.
+- **Studio Paths Modified/Created:** Flashlight harness/controller and `Item_BatteryCrate` template.
+- **New Dependencies:** None.
+- **Next Steps / Known Issues:** None.
+
+## 2026-12-03 — Riplatki (via Antigravity) — Scavengeable AA Batteries & No Auto-Recharge (`v764`)
+- **Summary of Changes:** Removed passive flashlight recharge and added world/chest AA battery pickups, spare-battery capacity, `[R]` reload, and Hotbar/bag integration. Verified pickup/reload behavior and zero console errors.
+- **Studio Paths Modified/Created:** `ChunkBuilder`, `SalvageService`, `SalvageChestController`, `FlashlightController`, `HotbarController`.
+- **New Dependencies:** `BatteryId` anti-dupe identifiers and flashlight spare-battery attributes.
+- **Next Steps / Known Issues:** None.
+
+## 2026-12-03 — Riplatki (via Antigravity) — Wearable Bags & Replicated Reach-and-Pull Animation (`v765`)
+- **Summary of Changes:** Added tiered wearable bags and replicated reach-and-pull animations for bag items. Verified all three bag tiers, props, cleanup, and zero console errors.
+- **Studio Paths Modified/Created:** `ChuteShopService`, new `BagAnimController`, `ControllerList`.
+- **New Dependencies:** Bag pull and tray replication attributes.
+- **Next Steps / Known Issues:** None.
+
+## 2026-12-03 — Riplatki (via Antigravity) — Hotbar ↔ Bag Drag-and-Drop & Equip-to-Stow (`v770`)
+- **Summary of Changes:** Added server-authoritative bag slots, drag-and-drop, slot swapping, and keybind-based stow/pull behavior with animations. Verified storage operations, HUD, and zero console errors.
+- **Studio Paths Modified/Created:** `ChuteShopService`, `CombatService`, `HotbarController`, `BagAnimController`.
+- **New Dependencies:** `BagSlot1..3` attributes and `ChuteShopAction` bag actions.
+- **Next Steps / Known Issues:** None.
+
+## 2026-12-03 — Riplatki (via Antigravity) — Optimized Oil Trail & Lighter Fire System (`v772`)
+- **Summary of Changes:** Added oil/lighter tools and a spatially hashed, pooled fire system with frontier-driven spread and integrations for combat, monsters, Hotbar, and bag storage. Verified fire spread and zero console errors.
+- **Studio Paths Modified/Created:** OilFire tools, `OilFireService`, `OilFireController`, related service/controller registrations and integrations.
+- **New Dependencies:** `OilFireService` registration.
+- **Next Steps / Known Issues:** None.
+
+## 2026-12-03 — justhyne1205 (via Antigravity) — Forced First Person in Main Game (`v775`)
+- **Summary of Changes:** Locked the main game to first person while preserving the van chase camera; audited modal cursor behavior, added `[Y]`/`[U]` shortcuts, and adjusted carried-item framing. Lobby remains third person. Verified transitions and zero console errors.
+- **Studio Paths Modified/Created:** `StarterPlayer`, relevant `StarterGui` screens, client controllers, `PackageService`, `ChuteShopService`.
+- **New Dependencies:** None.
+- **Next Steps / Known Issues:** None.
+
+## 2026-12-03 — justhyne1205 (via Antigravity) — Haunted Manors, Cursed Contraband, Extended Shifts & Corporate Audit (`v783`)
+- **Summary of Changes:** Added walk-in two-story manors, indoor drops and contraband, curse surges, scaling shift timers/quotas, and a corporate audit countdown. Integrated selling, carrying, physics, and monster behavior. Verified manor interiors, curse sequence, audit cancellation, and zero script errors.
+- **Studio Paths Modified/Created:** Manor assets; contraband definitions/services/controllers; map, shift, monster, salvage, status, shop, tether, package, and related client systems.
+- **New Dependencies:** Contraband remotes/attributes and manor/drop data.
+- **Next Steps / Known Issues:** None.
+
+## 2026-12-03 — justhyne1205 (via Antigravity) — PBR Haunted Manor Overhaul & Indoor Ambience (`v788`)
+- **Summary of Changes:** Rebuilt both manors with Blender PBR assets, increased indoor supplies, added ambient light flicker and stream-in door sync, and isolated outdoor audio inside manors. Verified both interiors and zero script errors.
+- **Studio Paths Modified/Created:** Manor assets, `ContrabandDefs`, `ChunkBuilder`, `ContrabandService`, `ContrabandController`, `AudioController`, `RainController`.
+- **New Dependencies:** `InManorZone` attribute and manor ambience audio.
+- **Next Steps / Known Issues:** None.
+
+## 2026-12-04 — justhyne1205 (via Antigravity) — FP Shadow, Cursor, Manor Sealing & Indoor Audio Fixes (`v790`)
+- **Summary of Changes:** Fixed first-person shadows and cursor unlock, restricted TTS to Pip warnings, spaced manors, fixed Crawlie collision/finisher behavior, sealed empty manors after curse surges, and muted outdoor ambience indoors. Verified behavior and zero script errors.
+- **Studio Paths Modified/Created:** Manor assets, procedural road and Crawlie modules, shift/contraband services, and related client controllers.
+- **New Dependencies:** `InManorZone` and manor sealing attributes.
+- **Next Steps / Known Issues:** None.
+
+## 2026-12-04 — Antigravity — Non-Destructive Reversible HUD Overhaul (`v794`)
+- **Summary of Changes:** Added a centrally controlled, reversible HUD polish layer with safe-zone layout, CRT hardware styling, health/hotbar treatments, atmosphere effects, and contextual keybind dock. Verified live revert/reapply and zero script errors.
+- **Studio Paths Modified/Created:** New `HUDThemeConfig` and `HUDPolishController`; `ControllerList`, `HUDInertiaController`.
+- **New Dependencies:** `HUDThemeConfig` feature flags and local opt-out attribute.
+- **Next Steps / Known Issues:** None.
+
+## 2026-12-04 — justhyne1205 (via Antigravity) — Manor Entry Marker, Pip-Only TTS, Surge Alarm & Forest Optimization (`v794`)
+- **Summary of Changes:** Hid the manor entry marker, restricted TTS to Pip, added curse-surge alarms, and optimized distant forest generation/streaming while preserving roadside Ultra trees. Verified audio, forest counts, and zero script errors.
+- **Studio Paths Modified/Created:** Shift/map services, `ChunkBuilder`, and shift/contraband/audio controllers.
+- **New Dependencies:** Manor surge proximity/urgency attributes.
+- **Next Steps / Known Issues:** None.
+
+## 2026-12-04 — justhyne1205 (via Antigravity) — Bridge Hole Fix, Cleanup & Forest Density (`v795`)
+- **Summary of Changes:** Sealed bridge approach gaps, archived stray legacy map objects, and adjusted forest density. Verified cleanup, bridge banks, visuals, and zero script errors.
+- **Studio Paths Modified/Created:** `ChunkBuilder`, `MapService`, `RuntimeStudioCleanup`.
+- **New Dependencies:** None.
+- **Next Steps / Known Issues:** None.
+
+## 2026-12-04 — Antigravity — Custom Analog-CRT Crew Roster (`v795`)
+- **Summary of Changes:** Replaced the default player list with a reversible CRT crew roster showing player status, health, and stats, with collapse/expand and notification positioning. Verified revert/reapply and zero script errors.
+- **Studio Paths Modified/Created:** New `LeaderboardController`; `HUDThemeConfig`, `ControllerList`, `HUDInertiaController`.
+- **New Dependencies:** `CustomLeaderboard` feature flag.
+- **Next Steps / Known Issues:** None.
+
+## 2026-12-04 — Antigravity — Dispatch Ignition, Crew Synergy & CRT Phase Stamps (`v797`)
+- **Summary of Changes:** Added independently reversible HUD features for the dispatch button, crew status signals, and cinematic phase/location stamps. Verified visuals, revert/reapply, and zero script errors.
+- **Studio Paths Modified/Created:** `HUDThemeConfig`, `HUDPolishController`, `LeaderboardController`.
+- **New Dependencies:** Three HUD feature flags.
+- **Next Steps / Known Issues:** None.
+
+## 2026-12-04 — Antigravity — Persistent Wrist PDA & Custom CRT Cursor (`v798`)
+- **Summary of Changes:** Kept the Wrist PDA hint visible after first use and added a reversible custom pointer/first-person reticle with ESC-menu handling. Verified behavior and zero script errors.
+- **Studio Paths Modified/Created:** `ShiftController`, new `CustomCursorController`, `HUDThemeConfig`, `ControllerList`.
+- **New Dependencies:** `CustomCursor` feature flag and local opt-out attribute.
+- **Next Steps / Known Issues:** None.
+
+## 2026-12-04 — justhyne1205 (via Antigravity) — Manor Colliders, Forest Border, Flip Van & Surge Alarms (`v799`)
+- **Summary of Changes:** Added manor exterior colliders, sealed forest-border gaps, improved safe van flipping and garage layout, and increased curse-surge alarm volume. Verified geometry, flip behavior, and zero script errors.
+- **Studio Paths Modified/Created:** Manor assets, `Hand_Truck_01`, `ChunkBuilder`, `MapService`, `ShiftService`, and related controllers.
+- **New Dependencies:** None.
+- **Next Steps / Known Issues:** None.
+
+## 2026-12-04 — Antigravity — Custom Cursor LockFirstPerson Modal Unlock Fix (`v800`)
+- **Summary of Changes:** Fixed cursor mode detection across `[N]`, Wrist PDA, and visible modal buttons, improved hover/click handling, and verified unlock/relock and zero new script errors.
+- **Studio Paths Modified/Created:** `CustomCursorController`.
+- **New Dependencies:** None.
+- **Next Steps / Known Issues:** None.
+
+## 2026-12-04 — Antigravity — Hybrid Procedural + Keyframe R6 Locomotion (`v801`)
+- **Summary of Changes:** Added reversible procedural lower-body locomotion, reverse walk/run playback, foot placement, and first-person framing adjustments. Verified movement and zero new script errors.
+- **Studio Paths Modified/Created:** `Animate`, new `ProceduralLocomotionController`, `SprintController`, `ControllerList`.
+- **New Dependencies:** `ProceduralLocomotionEnabled` attribute.
+- **Next Steps / Known Issues:** None.
+
+## 2026-12-04 — Antigravity — Refined Directional R6 Leg Rotation & Deadzoned Curb Stepping (`v802`)
+- **Summary of Changes:** Removed exaggerated torso overlays and refined subtle hip-pivoted directional leg rotation with a flat-ground deadzone. Verified movement and zero new script errors.
+- **Studio Paths Modified/Created:** `ProceduralLocomotionController`, `SprintController`.
+- **New Dependencies:** None.
+- **Next Steps / Known Issues:** None.
+
+## 2026-12-04 — justhyne1205 (via Antigravity) — Gentle Forest Tree Count & Ring 2 Trim (`v803`)
+- **Summary of Changes:** Reduced tree counts and mid-fog tree complexity to improve performance while preserving roadside Ultra fidelity. Verified highway benchmark and zero script errors.
+- **Studio Paths Modified/Created:** `ChunkBuilder`.
+- **New Dependencies:** None.
+- **Next Steps / Known Issues:** None.
+
+## 2026-12-04 — justhyne1205 (via Antigravity) — Fine-Tuned Forest Tree Density (`v804`)
+- **Summary of Changes:** Made a small density increase between the prior forest configurations while retaining lightweight Ring 2/3 treatment. Verified highway counts and zero script errors.
+- **Studio Paths Modified/Created:** `ChunkBuilder`.
+- **New Dependencies:** None.
+- **Next Steps / Known Issues:** None.
+
+## 2026-12-05 — Antigravity — Eliminated Walk Torso Sway & Stabilized Strafe Rotation (`v805`)
+- **Summary of Changes:** Removed side-to-side torso sway from the locomotion animation and applied smooth strafe-only yaw. Verified movement, curb stepping, undo/restore, and zero new script errors.
+- **Studio Paths Modified/Created:** `ProceduralLocomotionController`.
 - **New Dependencies:** None.
 - **Next Steps / Known Issues:** None.

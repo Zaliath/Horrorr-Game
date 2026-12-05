@@ -8,7 +8,7 @@ tags:
   - place/main
   - system/van
   - system/combat
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # Van Build, Upgrades, ChuteShop & Armory
@@ -85,14 +85,17 @@ Visible massless 3D parts under `DeliveryVan.UpgradeAttachments` (bought via `Pi
 ## 5. `ChuteShop` (`BUY GEAR` / `SELL BODIES`) & Tiered Flashlights
 - **23 physical shelf items** across 4 lit bays (`WeaponsRackBay`, `ItemsGearRackBay`, `VanUpgradesRackBay`, `VanHeavyPartsBay`), restocking in `1.5s`.
 - **Mode Switch (`[R]`):** Toggles Warm Amber (`BUY`) ↔ Phosphor Green (`SELL` for `BioSalvageService` corpses & Specimen Pouch parts) with hydraulic `DropShroud` checkout (`[E]` or pull lever).
-- **4 Flashlight Tiers (`FlashlightController`):**
-  - `Tier 0`: Basic spawn flashlight *(weak rim-flank vs [[ProgenitorCrawlie]])*
-  - `Tier 1` — `TacticalFlashlightPro` (`$95`) *(sears/strips armor on Progenitor)*
-  - `Tier 2` — `HeavyFloodTorch` (`$155`) *(wide high-output beam)*
-  - `Tier 3` — `UVAnomalyLight` (`$210`) *(blinds & loosens [[ProgenitorCrawlie]] grip)*
-- **3 Survival Bag Tiers (`ChuteShop` — `BackpackTier` `0 → 3`):**
+- **4 Flashlight Tiers (`FlashlightDefs` / `FlashlightService` / `FlashlightController` / `ReplicatedStorage.Assets.Tools.FlashlightModels`):**
+  - `Level 0` — `Starter Rusty Flashlight` (`LV0 RUSTY LIGHT`, spawn): `45s` battery health (dies fast), always flickering (`0.85` baseline flicker, `0.26` floor), `32`-stud range (`5.2` hotspot / `1.15` spill / `0.55` bounce) *(readable in pitch-black night, weak rim-flank vs [[ProgenitorCrawlie]])*.
+  - `Level 1` — `Item_TacticalFlashlightPro` (`LV1 TAC LIGHT`, `$95`, Shift 1): `110s` battery, occasional flicker (`0.30`), `54`-stud reach (`46` hotspot + `40` far relay at `-14`), `9.2` hotspot / `2.10` spill / `3.20` far brightness *(sears/strips armor on Progenitor)*.
+  - `Level 2` — `Item_HeavyFloodTorch` (`LV2 FLASHLIGHT`, `$165`, Shift 2): `210s` battery, zero baseline flicker (`0.0`), `80`-stud reach (`60` hotspot + `56` far relay at `-24`), `14.0` hotspot / `3.20` spill / `5.80` far brightness.
+  - `Level 3` — `Item_UVAnomalyLight` (`LV3 SUPER LIGHT`, `$210`, Shift 3): `360s` battery, zero baseline flicker (`0.0`), `96`-stud reach (`60` hotspot + `60` far relay at `-36`), `20.0` hotspot / `4.60` spill / `9.20` far brightness *(blinds & loosens [[ProgenitorCrawlie]] grip; strongly resists monster flicker)*.
+  - *Models, Shoulder Harness & AA Batteries:* Everyone spawns at `Level 0` (no gamepass tier skip); `FlashlightService` dynamically swaps `Flashlight_Lv0..3` models from `ReplicatedStorage.Assets.Tools.FlashlightModels`. `[T]` Shoulder Clip is **locked until buying `Item_BatteryCrate` (`$50`)** in `ChuteShop` (`UnlockedShoulderClip`), which unlocks the flush-fitted R6 `ShoulderFlashlightHarness` without auto-clipping or auto-turning ON the flashlight (`FlashlightOn` stays as-is so battery is never wasted). **Zero passive/Depot/Van auto-recharge:** flashlights never recharge by themselves—players scavenge physical **AA Batteries (`+45%` charge each)** spawned across the map by `ChunkBuilder` (house porches, roadside/pull-off car wrecks, burning wrecks, police roadblocks/blockades) and inside **Emergency Salvage Chests (`SalvageService` Bay 03)**, carrying up to `3 / 5 / 7 / 9` spares (scaled by `BackpackTier`) and loading them via `[R]` (unarmed on foot) or `HotbarController` Slot 3 / Bag Tray `[J/K/L]`.
+- **3 Survival Bag Tiers (`ChuteShop` — `BackpackTier` `0 → 3`, `ChuteShopService:attachWorldBackpack` + `BagAnimController`):**
+  - Every purchased bag visibly mounts onto the character (`EquippedFieldBackpack`) with flush-fitted R6 straps/belts and a dynamic `BackpackJoint` (`Motor6D` bounce & grab jiggle, auto-hidden in 1st person `< 1.8` studs), plus a **replicated 3-phase Reach-and-Pull / Reverse Stow Animation (`BagAnimController`)** where the player's hands reach to the exact bag location, rustle/jiggle the pack, and physically pull out or tuck away items (`Flashlight`, `Weapons`, `AA Battery`, `Jerrycan`, `Pepper Spray`, `Specimens`).
+  - **Hotbar ↔ Bag Storage (`BagSlot1..3`):** Players can **drag-and-drop** items between Hotbar Slots `1–3` and Bag Slots `[J]`/`[K]`/`[L]` (or drag out to move back to Hotbar, or swap bag slots), **OR** equip an item (weapon or flashlight) and press **`[J]`/`[K]`/`[L]`** on an empty bag slot (`STOW ITEM`) to stow it directly into that slot. Pressing `[J]`/`[K]`/`[L]` on an occupied slot pulls & equips/uses it (or stows it back if already held). Opening the Bag Tray (`[4]`) rests the off-hand on the bag strap.
   - `Tier 0` (No Bag): `1–2` Specimens (`2` unarmed / `1` w/ primary weapon), `2` Weapons, `1` Jerrycan, `3` Pepper Spray (`0` wt).
-  - `Tier 1` — `Item_CinchBundle` (`$55`, Shift 1): Minecraft-style hip bundle sack (`4` Specimens, `2` Weapons, `2` Jerrycans, `4` Pepper Spray, `+2` wt).
-  - `Tier 2` — `Item_CourierPouch` (`$115`, Shift 2): Cross-body leather satchel pouch (`6` Specimens, `3` Weapons / `Slot 3`, `2` Jerrycans, `5` Pepper Spray, `+4` wt).
-  - `Tier 3` — `Item_FieldBackpack` (`$195`, Shift 3): Heavy external-frame expedition rucksack (`8` Specimens, `3` Weapons / `Slot 3`, `3` Jerrycans, `6` Pepper Spray, `+6` wt).
-- **Other Shelf Gear:** Medkits (`+55 HP`), Pepper Spray (`[X]` cone stun/repel), Adrenaline Stamina Kits, Hands-Free Shoulder Clips (`[T]`).
+  - `Tier 1` — `Item_CinchBundle` (`$55`, Shift 1): **Left Hip** cinch sack with flush leather waist belt & brass hip carabiner (`4` Specimens, `2` Weapons, `2` Jerrycans, `4` Pepper Spray, `+2` wt).
+  - `Tier 2` — `Item_CourierPouch` (`$115`, Shift 2): **Left Waist** satchel with waist belt & diagonal cross-body courier strap (`6` Specimens, `3` Weapons / `Slot 3`, `2` Jerrycans, `5` Pepper Spray, `+4` wt).
+  - `Tier 3` — `Item_FieldBackpack` (`$195`, Shift 3): **Back** expedition rucksack with dual shoulder straps, sternum buckle & hip belt (`8` Specimens, `3` Weapons / `Slot 3`, `3` Jerrycans, `6` Pepper Spray, `+6` wt).
+- **Other Shelf Gear:** Medkits (`+55 HP`), Pepper Spray (`[X]` cone stun/repel), Adrenaline Stamina Kits, Hands-Free Shoulder Clips (`[T]`), and **Gas Canister & Lighter Kit (`Item_OilFireKit`, `$75`)** (`OilFireService` / `OilFireController` — pours spatial-hashed surface-aligned glossy oil trails `[LMB]` and ignites cascading fire walls with the brass Lighter or Road Flares to burn & repel monsters).

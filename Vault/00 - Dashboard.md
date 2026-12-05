@@ -6,7 +6,7 @@ tags:
   - type/hub
   - status/live
   - place/both
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 
 # Graveyard Express — Master Vault Dashboard
@@ -21,7 +21,7 @@ updated: 2026-12-02
 ## Live Roblox Places (Team Create)
 | Place | Place ID | Role | Saved Version / Status |
 | --- | --- | --- | --- |
-| **The game part** | `93445054108906` | Main Game (Procedural highway, Delivery Van, 16 live monsters, ChuteShop, Armory, Contracts) | Active (`v738`) |
+| **The game part** | `93445054108906` | Main Game (Procedural highway, Delivery Van, 16 live monsters, 100% Blender PBR Haunted Manors & Contraband, ChuteShop, Armory, Contracts) | Active (`v805`) |
 | **Graveyard Express** *(formerly `THE horror driving game`)* | `124598324996118` | Walkable Parking-Lot Lobby (Lot 04, Garage, Supply Cage, Emotes Lounge, 6-Bay Matchmaking) | Active |
 
 ---
@@ -35,7 +35,7 @@ updated: 2026-12-02
 - [[Roblox Studio & MCP Quirks]] — Engine gotchas, `Loader` VM isolation, `DataService:GetAccountData`, group imports, git path.
 
 ### 01 — Architecture & Data Contracts
-- [[Two-Place Architecture]] — Complete live inventory of Services (26 Main / 8 Lobby), Controllers (54 Main / 18 Lobby), and Shared modules.
+- [[Two-Place Architecture]] — Complete live inventory of Services (29 Main / 8 Lobby), Controllers (61 Main / 18 Lobby), and Shared modules (25 Main / 14 Lobby).
 - [[Tags, Attributes & Remotes]] — Full `NetDefs` registry for both places, `CollectionService` tags, Attributes, and `CollisionGroup`s.
 - [[Camera & RenderPriority Stack]] — Exact per-frame priority pipeline (`Camera - 8` → `Camera + 26`) so cameras & shakes never collide.
 - [[Settings & Persistence]] — `Clockwork_Acc_v1` `ProfileStore` schema, `TeleportData`, and live Wrist PDA / Lobby settings.
@@ -51,6 +51,7 @@ updated: 2026-12-02
 - [[Monsters Index]] — Complete master table of **20 entities** (16 scripted live, 1 partial, 3 built models awaiting AI: [[Thumper]], [[TimberMaw]], [[Mothman]]).
 - [[Mascots & Corporate Lore]] — [[Mascots & Corporate Lore#Pip|Pip]] (3-strike bunker defense & Shift 4 warning), [[Mascots & Corporate Lore#Parcel|Parcel]], and P.A.R.A.L.L.A.X. voice/PA tone.
 - [[Van Build, Upgrades & Armory]] — 15 modular grid `VanModules`, 10 tiered upgrades, 8 Blender PBR weapons, 4 flashlight tiers, and 23 `ChuteShop` items.
+- [[Haunted Manors & Contraband]] — 2 walk-inside 2-story Victorian manors (`Blackwood Estate`, `Ashvale Manor Lodge`), 4 Cursed Contraband artifacts, `35s` Curse Surge, `10m 40s+` shifts, `$750+` quotas & scaling `75s+` Corporate Audit sell-off.
 - [[Contracts, Map & Weather]] — 6 Drop-Cage Polaroid contracts, 6 looping road formations, landmarks, `TrafficSedan`, `RainController`, and `ForestQuality` presets.
 - [[Economy, Tax & Progression]] — Shift quotas, `TaxConfig` corporate tax & property fines, BioSalvage payouts, Monetization, Daily Login, Cosmetics, Promo Codes.
 

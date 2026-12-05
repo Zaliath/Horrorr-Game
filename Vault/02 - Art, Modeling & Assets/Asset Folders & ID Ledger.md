@@ -7,7 +7,7 @@ tags:
   - status/live
   - place/both
   - system/assets
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # Asset Folders & Verified `rbxassetid://` Ledger
@@ -16,15 +16,17 @@ Back to [[00 - Dashboard]] · Related: [[Blender 5.3 to Roblox Pipeline]] · [[M
 
 ---
 
-## 1. GitHub `Horrorr-Game/Assets/` Directory Map (17 Folders)
+## 1. GitHub `Horrorr-Game/Assets/` Directory Map (18 Folders)
 | Folder | Files | Contents | Studio Destination |
 | --- | --- | --- | --- |
 | `Animations/` | 4 | `R6_Locomotion.blend`, `R6_Walk.fbx`, `R6_Run.fbx`, keyframes JSON | `ReplicatedStorage.Assets.Animations` |
-| `audio/` | 11 | Custom local WAVs (`FactoryTheme_HappyUnsettling`, `Purge*`, `MonsterMorph/`) — *keep untracked in git!* | Uploaded to Roblox → `ReplicatedStorage.Assets.Sounds` |
+| `audio/` | 12 | Custom local WAVs (`FactoryTheme_HappyUnsettling`, `ManorInteriorAmbience`, `Purge*`, `MonsterMorph/`) — *keep untracked in git!* | Uploaded to Roblox → `ReplicatedStorage.Assets.Sounds` |
 | `blender/` | 109 | Working local `.blend` & intermediate exports — *keep untracked in git!* | Local Blender archive |
 | `ColossalConcept/` | 10 | Colossal Skinwalker concept renders & source files | `ReplicatedStorage.Assets.Monsters.Monster6_Skinwalker` |
 | `EncounterBoard/` | 8 | Encounter/dispatch board models & textures | `Workspace.StartArea` / `LobbyMap` |
+| `Flashlights/` | 27 | `Flashlights_All4.blend`, 4 Cycles PBR-baked `.fbx` models (`Lv0` `rbxassetid://88675404558374`, `Lv1` `rbxassetid://136153476446131`, `Lv2` `rbxassetid://130229024967486`, `Lv3` `rbxassetid://133728733335429`), `1024×1024` maps & 5 studio renders | `ReplicatedStorage.Assets.Tools.FlashlightModels` & `ChuteShop.ItemTemplates` |
 | `ForestOverhaul/` | 14 | `ForestPack1_Trees`, `ForestPack2_Foliage`, `ForestPack3_Props` (`.blend`/`.fbx`/`.glb` + matte PBR + renders) | `ReplicatedStorage.Assets.Forest` (11 prefabs) |
+| `HauntedManors/` | 52+ | `Manor_A_GrandFoyer` & `Manor_B_HearthLodge` (`.blend`/`.fbx`/`.glb` + `PBR/` 12 `1024px` sets + 6 Cycles renders + metadata) + 4 Cursed Contraband artifacts (`v788`) | `ReplicatedStorage.Assets.HauntedManors` |
 | `Houses/` | 11 | `House_A_Cabin`, `House_B_Suburban`, `House_C_Ranch` | `ReplicatedStorage.Assets.MapModels.HorrorKit_Houses` |
 | `Landmarks/` | 10 | `CoveredBridge`, `PoliceRoadblock`, `BurningWreck` | `ReplicatedStorage.Assets.MapModels.HorrorKit_Props` |
 | `Lobby/` | 33 | `LobbyKit.blend` (20 PBR Lot 04 depot/bay/shop models) | Lobby `ReplicatedStorage.Assets.LobbyKit` |

@@ -7,7 +7,7 @@ tags:
   - status/partial
   - place/both
   - system/ui
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 
 # UI Placeholders & AssetCatalog Tracker
@@ -21,7 +21,7 @@ Back to [[00 - Dashboard]] · Mirror of `Horrorr-Game/UI_PLACEHOLDERS.md` · Rel
 - **43 Shared Lobby Base Assets:** 11 9-slice panel/button/badge frames, 6 tileable CRT/dither/hazard textures, 4 gauge pips, 1 pixel divider, 21 16×16 icons (`_PreviewSheet.png`).
 - **16 Group-Owned (`382676491`) Main-Game Additions:** `Tile_DitherHeader_Crimson`, `Graphic_VanWireframe` (64×96), `Graphic_FlatlineECG` (96×32), `Graphic_ECGHeartbeat` (96×32), `Graphic_DeathSkullBanner` (48×48), `Icon_ParcelWireframe` (32×32), plus 10 16×16 icons (`Icon_Clock`, `Icon_Wrench`, `Icon_Engine`, `Icon_FlipVan`, `Icon_PDA`, `Icon_Radio`, `Icon_Cassette`, `Icon_Walkie`, `Icon_Eye`, `Icon_Settings`).
 
-All 10 Lobby templates (`BayHUD`, `DailyLogin`, `Dossier`, `Emotes`, `Garage`, `Items`, `Notification`, `Settlement`, `Settings`, `TopBar`) and all 13 Main-Game `PixelGame_*` templates are wired to live controllers.
+All 10 Lobby templates (`BayHUD`, `DailyLogin`, `Dossier`, `Emotes`, `Garage`, `Items`, `Notification`, `Settlement`, `Settings`, `TopBar`) and all 13 Main-Game `PixelGame_*` templates are wired to live controllers. In Main Game (`v760` / `v794`), `HUDInertiaController` and `HUDPolishController` (`HUDThemeConfig`) add a reversible non-destructive runtime CRT bezel/ECG/topbar/parallax polish layer on top of `StarterGui` without modifying underlying templates (live revert via `HUDPolishEnabled = false`).
 
 ---
 
