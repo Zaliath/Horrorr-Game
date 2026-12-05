@@ -4212,3 +4212,10 @@
   - **Goldilocks Forest Density Trim (`ServerStorage.Modules.ChunkBuilder`):** Gently dialed back per-chunk tree counts by `1–2` trees (`Ring 1: 6–8 -> 5–7` [`40%` custom trees, full `Ultra` fidelity & shadows], `Ring 2: 6–8 -> 5–6` [`18%` lighter `29–44`-part `customLightTreeNames`, zero `159`-part sagging pines in mid-fog, lossless Ring-1-only `CastShadow` via `OrigCastShadow`], `Ring 3: 5–6 -> 4–5` lightweight 1-part deadwood silhouettes) to ease lag while preserving a dense forest look.
 - **Studio Paths Modified:** `ServerStorage.Modules.ChunkBuilder` (saved as `v803`).
 - **Verification:** `loadstring` passed (`COMPILE_OK`); Play Solo highway benchmark confirmed `Chunks=235`, `CustomTrees=217` (`Pines=30`, `Parts=11,255`, `Shadows=846`), `DeadTrees=733` (`Shadows=238`), and **0 game script console errors** in `get_console_output`.
+
+
+## 2026-12-04 — justhyne1205 (via Antigravity) — Fine-Tuned Goldilocks Forest Tree Density (`v804`)
+- **Summary of Changes (`"The game part"`, `v804`; Lobby untouched):**
+  - **Added a Small Amount of Trees Back (`ServerStorage.Modules.ChunkBuilder`):** Dialed Ring 1–3 tree counts right between `v803` and `v795` (`Ring 1: 5–7 -> 6–7` [`43%` custom trees, full `Ultra` fidelity & shadows], `Ring 2: 5–6 -> 5–7` [`22%` lighter `29–44`-part `customLightTreeNames`, keeping `CastShadow = false` & zero `159`-part pines in mid-fog], `Ring 3: 4–5 -> 4–6` lightweight 1-part deadwood silhouettes).
+- **Studio Paths Modified:** `ServerStorage.Modules.ChunkBuilder` (saved as `v804`).
+- **Verification:** `loadstring` passed (`COMPILE_OK`); Play Solo highway check confirmed `Chunks=203`, `CustomTrees=259` (`Pines=30`, `Parts=13,034`, `Shadows=1,030`), `DeadTrees=686` (`Shadows=205`), and **0 game script console errors** in `get_console_output`.
