@@ -6,7 +6,7 @@ tags:
   - type/hub
   - status/live
   - place/both
-updated: 2026-12-04
+updated: 2026-12-06
 ---
 
 # Graveyard Express — Master Vault Dashboard
@@ -50,6 +50,7 @@ updated: 2026-12-04
 ### 03 — Content Bibles
 - [[Monsters Index]] — Complete master table of **20 entities** (16 scripted live, 1 partial, 3 built models awaiting AI: [[Thumper]], [[TimberMaw]], [[Mothman]]).
 - [[Mascots & Corporate Lore]] — [[Mascots & Corporate Lore#Pip|Pip]] (3-strike bunker defense & Shift 4 warning), [[Mascots & Corporate Lore#Parcel|Parcel]], and P.A.R.A.L.L.A.X. voice/PA tone.
+- [[P.A.R.A.L.L.A.X. Universe Bible]] — Shared evil-megacorp canon connecting **Graveyard Express**, **Elevator to Floor 0**, **SUBMERGED**, and **Gravity Reload** (3-tier acronym truth, corporate divisions, cross-game Easter eggs & badge hooks).
 - [[Van Build, Upgrades & Armory]] — 15 modular grid `VanModules`, 10 tiered upgrades, 8 Blender PBR weapons, 4 flashlight tiers, and 23 `ChuteShop` items.
 - [[Haunted Manors & Contraband]] — 2 walk-inside 2-story Victorian manors (`Blackwood Estate`, `Ashvale Manor Lodge`), 4 Cursed Contraband artifacts, `35s` Curse Surge, `10m 40s+` shifts, `$750+` quotas & scaling `75s+` Corporate Audit sell-off.
 - [[Contracts, Map & Weather]] — 6 Drop-Cage Polaroid contracts, 6 looping road formations, landmarks, `TrafficSedan`, `RainController`, and `ForestQuality` presets.

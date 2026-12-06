@@ -4078,3 +4078,9 @@
   - *Lobby (`Graveyard Express`, `124598324996118`):* `ReplicatedStorage.Shared.{DifficultyDefs, CosmeticDefs}`, `StarterGui.Garage.ModalRoot.FilterBar.Tab_Lights`, `StarterGui.BayHUD.BayPanel.HostControlsRow.DiffBtn.Label`, `ServerScriptService.Server.Services.{DataService, HubLobbyService}`, `StarterPlayer.StarterPlayerScripts.Client.Controllers.{HubLobbyController, LobbyAtmosphereController, LobbyPlayerController}`.
 - **New Dependencies:** Remotes `CardDraftAction`, `CardDraftState`, `CardDraftFX`; attributes `RunDifficulty`, `CrewFearTier`, `EquippedFlashlightSkin`, `CardVanSpeedBonus`, `CardBoostRegenBonus`, `CardVanDamageReduction`; Cmdr `dropcards`, `setdifficulty`.
 - **Next Steps / Known Issues:** Lobby Studio hit an MCP Play Solo latch (`Start play hasn't finished yet` after Server QA passed with `0` console errors) — click **Stop** and **Save (`Cmd+S`)** in the Lobby (`Graveyard Express`) Studio window and commit open script Drafts in both places.
+
+## 2026-12-06 — Antigravity — P.A.R.A.L.L.A.X. Universe Bible (Vault Docs)
+- **Summary of Changes:** Added `Vault/03 - Content Bibles/P.A.R.A.L.L.A.X. Universe Bible.md` establishing the shared P.A.R.A.L.L.A.X. megacorporation canon connecting *Graveyard Express*, *Elevator to Floor 0*, *SUBMERGED*, and *Gravity Reload* (3-tier acronym truth, public facade vs. ruthless experimentation reality, corporate divisions, optional Floor 0 rift thread, and cross-game Easter egg / badge hooks). Cross-linked from `Vault/00 - Dashboard.md` and `Vault/03 - Content Bibles/Mascots & Corporate Lore.md`.
+- **Studio Paths Modified/Created:** None (Vault documentation only).
+- **New Dependencies:** None.
+- **Next Steps / Known Issues:** Optional future pass to plant matching shipping-manifest / `SA-98` / cross-game `BadgeService` Easter eggs across each Roblox place.

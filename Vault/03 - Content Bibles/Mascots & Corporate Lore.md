@@ -7,16 +7,17 @@ tags:
   - status/live
   - place/both
   - system/mascots
-updated: 2026-12-02
+updated: 2026-12-06
 ---
 
 # Mascots & Corporate Lore (`P.A.R.A.L.L.A.X.`)
 
-Back to [[00 - Dashboard]] · Related: [[SpireStalker]] · [[Economy, Tax & Progression]] · [[UI & Template Rules]]
+Back to [[00 - Dashboard]] · Related: [[P.A.R.A.L.L.A.X. Universe Bible]] · [[SpireStalker]] · [[Economy, Tax & Progression]] · [[UI & Template Rules]]
 
 ---
 
 ## Corporate Tone — `P.A.R.A.L.L.A.X.` Night-Shift Delivery Logistics
+- **Shared 4-Game Canon ([[P.A.R.A.L.L.A.X. Universe Bible]]):** *Graveyard Express* is Division 04 of the 4-game P.A.R.A.L.L.A.X. universe (*Graveyard Express*, *Elevator to Floor 0*, *SUBMERGED*, *Gravity Reload*). Acronym canon is 3-tiered: officially `[REDACTED]` publicly (with an `SA-98` fine for asking), *Paranormal Anomaly Research, Acquisition, Logistics & Liability Administration X* in fine-print Easter eggs, and *Predictive Anomaly Recovery & Automated Logistics Laboratory for Applied eXperiments* in internal reality.
 - Dystopian retro-terminal corporate bureaucracy masking lethal nocturnal anomalies.
 - Terminal branding: `GRAVEYARD EXPRESS // UNIT 13`, `PARALLAX_WRIST_OS v4.2`, `SA-98 CORPORATE TAX AUDIT`, `P.A.R.A.L.L.A.X. FISCAL TERMINAL`, `ROUTE 09 — SHIFT EXIT`.
 - Interactive boot screen across both places: `ReplicatedFirst.ParallaxBootScreen`.
