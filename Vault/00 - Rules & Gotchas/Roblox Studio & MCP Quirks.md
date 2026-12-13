@@ -24,6 +24,9 @@ Back to [[00 - Dashboard]] · Source: `Horrorr-Game/LESSONS.md`, `GEMINI.md`, `C
   part.CFrame = CFrame.lookAt((pStart + pEnd) * 0.5, pEnd)
   ```
   Verify `part.CFrame.LookVector` points toward the ascending end (`LookVector.Y > 0`), and remember upright `PartType.Cylinder` length is always local **X** (`Size = Vector3.new(height, diameter, diameter)` + `CFrame.Angles(0, 0, math.rad(90))`).
+- **Stair Soffit Coverage & Zero Coplanar Z-Fighting:**
+  - For rectangular stair steps (rise `r`, tread `t`, pitch `θ = atan2(r, t)`), the bottom-back step corner line sits a full rise `r` below the inner-nook line (perpendicular thickness `r * cos(θ)`). Always size the sloped concrete soffit to `thickness >= r * cos(θ) + 0.16`, positioned so its top sits `~0.06` below the inner nooks and its underside clears every step's bottom-back corner by `>= 0.15` studs (`soffitCF:PointToObjectSpace(stepBottomCorner).Y > -soffitThickness * 0.5 + 0.02`).
+  - Never give intersecting/adjacent stair parts identical coplanar side faces (`stepWidth == soffitWidth`) or longitudinal overlap (`Size.Z = tread + 0.03`). Inset step width by `0.04` (`width - 0.04`), keep `Size.Z = exact tread`, and offset overlapping floor/ceiling/wall slabs by `>= 0.01` studs.
 - **`Enum.BulkMoveMode.NoEvent` does NOT exist** — always use `Enum.BulkMoveMode.FireCFrameChanged`.
 - **`Enum.Material.CorrugatedMetal` does NOT exist** — use `Enum.Material.Metal` or `Enum.Material.DiamondPlate`.
 - **No parenthesized tuple returns inside inline `if/else`:** `else (0, 0, 0)` fails Luau compile; use full `if ... then ... else ... end` statements.
