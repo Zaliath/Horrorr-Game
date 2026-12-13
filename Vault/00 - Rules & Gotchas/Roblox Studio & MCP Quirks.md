@@ -7,7 +7,7 @@ tags:
   - status/live
   - place/both
   - system/workflow
-updated: 2026-12-02
+updated: 2026-12-12
 ---
 
 # Roblox Studio, Luau & MCP Quirks
@@ -17,6 +17,13 @@ Back to [[00 - Dashboard]] · Source: `Horrorr-Game/LESSONS.md`, `GEMINI.md`, `C
 ---
 
 ## 1. Luau & Engine Gotchas
+- **NEVER use `CFrame.Angles(±pitch, 0, 0)` for sloped stairs, ramps, handrails, wires, or diagonal beams — ALWAYS use `CFrame.lookAt`:** In Roblox's right-handed coordinate system, `+Z` is **Back** and `-Z` is **Forward**, so positive X-pitch (`CFrame.Angles(+pitch, 0, 0)`) lifts the `-Z` end UP and drops the `+Z` end DOWN (the exact opposite of ascending `+Z`, which flips stair soffits & handrails into an X across the stairs!). Always place sloped/diagonal spans endpoint-to-endpoint:
+  ```lua
+  local delta = pEnd - pStart
+  part.Size = Vector3.new(width, thickness, delta.Magnitude)
+  part.CFrame = CFrame.lookAt((pStart + pEnd) * 0.5, pEnd)
+  ```
+  Verify `part.CFrame.LookVector` points toward the ascending end (`LookVector.Y > 0`), and remember upright `PartType.Cylinder` length is always local **X** (`Size = Vector3.new(height, diameter, diameter)` + `CFrame.Angles(0, 0, math.rad(90))`).
 - **`Enum.BulkMoveMode.NoEvent` does NOT exist** — always use `Enum.BulkMoveMode.FireCFrameChanged`.
 - **`Enum.Material.CorrugatedMetal` does NOT exist** — use `Enum.Material.Metal` or `Enum.Material.DiamondPlate`.
 - **No parenthesized tuple returns inside inline `if/else`:** `else (0, 0, 0)` fails Luau compile; use full `if ... then ... else ... end` statements.
