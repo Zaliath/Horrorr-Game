@@ -4478,3 +4478,8 @@
   - Verified in Play Solo with `0` game-script errors (`ContractCages = nil`, `ContractDropCages = nil`, `ContractCorkboard = nil`) and saved **`Test`** **Version 32**.
 - **2D Horror Polaroid Pixel Art (`Pixel Art Studio`):**
   - Designed, visually inspected, and exported 8 custom `80×96` monochrome black-to-white (`#040404`–`#f2f2f2`) hollow horror Polaroids (not yet wired into Studio pending user review): `Polaroid_Back`, `Contract_ColossalGrounds`, `Contract_MidnightBrood`, `Contract_BlackoutHighway`, `Contract_IntoTheFog`, `Contract_Karnabo`, `Contract_CrawlieSwarm`, and `Contract_MothmanOmen`.
+
+## 2026-12-25 — 2D Pixel-Art Polaroid Contract GUI Implemented (`Test`)
+- **Uploaded 8 Custom Monochrome `128×156` Pixel-Art Polaroids** to Roblox (`Polaroid_Back` `135343505731647`, `Karnabo` `123339985215711` [Roblox-safe clothed], `IntoTheFog` `106521800450126`, `MothmanOmen` `92310189618935`, `CrawlieSwarm` `74402196194938`, `BlackoutHighway` `132234807972074`, `ColossalGrounds` `133244774605663`, `MidnightBrood` `82919050349221`) and wired into `ReplicatedStorage.Shared.ContractDefs`.
+- **Server (`ContractService` & `dropcontractsServer`):** Implemented `StartRoundDraft`, `SelectContract`, `DenyContract`, `CloseDraft`, `ContractState` / `ContractFX` broadcasts, `Net.OnClientReady` sync, and auto-close when `ShiftPhase == "Active"`.
+- **Client (`ContractController`):** Built `ContractPolaroidGui` (shown after boot screen) with tilted Polaroid fan drop-in from top, hover spin-around reveal + chin details + `[ACCEPT]`/`[DENY]` actions, green downward burn on Accept, red upward burn on Deny/AutoDeny/Skip, 2D pixel fire particles, and automatic `Modal = true` cursor unlock/cleanup. Verified in Play Solo with `0` script errors.
