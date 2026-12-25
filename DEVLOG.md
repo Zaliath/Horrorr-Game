@@ -4364,3 +4364,12 @@
 - **Eat Crew Inside the Van (`ChaseMonster`, `VanDrive`, `VanController`, `ChaseMonsterController`):**
   - Updated `ChaseMonster` `Ramming` state (`Swallowing` / `Swallowed`, `DevourTotalSeconds = 4.4`) so seated/in-van crew remain inside the van (`ChaserEatenInVan = true`) instead of being ejected onto the road, blocked `[Space]` `LeaveSeat` during `Swallowing`/`Swallowed` in `VanDrive` and `VanController`, killed inside-van crew at `3.85s` inside the swallowed van, and only triggered `HuntingPlayers` if alive teammates remain outside.
   - Restored the original `ChaseMonsterController` / `VanController` camera positions and `VanSwallowed` `triggerSwallowBlackout(1.2, 0.75)` before saving (`v878`).
+
+### 2026-12-24 — Admin-Only Gating for Selected Monsters (`v879`)
+- **Disabled Natural Spawning (Scripts, Assets & Controllers Preserved):**
+  - Gated natural spawns behind `Config.NaturalSpawnEnabled = false` in `WindowMonster`, `StareMonster` (added `_forced` tracking so admin spawns also work during `Prep`), `PhantomSemiMonster` (also removed from `MonsterService` Tier 2 Fear Escalation), `GremlinMonster`, and `CargoMonster`.
+  - Gated `HitchhikerMonster` natural `"Shoulder"` variant behind `Config.NaturalShoulderEnabled = false` (natural spawns roll `"Middle"` only; `hitchhiker shoulder` still spawns `"Shoulder"`).
+  - Excluded `MothmanOmen` from natural contract drafts (`ContractDefs.DisabledNaturalContracts`, `ContractService:StartRoundDraft`), removed Mothman from `IntoTheFog` natural spawning/debuff text, and switched `ContractController` Mothman rendering to `Workspace.AdminMothmanActive` / `AdminMothmanSeq`.
+- **Admin Spawning (`MonsterService`, `Cmdr`, `WristMenuController`):**
+  - Added `MonsterService:HandleMothman(action)`, new Cmdr command pair `ServerScriptService.Cmdr.Commands.mothman` + `mothmanServer` (`spawn | clear`), and Wrist Admin Panel entries for `Mothman` plus explicit `Spawn Shoulder Hitchhiker` / `Spawn Middle Hitchhiker` actions.
+- **Verification:** Verified in Play Solo (`flagsOk=true`, `hhNat=(S:0,M:20)`, `contracts=(moth:0,bad:0)`, admin spawn/clear verified for `WindowMonster`, `StareMonster`, `PhantomSemiMonster`, `GremlinMonster`, `CargoMonster`, `Hitchhiker Shoulder`, and `Mothman` `Mothman3D`, `0` game script errors) and saved to Team Create (`v879`).
