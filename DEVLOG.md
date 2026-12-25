@@ -4422,3 +4422,9 @@
   - Removed `props.__scale` / `Model:ScaleTo(...)` from `SerializeTree` and `ImportTree`. Because `BasePart.Size` and `CFrame` already include a `Model`'s Studio scale, calling `ScaleTo` after reconstructing the parts doubled the scale on every scaled model (`HorrorKit_Props` / `HorrorKit_Infrastructure` / `HorrorKit_Houses` / `HorrorKit_Roads` were `5x` too large, `Monster6_Skinwalker` `3.58x`, `Monster7_ForestHunter` `3.45x`, `DeliveryVan` `1.3x`, `PersonalUpgradeStation` `4.56x`, and `ChuteShop.ItemTemplates` `0.42x`).
 - **Repaired `"Test"` (`placeId: 115499508557137`):**
   - Reset all `41` top-level double-scaled `Model` hierarchies (82 total scaled `Model` nodes) in `Workspace`, `ReplicatedStorage`, and `ServerStorage` back to `Scale = 1` (`remaining=0`), restoring `Infra_Streetlamp` (`38.66` studs), `TallTree_01_ShadowPine` (`43.00` studs), `House_A_Cabin` (`31.10` studs), and `DeliveryVan` (`34.12` studs) to exact `1x` scale.
+
+### 2026-12-25 — Map Creator: Canonical Scale Guard & Permanent `"Test"` Repair (`v7`)
+- **Permanent Template Scale Guard (`MapCreatorEngine` / `ParallaxMapCreator.rbxmx`):**
+  - Added `CANONICAL_MAX_HEIGHT` and `getSafePartSize()` / `cloneAssetModel()` scale normalization in `MapCreatorEngine` so even if a place's `MapModels` kit has a scaled parent `Model` (e.g. `Scale = 5.0`), trees, streetlamps, utility poles, guardrails, chevron signs, and houses are automatically normalized to their canonical `1×` dimensions and can never spawn massive.
+- **Repaired & Saved `"Test"` (`placeId: 115499508557137`):**
+  - Reset all `41` top-level double-scaled `Model` hierarchies (`82` scaled `Model` nodes) in `Edit` mode (`remaining = 0`), visually verified the `1×` `DeliveryVan` & `Factory` scale, verified Play Solo (`0` game script errors, `98/98` preloaded assets), and saved `"Test"` to Team Create (`v7`) so the fix persists across Studio restarts.
