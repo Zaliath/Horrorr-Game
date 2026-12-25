@@ -4471,3 +4471,10 @@
   - Updated `buildHouses()` in `MapCreatorEngine.lua` to place `DropoffPad`s using the exact `HorrorKit_Houses` template offset (`houseTmpl:GetPivot():ToObjectSpace(padTmpl.CFrame)`) right on the porch deck and record `HouseCenterPos` on each pad.
   - Updated `StaticMapGraph:GetShiftStops` in `MapService` to return `WorldPos = entry.HousePos` (distinct from `PadWorldPos`, `16.97` studs apart) so `PorchMonster._spawnAtPad` spawns behind the pad in the doorway.
 - **Verification:** Recaptured `106` items from `"Endless"` (`93445054108906`), repaired `"Test"` (`115499508557137`), verified 4 `screen_capture` shots (`DeliveryVan` ribs/stripes/`13` intact, `Factory` side wall intact, `DropoffPad` on front porch deck, nocturnal highway lighting), Play Solo (`0` game errors, `98/98` assets, `stopsCount = 4`, `doorDist = 16.97`), and saved `"Test"` (`v25`).
+
+## 2026-12-25 — Antigravity — Removed 3D Drop-Cage Contracts & Created 8 Monochrome Horror Pixel-Art Polaroids (`Test` v32)
+- **3D Contract Removal (`Test` v32):**
+  - Removed `ReplicatedStorage.Assets.ContractCages` (`ContractCageTemplate`, `CageTier_1..5`, `CageConnector`, `PolaroidCard`) and stripped 3D drop-cage, chain, Polaroid burn/rust, and `DeliveryVan.ContractCorkboard` logic from `ContractService`, `ContractController`, `TetherGrabService`, `TetherGrabController`, and `dropcontractsServer` (while preserving `ContractDefs`, active-contract multiplier/attribute state, `IntoTheFog` atmosphere, and Admin `Mothman` omen).
+  - Verified in Play Solo with `0` game-script errors (`ContractCages = nil`, `ContractDropCages = nil`, `ContractCorkboard = nil`) and saved **`Test`** **Version 32**.
+- **2D Horror Polaroid Pixel Art (`Pixel Art Studio`):**
+  - Designed, visually inspected, and exported 8 custom `80×96` monochrome black-to-white (`#040404`–`#f2f2f2`) hollow horror Polaroids (not yet wired into Studio pending user review): `Polaroid_Back`, `Contract_ColossalGrounds`, `Contract_MidnightBrood`, `Contract_BlackoutHighway`, `Contract_IntoTheFog`, `Contract_Karnabo`, `Contract_CrawlieSwarm`, and `Contract_MothmanOmen`.
