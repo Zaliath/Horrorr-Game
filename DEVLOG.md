@@ -4394,3 +4394,15 @@
 - **TrafficService Safety Guard (`ServerScriptService.Server.Services.TrafficService`):**
   - Made `ProceduralRoadGraph` optional (`FindFirstChild("ProceduralRoadGraph")`) with fallback `DIRS` and early-return in `Start()` so ported `Server` scripts run cleanly in non-procedural places.
 - **Verification:** Verified `CaptureCatalog()` (`100` items, zero excluded procedural nodes), sandbox import & anti-duplicate checks (`1st: created=299, skipped=0`; `2nd: created=0, skipped=3`; `3rd after delete: created=122, skipped=0`), Play Solo (`0` game script errors), and saved to Team Create (`v887`).
+
+### 2026-12-25 — Map Creator Geometry Overhaul, Auto-Random Generator & Standalone Plugin (`v891`)
+- **Seamless 3D Quad Road Ribbon (`ServerStorage.Modules.MapCreatorEngine`):**
+  - Replaced overlapping `16`-stud rectangular `MeshPart` slices with a continuous 3D `fillTriangle3D` / `fillQuad3D` ribbon builder (fast planar-rectangle path on straightaways + `WedgePart` tessellation on curves/slopes) and circular-arc Hermite tangent scaling (`4 * R * tan(ang / 4)`), eliminating slope stair-steps, outer-turn V-gaps, and straight-road Z-clipping/UV borders.
+  - Enforced a minimum safe turn arc radius (`R >= 44` studs), added `AutoSmoothNodePitches`, and clamped procedural elevation (`>= baseY`) with `-4.5`-stud road-bed terrain clearance so roads never dip below `Baseplate` or terrain.
+  - Added `BranchDetourFromNode` (starts detours cleanly outside the `±25`-stud asphalt edge with a flush `DetourApron` and suppresses junction-mouth curbs/stripes) plus a global `buildRoadClearanceIndex` so guardrails, chevron signs, bollards, streetlamps, utility poles, and trees never spawn on any road or detour.
+  - Added procedural fallback models/parts (`_testForceFallbackAssets` verified) so the plugin works standalone in any Roblox place without `ReplicatedStorage.Assets.MapModels`.
+  - Added `MapCreatorEngine.GenerateRandomMap` to auto-generate a self-avoiding 16-segment highway with sweeping curves, sharp `58°–78°` turns, elevation, detours, houses, dark stretches, props, and world fill.
+- **Sharp Turns, Random Map Button & Standalone `.rbxmx` (`ServerStorage.Modules.MapCreatorPluginUI`, `ParallaxMapCreator.rbxmx`):**
+  - Added **`Procedurally Make Random Map (Auto)`**, **`Sharp Turn Left/Right (65°)`**, **`90° Turn Left/Right`**, and dual **`Detour Spur Left/Right`** buttons + 3D viewport quick-extend cones (`SharpLeft`/`SharpRight`/`DetourLeft`/`DetourRight`).
+  - Embedded `MapCreatorEngine` and `MapCreatorPluginUI` directly inside `%LOCALAPPDATA%\Roblox\Plugins\ParallaxMapCreator.rbxmx` (UTF-8 without BOM) and fixed widget toggling via `uiMod.Toggle()` so the plugin opens and runs in any Roblox place.
+- **Verification:** Verified blank-place fallback mode, straight-road single-part merge (`StraightDecks=1`), slope smoothness (`SlopeMisses=0`, `MaxD2Y < 0.25`), zero intruding roadside props (`IntrudingProps=0`), inspected Edit-mode screenshots (`qa_slope_closeup`, `qa_sharp_turn_closeup`, `qa_random_generated_map_v2`), verified Play Solo (`0` game script errors, `0` plugin load errors), and saved to Team Create (`v891`).
